@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Masuk - Security Myth Buster{% endblock %}
+
+{% block extra_css %}
+.box {
+    max-width: 400px;
+}
+.field {
+    margin-bottom: 16px;
+}
+label.title {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+input[type="text"] {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+.hint {
+    margin: 6px 0 0;
+    font-size: 12px;
+    color: #666;
+}
+.radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.radio-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    cursor: pointer;
+}
+.error {
+    background: #fef2f2;
+    border: 1px solid #f87171;
+    color: #991b1b;
+    padding: 10px 12px;
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+.btn-full {
+    width: 100%;
+}
+{% endblock %}
+
+{% block content %}
+<h1>Security Myth Buster</h1>
+<p class="subtitle">Simulasi Kesadaran Keamanan Siber</p>
+
+{% if error %}
+    <div class="error">{{ error }}</div>
+{% endif %}
+
+<form method="POST">
+    <div class="field">
+        <label class="title" for="username">Nama samaran</label>
+        <input
+            type="text"
+            id="username"
+            name="username"
+            value="{{ username or '' }}"
+            placeholder="Masukkan nama samaran"
+            maxlength="30"
+            required
+        >
+        <p class="hint">Jangan gunakan nama asli, email, atau NIM.</p>
+    </div>
+
+    <div class="field">
+        <label class="title">Kelompok</label>
+        <div class="radio-group">
+            <label class="radio-item">
+                <input type="radio" name="kelompok" value="Mahasiswa IT" {% if kelompok == 'Mahasiswa IT' %}checked{% endif %} required>
+                <span>Mahasiswa IT</span>
+            </label>
+            <label class="radio-item">
+                <input type="radio" name="kelompok" value="Mahasiswa umum" {% if kelompok == 'Mahasiswa umum' %}checked{% endif %}>
+                <span>Mahasiswa umum</span>
+            </label>
+            <label class="radio-item">
+                <input type="radio" name="kelompok" value="Staf" {% if kelompok == 'Staf' %}checked{% endif %}>
+                <span>Staf</span>
+            </label>
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-full">Mulai</button>
+</form>
+{% endblock %}

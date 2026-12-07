@@ -1,0 +1,305 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Quiz {{ step_num }}/{{ total }} - {{ quiz.judul }}
+{% endblock %}
+
+{% block extra_css %}
+
+/* Mengatur ukuran halaman quiz */
+.box {
+    max-width: 600px;
+    width: 100%;
+}
+
+/* Progress quiz */
+.progress {
+    font-size: 13px;
+    color: #555;
+    margin: 0 0 8px;
+}
+
+/* Bagian informasi quiz */
+.section {
+    margin: 14px 0;
+    padding: 12px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+}
+
+.section-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #555;
+    margin: 0 0 4px;
+}
+
+.section p {
+    margin: 0;
+}
+
+/* Daftar bukti */
+.bukti-list {
+    margin: 6px 0 0;
+    padding-left: 20px;
+}
+
+.bukti-list li {
+    margin-bottom: 4px;
+}
+
+/* PILIHAN JAWABAN: TERSUSUN KE BAWAH */
+.option-list {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch;
+    width: 100%;
+    gap: 10px;
+    margin: 12px 0 20px;
+}
+
+/* Kotak setiap pilihan */
+.option-item {
+    display: flex !important;
+    flex-direction: row;
+    align-items: flex-start;
+    width: 100%;
+    padding: 12px;
+    gap: 10px;
+    box-sizing: border-box;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background: #fff;
+    font-size: 14px;
+    line-height: 1.5;
+    cursor: pointer;
+    margin: 0;
+}
+
+/* Radio button */
+.option-item input[type="radio"] {
+    flex-shrink: 0;
+    margin: 4px 0 0;
+    cursor: pointer;
+}
+
+/* Teks pilihan */
+.option-item span {
+    display: block;
+    flex: 1;
+}
+
+/* Efek ketika pilihan disentuh */
+.option-item:hover {
+    background: #f5f5f5;
+    border-color: #999;
+}
+
+/* Ketika pilihan dipilih */
+.option-item:has(input:checked) {
+    background: #f0f4ff;
+    border-color: #6478d3;
+}
+
+/* Pesan error */
+.error {
+    background: #fef2f2;
+    border: 1px solid #f87171;
+    color: #991b1b;
+    padding: 10px 12px;
+    font-size: 13px;
+    margin: 12px 0;
+}
+
+/* Feedback jawaban */
+.feedback {
+    padding: 14px;
+    border: 1px solid #ddd;
+    margin: 16px 0;
+    font-size: 14px;
+}
+
+.feedback-ok {
+    background: #f0fdf4;
+    border-color: #86efac;
+    color: #166534;
+}
+
+.feedback-bad {
+    background: #fef2f2;
+    border-color: #f87171;
+    color: #991b1b;
+}
+
+.feedback-title {
+    font-weight: 700;
+    margin: 0 0 6px;
+}
+
+/* Tampilan HP */
+@media (max-width: 600px) {
+    body {
+        padding: 16px 10px;
+    }
+
+    .box {
+        padding: 18px;
+    }
+
+    .option-item {
+        padding: 12px;
+    }
+}
+
+{% endblock %}
+
+
+{% block content %}
+
+<p class="progress">
+    Quiz {{ step_num }} dari {{ total }}
+</p>
+
+<h1>{{ quiz.judul }}</h1>
+
+
+<!-- BAGIAN MITOS -->
+<div class="section">
+
+    <p class="section-label">Mitos</p>
+
+    <p>"{{ quiz.mitos }}"</p>
+
+</div>
+
+
+<!-- BAGIAN SKENARIO -->
+<div class="section">
+
+    <p class="section-label">Skenario</p>
+
+    <p>{{ quiz.skenario }}</p>
+
+</div>
+
+
+<!-- BAGIAN BUKTI -->
+<div class="section">
+
+    <p class="section-label">Bukti</p>
+
+    <ul class="bukti-list">
+
+        {% for item in quiz.bukti %}
+
+            <li>{{ item }}</li>
+
+        {% endfor %}
+
+    </ul>
+
+</div>
+
+
+<!-- PESAN ERROR -->
+{% if error %}
+
+    <div class="error">
+        {{ error }}
+    </div>
+
+{% endif %}
+
+
+<!-- FEEDBACK JAWABAN -->
+{% if feedback %}
+
+    <div class="feedback {{ 'feedback-ok' if feedback.is_correct else 'feedback-bad' }}">
+
+        <p class="feedback-title">
+            {{ 'Tindakan tepat' if feedback.is_correct else 'Masih kesalahpahaman' }}
+        </p>
+
+        <p>
+            Pilihan kamu:
+            <strong>{{ feedback.chosen }}</strong>
+        </p>
+
+        {% if not feedback.is_correct %}
+
+            <p>
+                Tindakan benar:
+                <strong>{{ quiz.tindakan_benar }}</strong>
+            </p>
+
+        {% endif %}
+
+    </div>
+
+    <div class="actions">
+
+        <a class="btn" href="{{ url_for('quiz') }}">
+            {{ 'Lihat Hasil' if is_last else 'Lanjut ke Quiz Berikutnya' }}
+        </a>
+
+        <a class="btn btn-secondary" href="{{ url_for('index') }}">
+            Beranda
+        </a>
+
+    </div>
+
+
+{% else %}
+
+
+<!-- FORM PILIHAN JAWABAN -->
+    <h2>Pilih tindakan yang benar</h2>
+
+    <form method="POST">
+
+        <input
+            type="hidden"
+            name="step"
+            value="{{ step_num - 1 }}"
+        >
+
+        <div class="option-list">
+
+            {% for option in options %}
+
+                <label class="option-item">
+
+                    <input
+                        type="radio"
+                        name="choice"
+                        value="{{ option }}"
+                        required
+                    >
+
+                    <span>{{ option }}</span>
+
+                </label>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="actions">
+
+            <button type="submit" class="btn">
+                Kirim Jawaban
+            </button>
+
+            <a class="btn btn-secondary" href="{{ url_for('index') }}">
+                Beranda
+            </a>
+
+        </div>
+
+    </form>
+
+{% endif %}
+
+{% endblock %}

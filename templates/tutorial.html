@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Cara Bermain - Security Myth Buster{% endblock %}
+
+{% block extra_css %}
+ol, ul {
+    margin: 8px 0 16px;
+    padding-left: 20px;
+}
+li {
+    margin-bottom: 6px;
+}
+{% endblock %}
+
+{% block content %}
+<h1>Cara Bermain</h1>
+<p class="subtitle">Peserta: {{ username }} ({{ kelompok }})</p>
+
+<p>Dalam simulasi ini, kamu akan menghadapi beberapa kasus keamanan siber yang sering ditemui di kampus dan aktivitas sehari-hari.</p>
+
+<h2>Langkah bermain</h2>
+<ol>
+    <li>Baca <strong>Mitos</strong>, <strong>Skenario</strong>, dan daftar <strong>Bukti</strong> yang tersedia pada setiap kasus.</li>
+    <li>Pilih satu tindakan yang paling tepat untuk mengatasi situasi tersebut.</li>
+    <li>Lihat hasil pilihanmu apakah sudah tepat atau masih termasuk kesalahpahaman.</li>
+    <li>Selesaikan seluruh kasus untuk melihat ringkasan hasilmu.</li>
+</ol>
+
+<h2>Aturan singkat</h2>
+<ul>
+    <li>Jawab sesuai pemahamanmu, tidak perlu mencari jawaban di luar.</li>
+    <li>Identitas yang tercatat hanya nama samaran dan ID ({{ pseudonim_id }}).</li>
+</ul>
+
+<div class="actions">
+    <a class="btn" href="{{ url_for('quiz') }}">Mulai Quiz</a>
+    <a class="btn btn-secondary" href="{{ url_for('index') }}">Kembali ke Beranda</a>
+    <a class="btn btn-secondary" href="{{ url_for('logout') }}">Keluar</a>
+</div>
+{% endblock %}

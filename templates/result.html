@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Hasil Quiz - Security Myth Buster{% endblock %}
+
+{% block extra_css %}
+.box {
+    max-width: 600px;
+}
+.score-box {
+    background: #f9fafb;
+    border: 1px solid #ddd;
+    padding: 16px;
+    margin: 16px 0 20px;
+}
+.score-number {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 4px;
+}
+.review-item {
+    border-top: 1px solid #e5e7eb;
+    padding: 14px 0;
+}
+.review-item:last-of-type {
+    border-bottom: 1px solid #e5e7eb;
+}
+.status-ok {
+    color: #166534;
+    font-weight: 600;
+}
+.status-bad {
+    color: #991b1b;
+    font-weight: 600;
+}
+.reset-form {
+    margin: 0;
+}
+{% endblock %}
+
+{% block content %}
+<h1>Hasil Quiz</h1>
+<p class="subtitle">Peserta: {{ username }} ({{ kelompok }}) &middot; ID: {{ pseudonim_id }}</p>
+
+<div class="score-box">
+    <p class="score-number">Skor: {{ score }} / {{ total }} ({{ score_pct }}%)</p>
+    <p class="meta">Ringkasan pilihan tindakan dari seluruh skenario.</p>
+</div>
+
+<h2>Ringkasan Jawaban</h2>
+{% for item in review %}
+    <div class="review-item">
+        <p><strong>{{ loop.index }}. {{ item.judul }}</strong></p>
+        <p class="meta">Mitos: "{{ item.mitos }}"</p>
+        <p>
+            Pilihan kamu: {{ item.chosen }}
+            (<span class="{{ 'status-ok' if item.is_correct else 'status-bad' }}">{{ 'Tepat' if item.is_correct else 'Kesalahpahaman' }}</span>)
+        </p>
+        {% if not item.is_correct %}
+            <p class="meta">Tindakan benar: <strong>{{ item.tindakan_benar }}</strong></p>
+        {% endif %}
+    </div>
+{% endfor %}
+
+<div class="actions">
+    <form class="reset-form" method="POST" action="{{ url_for('reset_quiz') }}">
+        <button type="submit" class="btn">Main Ulang</button>
+    </form>
+    <a class="btn btn-secondary" href="{{ url_for('index') }}">Kembali ke Beranda</a>
+    <a class="btn btn-secondary" href="{{ url_for('logout') }}">Keluar</a>
+</div>
+{% endblock %}
