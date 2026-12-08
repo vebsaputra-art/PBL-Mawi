@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 
 {% block title %}
@@ -9,60 +8,120 @@ Quiz {{ step_num }}/{{ total }} - {{ quiz.judul }}
 
 /* Mengatur ukuran halaman quiz */
 .box {
-    max-width: 600px;
+    max-width: 680px;
     width: 100%;
+}
+
+/* Header lab & skor */
+.lab-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.lab-kicker {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: #555;
+    margin: 0;
+}
+
+.score-badge {
+    font-size: 13px;
+    font-weight: 700;
+    color: #111;
+    background: #f3f4f6;
+    border: 1px solid #d1d5db;
+    padding: 3px 8px;
+    margin: 0;
 }
 
 /* Progress quiz */
 .progress {
     font-size: 13px;
     color: #555;
-    margin: 0 0 8px;
+    margin: 0 0 6px;
 }
 
 /* Bagian informasi quiz */
 .section {
     margin: 14px 0;
-    padding: 12px;
+    padding: 14px;
     background: #f9fafb;
     border: 1px solid #e5e7eb;
 }
 
-.section-label {
-    font-size: 12px;
+.section-title {
+    font-size: 14px;
     font-weight: 700;
-    text-transform: uppercase;
-    color: #555;
-    margin: 0 0 4px;
+    color: #111;
+    margin: 0 0 8px;
 }
 
 .section p {
-    margin: 0;
+    margin: 0 0 6px;
 }
 
-/* Daftar bukti */
+.section p:last-child {
+    margin-bottom: 0;
+}
+
+/* Daftar langkah investigasi & bukti */
+.step-list,
 .bukti-list {
     margin: 6px 0 0;
     padding-left: 20px;
 }
 
+.step-list li,
 .bukti-list li {
-    margin-bottom: 4px;
+    margin-bottom: 6px;
+}
+
+.step-list li:last-child,
+.bukti-list li:last-child {
+    margin-bottom: 0;
+}
+
+/* Log sistem terformat */
+.log-box {
+    margin: 6px 0 0;
+    padding: 12px;
+    background: #111827;
+    color: #e5e7eb;
+    border: 1px solid #1f2937;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    line-height: 1.55;
+    overflow-x: auto;
+    white-space: pre;
+}
+
+.mitigation-hint {
+    font-size: 13px;
+    color: #444;
+    margin: 0 0 10px;
 }
 
 /* PILIHAN JAWABAN: TERSUSUN KE BAWAH */
 .option-list {
-    display: flex !important;
-    flex-direction: column !important;
+    display: flex;
+    flex-direction: column;
     align-items: stretch;
     width: 100%;
     gap: 10px;
-    margin: 12px 0 20px;
+    margin: 10px 0 18px;
 }
 
 /* Kotak setiap pilihan */
 .option-item {
-    display: flex !important;
+    display: flex;
     flex-direction: row;
     align-items: flex-start;
     width: 100%;
@@ -78,8 +137,9 @@ Quiz {{ step_num }}/{{ total }} - {{ quiz.judul }}
     margin: 0;
 }
 
-/* Radio button */
-.option-item input[type="radio"] {
+/* Radio & checkbox */
+.option-item input[type="radio"],
+.option-item input[type="checkbox"] {
     flex-shrink: 0;
     margin: 4px 0 0;
     cursor: pointer;
@@ -135,7 +195,31 @@ Quiz {{ step_num }}/{{ total }} - {{ quiz.judul }}
 
 .feedback-title {
     font-weight: 700;
-    margin: 0 0 6px;
+    margin: 0 0 8px;
+}
+
+.feedback p {
+    margin: 6px 0;
+}
+
+.feedback-list {
+    margin: 4px 0 10px;
+    padding-left: 20px;
+}
+
+.feedback-list li {
+    margin-bottom: 4px;
+}
+
+.flag-code {
+    display: inline-block;
+    padding: 2px 6px;
+    background: #dcfce7;
+    border: 1px solid #86efac;
+    border-radius: 3px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px;
+    color: #14532d;
 }
 
 /* Tampilan HP */
@@ -158,146 +242,156 @@ Quiz {{ step_num }}/{{ total }} - {{ quiz.judul }}
 
 {% block content %}
 
+<div class="lab-header">
+    <p class="lab-kicker">MPBL-MythBuster // Incident Response Lab</p>
+    <p class="score-badge">Skor: {{ earned_points }} / {{ total_points }} PTS</p>
+</div>
+
 <p class="progress">
-    Quiz {{ step_num }} dari {{ total }}
+    Kasus {{ step_num }} dari {{ total }}
 </p>
 
 <h1>{{ quiz.judul }}</h1>
 
-
-<!-- BAGIAN MITOS -->
+<!-- 1. TARGET MITOS -->
 <div class="section">
-
-    <p class="section-label">Mitos</p>
-
-    <p>"{{ quiz.mitos }}"</p>
-
+    <p class="section-title">1. Target Mitos</p>
+    <p><strong>Klaim Mitos:</strong> "{{ quiz.mitos }}"</p>
+    <p><strong>Skenario:</strong> {{ quiz.skenario }}</p>
 </div>
 
-
-<!-- BAGIAN SKENARIO -->
+<!-- 2. LANGKAH-LANGKAH INVESTIGASI -->
+{% if quiz.investigasi %}
 <div class="section">
-
-    <p class="section-label">Skenario</p>
-
-    <p>{{ quiz.skenario }}</p>
-
-</div>
-
-
-<!-- BAGIAN BUKTI -->
-<div class="section">
-
-    <p class="section-label">Bukti</p>
-
-    <ul class="bukti-list">
-
-        {% for item in quiz.bukti %}
-
-            <li>{{ item }}</li>
-
+    <p class="section-title">2. Langkah-Langkah Investigasi</p>
+    <ol class="step-list">
+        {% for step in quiz.investigasi %}
+            <li><strong>{{ step.judul }}:</strong> {{ step.deskripsi }}</li>
         {% endfor %}
-
-    </ul>
-
+    </ol>
 </div>
+{% endif %}
 
+<!-- 3. BUKTI LOG SISTEM -->
+{% if quiz.log_sistem %}
+<div class="section">
+    <p class="section-title">3. Bukti Log Sistem</p>
+    <pre class="log-box">{{ quiz.log_sistem }}</pre>
+</div>
+{% elif quiz.bukti %}
+<div class="section">
+    <p class="section-title">3. Bukti</p>
+    <ul class="bukti-list">
+        {% for item in quiz.bukti %}
+            <li>{{ item }}</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
 
 <!-- PESAN ERROR -->
 {% if error %}
-
-    <div class="error">
-        {{ error }}
-    </div>
-
+    <div class="error">{{ error }}</div>
 {% endif %}
-
 
 <!-- FEEDBACK JAWABAN -->
 {% if feedback %}
 
     <div class="feedback {{ 'feedback-ok' if feedback.is_correct else 'feedback-bad' }}">
-
         <p class="feedback-title">
-            {{ 'Tindakan tepat' if feedback.is_correct else 'Masih kesalahpahaman' }}
+            {{ '[BERHASIL] Mitigasi Terverifikasi!' if feedback.is_correct else '[BELUM TEPAT] Mitigasi Belum Lengkap / Masih Kesalahpahaman' }}
         </p>
 
-        <p>
-            Pilihan kamu:
-            <strong>{{ feedback.chosen }}</strong>
-        </p>
-
-        {% if not feedback.is_correct %}
-
+        {% if feedback.is_correct and quiz.flag %}
             <p>
-                Tindakan benar:
-                <strong>{{ quiz.tindakan_benar }}</strong>
+                <strong>Captured Flag:</strong>
+                <code class="flag-code">{{ quiz.flag }}</code>
             </p>
-
         {% endif %}
 
+        <p><strong>Pilihan kamu:</strong></p>
+        <ul class="feedback-list">
+            {% for chosen in feedback.chosen_list %}
+                <li>{{ chosen }}</li>
+            {% endfor %}
+        </ul>
+
+        {% if not feedback.is_correct %}
+            <p><strong>Tindakan mitigasi yang tepat:</strong></p>
+            <ul class="feedback-list">
+                {% for act in correct_list %}
+                    <li>{{ act }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        {% if quiz.langkah_pemulihan %}
+            <p><strong>Urutan Langkah Pemulihan yang Benar:</strong></p>
+            <ul class="feedback-list">
+                {% for langkah in quiz.langkah_pemulihan %}
+                    <li>{{ langkah }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
     </div>
 
     <div class="actions">
-
         <a class="btn" href="{{ url_for('quiz') }}">
-            {{ 'Lihat Hasil' if is_last else 'Lanjut ke Quiz Berikutnya' }}
+            {{ 'Lihat Hasil' if is_last else 'Lanjut ke Kasus Berikutnya' }}
         </a>
-
         <a class="btn btn-secondary" href="{{ url_for('index') }}">
             Beranda
         </a>
-
     </div>
-
 
 {% else %}
 
+    <!-- 4. EKSEKUSI TINDAKAN MITIGASI -->
+    <h2>{{ '4. Eksekusi Tindakan Mitigasi' if quiz.investigasi else 'Pilih tindakan yang benar' }}</h2>
 
-<!-- FORM PILIHAN JAWABAN -->
-    <h2>Pilih tindakan yang benar</h2>
+    <p class="mitigation-hint">
+        {% if multi_select %}
+            Centang semua tindakan yang tepat (jawaban bisa lebih dari satu):
+        {% else %}
+            Pilih satu tindakan yang paling tepat:
+        {% endif %}
+    </p>
 
     <form method="POST">
-
-        <input
-            type="hidden"
-            name="step"
-            value="{{ step_num - 1 }}"
-        >
+        <input type="hidden" name="step" value="{{ step_num - 1 }}">
 
         <div class="option-list">
-
             {% for option in options %}
-
                 <label class="option-item">
-
-                    <input
-                        type="radio"
-                        name="choice"
-                        value="{{ option }}"
-                        required
-                    >
-
+                    {% if multi_select %}
+                        <input
+                            type="checkbox"
+                            name="choices"
+                            value="{{ option }}"
+                            {% if option in selected %}checked{% endif %}
+                        >
+                    {% else %}
+                        <input
+                            type="radio"
+                            name="choice"
+                            value="{{ option }}"
+                            {% if option in selected %}checked{% endif %}
+                            required
+                        >
+                    {% endif %}
                     <span>{{ option }}</span>
-
                 </label>
-
             {% endfor %}
-
         </div>
 
         <div class="actions">
-
             <button type="submit" class="btn">
-                Kirim Jawaban
+                {{ 'Eksekusi Mitigasi' if multi_select else 'Kirim Jawaban' }}
             </button>
-
             <a class="btn btn-secondary" href="{{ url_for('index') }}">
                 Beranda
             </a>
-
         </div>
-
     </form>
 
 {% endif %}

@@ -39,9 +39,53 @@ def next_unanswered_index(answers):
     return None
 
 
+def correct_actions(quiz_item):
+    """Kembalikan daftar tindakan benar sebagai list."""
+    tindakan = quiz_item["tindakan_benar"]
+    if isinstance(tindakan, (list, tuple)):
+        return list(tindakan)
+    return [tindakan]
+
+
+def is_multi_select(quiz_item):
+    """Tentukan apakah quiz mengizinkan lebih dari satu pilihan tindakan."""
+    return bool(quiz_item.get("multi_pilih")) or isinstance(
+        quiz_item["tindakan_benar"], (list, tuple)
+    )
+
+
+def normalize_selected(chosen):
+    """Normalisasi pilihan peserta menjadi list string tanpa duplikat."""
+    if isinstance(chosen, (list, tuple)):
+        return list(dict.fromkeys(str(item).strip() for item in chosen if str(item).strip()))
+    value = str(chosen).strip() if chosen else ""
+    return [value] if value else []
+
+
+def is_answer_correct(quiz_item, chosen):
+    """Periksa apakah himpunan pilihan peserta sama persis dengan tindakan benar."""
+    return set(normalize_selected(chosen)) == set(correct_actions(quiz_item))
+
+
+def quiz_points(quiz_item):
+    """Ambil bobot poin untuk satu kasus quiz."""
+    return int(quiz_item.get("poin", 100))
+
+
+def calculate_points(answers):
+    """Hitung total poin yang diperoleh peserta dan total poin maksimal."""
+    total_points = sum(quiz_points(item) for item in QUIZZES)
+    earned_points = sum(
+        quiz_points(item)
+        for item in QUIZZES
+        if str(item["id"]) in answers and is_answer_correct(item, answers[str(item["id"])])
+    )
+    return earned_points, total_points
+
+
 def shuffled_options(quiz_item):
     """Gabungkan tindakan benar dan kesalahpahaman lalu acak secara konsisten per peserta."""
-    options = [quiz_item["tindakan_benar"], *quiz_item["kesalahpahaman"]]
+    options = [*correct_actions(quiz_item), *quiz_item["kesalahpahaman"]]
     seed = f"{session.get('pseudonim_id', '')}:{quiz_item['id']}"
     random.Random(seed).shuffle(options)
     return options
@@ -90,22 +134,43 @@ def quiz():
 
         quiz_item = QUIZZES[step]
         options = shuffled_options(quiz_item)
-        choice = request.form.get("choice", "").strip()
+        multi_select = is_multi_select(quiz_item)
+        correct_list = correct_actions(quiz_item)
 
-        if choice not in options:
+        if multi_select:
+            raw_choices = request.form.getlist("choices")
+            selected = normalize_selected(raw_choices)
+            valid_selection = bool(selected) and all(item in options for item in selected)
+            stored_answer = selected
+            empty_error = "Silakan centang minimal satu tindakan mitigasi."
+        else:
+            choice = request.form.get("choice", "").strip()
+            selected = [choice] if choice else []
+            valid_selection = choice in options
+            stored_answer = choice
+            empty_error = "Silakan pilih salah satu tindakan."
+
+        if not valid_selection:
+            earned_points, total_points = calculate_points(answers)
             return render_template(
                 "quiz.html",
                 step_num=step + 1,
                 total=total,
                 quiz=quiz_item,
                 options=options,
+                multi_select=multi_select,
+                correct_list=correct_list,
+                selected=selected,
+                earned_points=earned_points,
+                total_points=total_points,
                 feedback=None,
-                error="Silakan pilih salah satu tindakan.",
+                error=empty_error,
                 **session_context(),
             )
 
-        answers[str(quiz_item["id"])] = choice
+        answers[str(quiz_item["id"])] = stored_answer
         session["answers"] = answers
+        earned_points, total_points = calculate_points(answers)
 
         return render_template(
             "quiz.html",
@@ -113,9 +178,14 @@ def quiz():
             total=total,
             quiz=quiz_item,
             options=options,
+            multi_select=multi_select,
+            correct_list=correct_list,
+            selected=selected,
+            earned_points=earned_points,
+            total_points=total_points,
             feedback={
-                "chosen": choice,
-                "is_correct": choice == quiz_item["tindakan_benar"],
+                "chosen_list": selected,
+                "is_correct": is_answer_correct(quiz_item, stored_answer),
             },
             is_last=next_unanswered_index(answers) is None,
             error=None,
@@ -127,12 +197,18 @@ def quiz():
         return redirect(url_for("result"))
 
     quiz_item = QUIZZES[idx]
+    earned_points, total_points = calculate_points(answers)
     return render_template(
         "quiz.html",
         step_num=idx + 1,
         total=total,
         quiz=quiz_item,
         options=shuffled_options(quiz_item),
+        multi_select=is_multi_select(quiz_item),
+        correct_list=correct_actions(quiz_item),
+        selected=[],
+        earned_points=earned_points,
+        total_points=total_points,
         feedback=None,
         error=None,
         **session_context(),
@@ -156,27 +232,35 @@ def result():
     review = []
     score = 0
     for item in QUIZZES:
-        chosen = answers.get(str(item["id"]), "")
-        is_correct = chosen == item["tindakan_benar"]
+        raw_chosen = answers.get(str(item["id"]), "")
+        chosen_list = normalize_selected(raw_chosen)
+        correct_list = correct_actions(item)
+        is_correct = is_answer_correct(item, raw_chosen)
         if is_correct:
             score += 1
         review.append(
             {
                 "judul": item["judul"],
                 "mitos": item["mitos"],
-                "chosen": chosen,
-                "tindakan_benar": item["tindakan_benar"],
+                "chosen_list": chosen_list,
+                "correct_list": correct_list,
                 "is_correct": is_correct,
+                "flag": item.get("flag") if is_correct else None,
+                "poin": quiz_points(item) if is_correct else 0,
+                "max_poin": quiz_points(item),
             }
         )
 
     total = len(QUIZZES)
     score_pct = round(score * 100 / total)
+    earned_points, total_points = calculate_points(answers)
     return render_template(
         "result.html",
         score=score,
         total=total,
         score_pct=score_pct,
+        earned_points=earned_points,
+        total_points=total_points,
         review=review,
         **session_context(),
     )
