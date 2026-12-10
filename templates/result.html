@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Hasil Quiz - Security Myth Buster{% endblock %}
+{% block title %}Hasil Simulasi - Security Myth Buster{% endblock %}
 
 {% block extra_css %}
 .box {
@@ -61,40 +61,42 @@
 {% endblock %}
 
 {% block content %}
-<h1>Hasil Quiz</h1>
+<h1>Hasil Simulasi</h1>
 <p class="subtitle">Peserta: {{ username }} ({{ kelompok }}) &middot; ID: {{ pseudonim_id }}</p>
 
 <div class="score-box">
     <p class="score-number">Skor: {{ score }} / {{ total }} ({{ score_pct }}%)</p>
     <p class="score-pts">Total Poin: {{ earned_points }} / {{ total_points }} PTS</p>
-    <p class="meta">Ringkasan pilihan tindakan dari seluruh skenario.</p>
+    <p class="meta">Ringkasan penanganan kasus dari seluruh skenario simulasi.</p>
 </div>
 
-<h2>Ringkasan Jawaban</h2>
+<h2>Ringkasan Simulasi</h2>
 {% for item in review %}
     <div class="review-item">
         <p>
             <strong>{{ loop.index }}. {{ item.judul }}</strong>
             &middot;
             <span class="{{ 'status-ok' if item.is_correct else 'status-bad' }}">
-                {{ 'Terverifikasi' if item.is_correct else 'Belum Tepat' }}
+                {{ 'Selesai' if item.is_correct else 'Belum Tepat' }}
             </span>
             ({{ item.poin }} / {{ item.max_poin }} PTS)
         </p>
         <p class="meta">Mitos: "{{ item.mitos }}"</p>
 
-        <p><strong>Pilihan kamu:</strong></p>
+        {% if item.summary %}
+            <p class="meta">{{ item.summary }}</p>
+        {% endif %}
+
+        {% if item.myth_triggered %}
+            <p class="meta">Tindakan kurang tepat yang sempat dicoba: {{ item.myth_triggered | join(', ') }}</p>
+        {% endif %}
+
+        <p><strong>{{ 'Tindakan akhir:' if item.summary else 'Pilihan kamu:' }}</strong></p>
         <ul class="review-list">
             {% for chosen in item.chosen_list %}
                 <li>{{ chosen }}</li>
             {% endfor %}
         </ul>
-
-        {% if item.flag %}
-            <p class="meta">
-                Captured Flag: <code class="flag-code">{{ item.flag }}</code>
-            </p>
-        {% endif %}
 
         {% if not item.is_correct %}
             <p class="meta"><strong>Tindakan benar:</strong></p>

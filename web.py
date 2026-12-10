@@ -1,4 +1,5 @@
 from functools import wraps
+import json
 import os
 import random
 import re
@@ -62,23 +63,37 @@ def normalize_selected(chosen):
     return [value] if value else []
 
 
+def is_simulation(quiz_item):
+    """Tentukan apakah kasus menggunakan mode simulasi desktop interaktif."""
+    return quiz_item.get("mode") == "desktop_sim" and bool(quiz_item.get("aksi"))
+
+
 def is_answer_correct(quiz_item, chosen):
-    """Periksa apakah himpunan pilihan peserta sama persis dengan tindakan benar."""
+    """Periksa apakah jawaban atau hasil simulasi peserta tepat."""
+    if isinstance(chosen, dict) and chosen.get("mode") == "desktop_sim":
+        return bool(chosen.get("is_correct"))
     return set(normalize_selected(chosen)) == set(correct_actions(quiz_item))
 
 
 def quiz_points(quiz_item):
-    """Ambil bobot poin untuk satu kasus quiz."""
+    """Ambil bobot poin maksimal untuk satu kasus."""
     return int(quiz_item.get("poin", 100))
+
+
+def earned_quiz_points(quiz_item, chosen):
+    """Hitung poin yang diperoleh peserta untuk satu kasus."""
+    if isinstance(chosen, dict) and chosen.get("mode") == "desktop_sim":
+        return int(chosen.get("poin", 0))
+    return quiz_points(quiz_item) if is_answer_correct(quiz_item, chosen) else 0
 
 
 def calculate_points(answers):
     """Hitung total poin yang diperoleh peserta dan total poin maksimal."""
     total_points = sum(quiz_points(item) for item in QUIZZES)
     earned_points = sum(
-        quiz_points(item)
+        earned_quiz_points(item, answers[str(item["id"])])
         for item in QUIZZES
-        if str(item["id"]) in answers and is_answer_correct(item, answers[str(item["id"])])
+        if str(item["id"]) in answers
     )
     return earned_points, total_points
 
@@ -89,6 +104,56 @@ def shuffled_options(quiz_item):
     seed = f"{session.get('pseudonim_id', '')}:{quiz_item['id']}"
     random.Random(seed).shuffle(options)
     return options
+
+
+def shuffled_simulation_actions(quiz_item):
+    """Acak urutan tombol tindakan simulasi secara konsisten per peserta."""
+    actions = list(quiz_item["aksi"])
+    seed = f"{session.get('pseudonim_id', '')}:{quiz_item['id']}:sim"
+    random.Random(seed).shuffle(actions)
+    return actions
+
+
+def evaluate_desktop_sim(quiz_item, payload):
+    """Validasi hasil simulasi desktop yang dikirim dari browser."""
+    if not isinstance(payload, dict):
+        return None, "Data simulasi tidak valid."
+
+    required_ids = [item["id"] for item in quiz_item.get("bukti", [])]
+    found_ids = payload.get("evidence_found", [])
+    if not isinstance(found_ids, list) or not set(required_ids).issubset(set(found_ids)):
+        return None, "Kumpulkan semua bukti pada layar laptop terlebih dahulu."
+
+    act_map = {item["id"]: item for item in quiz_item.get("aksi", [])}
+    chosen_id = payload.get("chosen_action", "")
+    chosen_act = act_map.get(chosen_id)
+    if not chosen_act or not chosen_act.get("benar"):
+        return None, "Pilih tindakan perbaikan yang tepat pada simulasi terlebih dahulu."
+
+    if not payload.get("auto_update"):
+        return None, "Aktifkan pembaruan otomatis pada langkah pencegahan sebelum menyelesaikan kasus."
+
+    raw_wrong = payload.get("wrong_actions", [])
+    wrong_labels = []
+    if isinstance(raw_wrong, list):
+        for wid in raw_wrong:
+            w_act = act_map.get(wid)
+            if w_act and not w_act.get("benar") and w_act["label"] not in wrong_labels:
+                wrong_labels.append(w_act["label"])
+
+    max_poin = quiz_points(quiz_item)
+    poin = max(50, max_poin - 15 * len(wrong_labels)) if wrong_labels else max_poin
+
+    return {
+        "mode": "desktop_sim",
+        "is_correct": True,
+        "chosen_label": chosen_act["label"],
+        "wrong_attempts": wrong_labels,
+        "evidence_count": len(required_ids),
+        "auto_update": True,
+        "poin": poin,
+        "summary": quiz_item["pencegahan"]["ringkasan"],
+    }, None
 
 
 def validasi_masuk(username, kelompok):
@@ -133,9 +198,67 @@ def quiz():
             return redirect(url_for("quiz"))
 
         quiz_item = QUIZZES[step]
+        correct_list = correct_actions(quiz_item)
+
+        if is_simulation(quiz_item):
+            sim_actions_btns = shuffled_simulation_actions(quiz_item)
+            try:
+                payload = json.loads(request.form.get("sim_payload", "{}"))
+            except (ValueError, TypeError):
+                payload = {}
+
+            sim_result, sim_error = evaluate_desktop_sim(quiz_item, payload)
+            if sim_error:
+                earned_points, total_points = calculate_points(answers)
+                return render_template(
+                    "quiz.html",
+                    step_num=step + 1,
+                    total=total,
+                    quiz=quiz_item,
+                    sim_actions_btns=sim_actions_btns,
+                    options=[],
+                    multi_select=False,
+                    correct_list=correct_list,
+                    selected=[],
+                    earned_points=earned_points,
+                    total_points=total_points,
+                    feedback=None,
+                    error=sim_error,
+                    **session_context(),
+                )
+
+            answers[str(quiz_item["id"])] = sim_result
+            session["answers"] = answers
+            earned_points, total_points = calculate_points(answers)
+
+            return render_template(
+                "quiz.html",
+                step_num=step + 1,
+                total=total,
+                quiz=quiz_item,
+                sim_actions_btns=sim_actions_btns,
+                options=[],
+                multi_select=False,
+                correct_list=correct_list,
+                selected=[],
+                earned_points=earned_points,
+                total_points=total_points,
+                feedback={
+                    "mode": "desktop_sim",
+                    "chosen_list": [sim_result["chosen_label"]],
+                    "wrong_attempts": sim_result["wrong_attempts"],
+                    "summary": sim_result["summary"],
+                    "poin": sim_result["poin"],
+                    "max_poin": quiz_points(quiz_item),
+                    "is_correct": True,
+                },
+                is_last=next_unanswered_index(answers) is None,
+                error=None,
+                **session_context(),
+            )
+
         options = shuffled_options(quiz_item)
         multi_select = is_multi_select(quiz_item)
-        correct_list = correct_actions(quiz_item)
 
         if multi_select:
             raw_choices = request.form.getlist("choices")
@@ -157,6 +280,7 @@ def quiz():
                 step_num=step + 1,
                 total=total,
                 quiz=quiz_item,
+                sim_actions_btns=[],
                 options=options,
                 multi_select=multi_select,
                 correct_list=correct_list,
@@ -177,6 +301,7 @@ def quiz():
             step_num=step + 1,
             total=total,
             quiz=quiz_item,
+            sim_actions_btns=[],
             options=options,
             multi_select=multi_select,
             correct_list=correct_list,
@@ -184,6 +309,7 @@ def quiz():
             earned_points=earned_points,
             total_points=total_points,
             feedback={
+                "mode": "quiz",
                 "chosen_list": selected,
                 "is_correct": is_answer_correct(quiz_item, stored_answer),
             },
@@ -203,7 +329,8 @@ def quiz():
         step_num=idx + 1,
         total=total,
         quiz=quiz_item,
-        options=shuffled_options(quiz_item),
+        sim_actions_btns=shuffled_simulation_actions(quiz_item) if is_simulation(quiz_item) else [],
+        options=[] if is_simulation(quiz_item) else shuffled_options(quiz_item),
         multi_select=is_multi_select(quiz_item),
         correct_list=correct_actions(quiz_item),
         selected=[],
@@ -233,11 +360,20 @@ def result():
     score = 0
     for item in QUIZZES:
         raw_chosen = answers.get(str(item["id"]), "")
-        chosen_list = normalize_selected(raw_chosen)
         correct_list = correct_actions(item)
         is_correct = is_answer_correct(item, raw_chosen)
         if is_correct:
             score += 1
+
+        if isinstance(raw_chosen, dict) and raw_chosen.get("mode") == "desktop_sim":
+            chosen_list = [raw_chosen.get("chosen_label", "")]
+            summary = raw_chosen.get("summary")
+            myth_triggered = raw_chosen.get("wrong_attempts", [])
+        else:
+            chosen_list = normalize_selected(raw_chosen)
+            summary = None
+            myth_triggered = []
+
         review.append(
             {
                 "judul": item["judul"],
@@ -245,9 +381,10 @@ def result():
                 "chosen_list": chosen_list,
                 "correct_list": correct_list,
                 "is_correct": is_correct,
-                "flag": item.get("flag") if is_correct else None,
-                "poin": quiz_points(item) if is_correct else 0,
+                "poin": earned_quiz_points(item, raw_chosen),
                 "max_poin": quiz_points(item),
+                "summary": summary,
+                "myth_triggered": myth_triggered,
             }
         )
 

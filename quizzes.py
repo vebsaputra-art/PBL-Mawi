@@ -1,59 +1,73 @@
 QUIZZES = [
     {
         "id": 1,
+        "mode": "desktop_sim",
         "judul": "Antivirus & Update Sistem",
-        "poin": 150,
-        "multi_pilih": True,
+        "poin": 100,
         "mitos": "Kalau sudah pasang antivirus, tidak perlu update sistem.",
         "skenario": (
-            "Laptop bagian keuangan berstatus antivirus hijau, tetapi notifikasi "
-            "pembaruan keamanan kritis sudah tertunda 47 hari dan celahnya sedang "
-            "dieksploitasi aktif."
+            "Laptop bagian keuangan menunjukkan ikon proteksi hijau, tetapi notifikasi "
+            "pembaruan sistem terus muncul dan sudah tertunda 47 hari."
         ),
-        "investigasi": [
-            {
-                "judul": "Cek Status Antivirus",
-                "deskripsi": (
-                    "Pastikan ikon hijau hanya menandakan definisi virus terkini, "
-                    "bukan jaminan OS aman."
-                ),
-            },
-            {
-                "judul": "Audit Log Pembaruan",
-                "deskripsi": (
-                    "Periksa pembaruan OS yang tertunda, durasi penundaan, "
-                    "dan status eksploitasi aktif."
-                ),
-            },
-            {
-                "judul": "Eksekusi Remediasi",
-                "deskripsi": (
-                    "Centang seluruh tindakan perbaikan yang diperlukan untuk "
-                    "menambal celah keamanan."
-                ),
-            },
+        "bukti": [
+            {"id": "av_def", "teks": "Status antivirus hanya soal definisi virus"},
+            {"id": "critical_label", "teks": "Pembaruan berlabel keamanan kritis"},
+            {"id": "delayed_47", "teks": "Sudah ditunda 47 hari"},
+            {"id": "behind_3", "teks": "Sistem tertinggal 3 pembaruan"},
+            {"id": "active_exploit", "teks": "Celah sudah dieksploitasi aktif"},
         ],
-        "log_sistem": (
-            "[SYSTEM AUDIT LOG - LAPTOP-FINANCE-04]\n"
-            "Antivirus: ACTIVE (Green) | Virus DB: Up-to-date\n"
-            "OS Patch Status: CRITICAL UPDATE PENDING (Delayed: 47 Days)\n"
-            "Missing Patches: KB5034441, KB5634763, KB5635853 (3 Security Updates behind)\n"
-            "Threat Intel Alert: CVE-2024-XXXX is ACTIVELY EXPLOITED in the wild!"
-        ),
-        "tindakan_benar": [
-            "Pasang pembaruan keamanan kritis sekarang",
-            "Lakukan restart sistem segera setelah instalasi update selesai",
-        ],
+        "tindakan_benar": "Memasang pembaruan sekarang lalu restart",
         "kesalahpahaman": [
-            "Abaikan karena status antivirus sudah hijau",
-            "Matikan notifikasi Windows Update agar tidak mengganggu",
-            "Instal antivirus kedua sebagai pengganti update",
+            "Tunda pembaruan karena antivirus sudah hijau",
+            "Matikan notifikasi pembaruan sistem",
+            "Tambah antivirus kedua sebagai pengganti update",
         ],
-        "flag": "MPBL{p4tch_kritis_dan_r3st4rt_w4j1b}",
-        "langkah_pemulihan": [
-            "Pasang pembaruan keamanan kritis (KB5034441, KB5634763, KB5635853) untuk menutup celah CVE.",
-            "Restart laptop segera agar tambalan keamanan pada sistem operasi aktif sepenuhnya.",
-            "Pastikan tidak ada lagi pembaruan keamanan kritis yang tertunda.",
+        "aksi": [
+            {
+                "id": "patch_restart",
+                "label": "Memasang pembaruan sekarang lalu restart",
+                "benar": True,
+            },
+            {
+                "id": "trust_av",
+                "label": "Tunda pembaruan karena antivirus sudah hijau",
+                "benar": False,
+                "konsekuensi_judul": "Sistem Terkompromi",
+                "konsekuensi_teks": (
+                    "Antivirus hijau hanya memeriksa definisi malware, bukan menambal celah "
+                    "sistem operasi. Penyerang masuk lewat celah update yang tertunda dan "
+                    "mengenkripsi berkas kerja."
+                ),
+            },
+            {
+                "id": "mute_notif",
+                "label": "Matikan notifikasi pembaruan sistem",
+                "benar": False,
+                "konsekuensi_judul": "Celah Terbuka Tanpa Peringatan",
+                "konsekuensi_teks": (
+                    "Notifikasi memang hilang dari layar, tetapi 3 pembaruan kritis tetap "
+                    "belum terpasang dan celahnya terus dieksploitasi secara diam-diam."
+                ),
+            },
+            {
+                "id": "second_av",
+                "label": "Tambah antivirus kedua sebagai pengganti update",
+                "benar": False,
+                "konsekuensi_judul": "Konflik Antivirus & Celah Tetap Terbuka",
+                "konsekuensi_teks": (
+                    "Dua antivirus saling bentrok dan memperlambat kinerja laptop, sementara "
+                    "celah sistem operasi tetap belum tertambal dan berhasil ditembus."
+                ),
+            },
         ],
+        "pencegahan": {
+            "judul": "Pembaruan Sistem > Opsi Lanjutan",
+            "label_toggle": "Unduh & pasang pembaruan keamanan secara otomatis",
+            "jam_aktif": "Jam aktif: 08.00 - 21.00 (restart otomatis hanya di luar jam kerja)",
+            "ringkasan": (
+                "Pembaruan keamanan terpasang, laptop sudah di-restart, dan pembaruan "
+                "otomatis aktif agar celah serupa tidak tertunda lagi."
+            ),
+        },
     },
 ]

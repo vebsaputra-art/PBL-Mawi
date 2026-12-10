@@ -1,169 +1,583 @@
 {% extends "base.html" %}
 
 {% block title %}
-Quiz {{ step_num }}/{{ total }} - {{ quiz.judul }}
+Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
 {% endblock %}
 
 {% block extra_css %}
 
-/* Mengatur ukuran halaman quiz */
 .box {
-    max-width: 680px;
+    max-width: 920px;
     width: 100%;
 }
 
-/* Header lab & skor */
-.lab-header {
+.case-header {
     display: flex;
     justify-content: space-between;
-    align-items: baseline;
+    align-items: flex-start;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 12px;
     padding-bottom: 12px;
     margin-bottom: 14px;
     border-bottom: 1px solid #e5e7eb;
 }
 
-.lab-kicker {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.03em;
-    color: #555;
-    margin: 0;
-}
-
-.score-badge {
-    font-size: 13px;
-    font-weight: 700;
-    color: #111;
-    background: #f3f4f6;
-    border: 1px solid #d1d5db;
-    padding: 3px 8px;
-    margin: 0;
-}
-
-/* Progress quiz */
 .progress {
     font-size: 13px;
     color: #555;
-    margin: 0 0 6px;
+    margin: 0 0 4px;
 }
 
-/* Bagian informasi quiz */
-.section {
-    margin: 14px 0;
-    padding: 14px;
+.case-header h1 {
+    margin: 0;
+}
+
+.score-pill {
+    font-size: 13px;
+    font-weight: 600;
+    color: #222;
+    background: #f3f4f6;
+    border: 1px solid #d1d5db;
+    padding: 5px 10px;
+    margin: 0;
+}
+
+.brief {
     background: #f9fafb;
     border: 1px solid #e5e7eb;
+    padding: 12px 14px;
+    margin: 0 0 16px;
 }
 
-.section-title {
-    font-size: 14px;
-    font-weight: 700;
-    color: #111;
-    margin: 0 0 8px;
-}
-
-.section p {
+.brief p {
     margin: 0 0 6px;
+    font-size: 14px;
 }
 
-.section p:last-child {
+.brief p:last-child {
     margin-bottom: 0;
 }
 
-/* Daftar langkah investigasi & bukti */
-.step-list,
-.bukti-list {
-    margin: 6px 0 0;
-    padding-left: 20px;
+/* Workspace simulasi 2 kolom */
+.sim-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: stretch;
 }
 
-.step-list li,
-.bukti-list li {
-    margin-bottom: 6px;
+/* Layar laptop simulasi */
+.laptop-screen {
+    position: relative;
+    min-height: 410px;
+    background: linear-gradient(160deg, #dde6f0 0%, #c8d6e5 100%);
+    border: 1px solid #b6c4d4;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
 }
 
-.step-list li:last-child,
-.bukti-list li:last-child {
-    margin-bottom: 0;
+.desktop-area {
+    position: relative;
+    flex: 1;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-/* Log sistem terformat */
-.log-box {
-    margin: 6px 0 0;
-    padding: 12px;
-    background: #111827;
-    color: #e5e7eb;
-    border: 1px solid #1f2937;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 12.5px;
-    line-height: 1.55;
-    overflow-x: auto;
-    white-space: pre;
-}
-
-.mitigation-hint {
+.desktop-hint-empty {
     font-size: 13px;
-    color: #444;
+    color: #475569;
+    text-align: center;
+    max-width: 280px;
+    line-height: 1.5;
+}
+
+/* Jendela OS */
+.os-window {
+    width: 100%;
+    max-width: 410px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+    display: none;
+    z-index: 2;
+}
+
+.os-window.is-open {
+    display: block;
+}
+
+.win-titlebar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.win-close {
+    background: none;
+    border: none;
+    font-size: 16px;
+    line-height: 1;
+    color: #64748b;
+    cursor: pointer;
+    padding: 0 4px;
+}
+
+.win-close:hover {
+    color: #0f172a;
+}
+
+.win-body {
+    padding: 14px;
+    font-size: 13px;
+    color: #334155;
+}
+
+.win-status-ok {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 11px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #166534;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.win-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.win-row:last-of-type {
+    border-bottom: none;
+}
+
+.win-note {
+    margin: 10px 0 0;
+    padding-top: 8px;
+    border-top: 1px solid #e2e8f0;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.win-btn-sm {
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    background: #fff;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.win-btn-sm:hover {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+}
+
+.win-btn-primary {
+    background: #222;
+    color: #fff;
+    border-color: #222;
+}
+
+.win-btn-primary:hover {
+    background: #3f3f46;
+    border-color: #3f3f46;
+}
+
+.update-badge {
+    display: inline-block;
+    padding: 2px 7px;
+    font-size: 11px;
+    font-weight: 700;
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+.detail-box {
+    display: none;
+    margin-top: 10px;
+    padding: 10px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    font-size: 12.5px;
+    line-height: 1.45;
+}
+
+.detail-box.is-open {
+    display: block;
+}
+
+/* Layar proses update & konsekuensi */
+.desktop-overlay {
+    display: none;
+    width: 100%;
+    max-width: 390px;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    padding: 18px;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+    z-index: 4;
+    text-align: left;
+}
+
+.desktop-overlay.is-open {
+    display: block;
+}
+
+.overlay-danger {
+    border-color: #f87171;
+    background: #fef2f2;
+    color: #7f1d1d;
+}
+
+.overlay-danger h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: #991b1b;
+}
+
+.overlay-danger p {
+    margin: 0 0 14px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.progress-track {
+    width: 100%;
+    height: 8px;
+    background: #e2e8f0;
+    margin: 12px 0 6px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: #222;
+    transition: width 0.8s ease;
+}
+
+/* Toggle pencegahan */
+.toggle-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    margin: 10px 0;
+}
+
+.toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.toggle-pill {
+    position: relative;
+    width: 38px;
+    height: 20px;
+    background: #cbd5e1;
+    border-radius: 999px;
+    transition: background 0.15s;
+}
+
+.toggle-pill::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    background: #fff;
+    border-radius: 50%;
+    transition: transform 0.15s;
+}
+
+.toggle-btn.is-on .toggle-pill {
+    background: #166534;
+}
+
+.toggle-btn.is-on .toggle-pill::after {
+    transform: translateX(18px);
+}
+
+/* Notifikasi toast di pojok kanan bawah desktop */
+.desktop-toast {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    width: 270px;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+    padding: 11px 12px;
+    z-index: 3;
+    display: none;
+}
+
+.desktop-toast.is-open {
+    display: block;
+}
+
+.toast-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 4px;
+}
+
+.toast-text {
+    font-size: 12px;
+    color: #475569;
+    margin: 0 0 10px;
+    line-height: 1.4;
+}
+
+.toast-actions {
+    display: flex;
+    gap: 6px;
+}
+
+/* Taskbar laptop */
+.taskbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 10px;
+    background: #f1f5f9;
+    border-top: 1px solid #cbd5e1;
+    font-size: 12px;
+    color: #1e293b;
+}
+
+.taskbar-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.taskbar-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1e293b;
+    cursor: pointer;
+}
+
+.taskbar-btn:hover {
+    background: #e2e8f0;
+}
+
+.tray-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #dc2626;
+    display: inline-block;
+}
+
+.tray-dot.is-clean {
+    background: #16a34a;
+}
+
+.taskbar-clock {
+    font-size: 12px;
+    color: #475569;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Panel kanan: bukti & pilihan tindakan */
+.side-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.panel-card {
+    border: 1px solid #e5e7eb;
+    background: #fff;
+    padding: 13px;
+}
+
+.panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     margin: 0 0 10px;
 }
 
-/* PILIHAN JAWABAN: TERSUSUN KE BAWAH */
+.panel-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #111;
+    margin: 0;
+}
+
+.panel-count {
+    font-size: 12px;
+    color: #555;
+}
+
+.evidence-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.evidence-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 7px 9px;
+    font-size: 12.5px;
+    line-height: 1.4;
+    border: 1px dashed #d1d5db;
+    background: #f9fafb;
+    color: #6b7280;
+}
+
+.evidence-item.is-found {
+    border-style: solid;
+    border-color: #bbf7d0;
+    background: #f0fdf4;
+    color: #166534;
+    font-weight: 500;
+}
+
+.ev-mark {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    margin-top: 1px;
+}
+
+.evidence-item.is-found .ev-mark {
+    border-color: #16a34a;
+    background: #16a34a;
+    color: #fff;
+}
+
+.action-note {
+    font-size: 12.5px;
+    color: #555;
+    margin: 0 0 10px;
+    line-height: 1.4;
+}
+
+.sim-actions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sim-choice-btn {
+    width: 100%;
+    text-align: left;
+    padding: 10px 11px;
+    font-size: 13px;
+    line-height: 1.4;
+    background: #fff;
+    color: #111;
+    border: 1px solid #d1d5db;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.sim-choice-btn:hover:not(:disabled) {
+    background: #f3f4f6;
+    border-color: #6b7280;
+}
+
+.sim-choice-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    background: #f9fafb;
+}
+
+.guide-bar {
+    margin-top: 12px;
+    padding: 10px 12px;
+    font-size: 13px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    color: #334155;
+}
+
+.guide-bar.is-done {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+    color: #166534;
+}
+
+/* Fallback quiz standar */
 .option-list {
     display: flex;
     flex-direction: column;
-    align-items: stretch;
-    width: 100%;
     gap: 10px;
     margin: 10px 0 18px;
 }
 
-/* Kotak setiap pilihan */
 .option-item {
     display: flex;
-    flex-direction: row;
     align-items: flex-start;
-    width: 100%;
-    padding: 12px;
     gap: 10px;
-    box-sizing: border-box;
+    padding: 12px;
     border: 1px solid #ddd;
-    border-radius: 5px;
     background: #fff;
     font-size: 14px;
-    line-height: 1.5;
-    cursor: pointer;
-    margin: 0;
-}
-
-/* Radio & checkbox */
-.option-item input[type="radio"],
-.option-item input[type="checkbox"] {
-    flex-shrink: 0;
-    margin: 4px 0 0;
     cursor: pointer;
 }
 
-/* Teks pilihan */
-.option-item span {
-    display: block;
-    flex: 1;
-}
-
-/* Efek ketika pilihan disentuh */
-.option-item:hover {
-    background: #f5f5f5;
-    border-color: #999;
-}
-
-/* Ketika pilihan dipilih */
 .option-item:has(input:checked) {
     background: #f0f4ff;
     border-color: #6478d3;
 }
 
-/* Pesan error */
 .error {
     background: #fef2f2;
     border: 1px solid #f87171;
@@ -173,7 +587,6 @@ Quiz {{ step_num }}/{{ total }} - {{ quiz.judul }}
     margin: 12px 0;
 }
 
-/* Feedback jawaban */
 .feedback {
     padding: 14px;
     border: 1px solid #ddd;
@@ -195,11 +608,7 @@ Quiz {{ step_num }}/{{ total }} - {{ quiz.judul }}
 
 .feedback-title {
     font-weight: 700;
-    margin: 0 0 8px;
-}
-
-.feedback p {
-    margin: 6px 0;
+    margin: 0 0 6px;
 }
 
 .feedback-list {
@@ -207,33 +616,18 @@ Quiz {{ step_num }}/{{ total }} - {{ quiz.judul }}
     padding-left: 20px;
 }
 
-.feedback-list li {
-    margin-bottom: 4px;
+.btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
 }
 
-.flag-code {
-    display: inline-block;
-    padding: 2px 6px;
-    background: #dcfce7;
-    border: 1px solid #86efac;
-    border-radius: 3px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 13px;
-    color: #14532d;
-}
-
-/* Tampilan HP */
-@media (max-width: 600px) {
-    body {
-        padding: 16px 10px;
+@media (max-width: 780px) {
+    .sim-layout {
+        grid-template-columns: 1fr;
     }
 
-    .box {
-        padding: 18px;
-    }
-
-    .option-item {
-        padding: 12px;
+    .laptop-screen {
+        min-height: 360px;
     }
 }
 
@@ -242,96 +636,51 @@ Quiz {{ step_num }}/{{ total }} - {{ quiz.judul }}
 
 {% block content %}
 
-<div class="lab-header">
-    <p class="lab-kicker">MPBL-MythBuster // Incident Response Lab</p>
-    <p class="score-badge">Skor: {{ earned_points }} / {{ total_points }} PTS</p>
+<div class="case-header">
+    <div>
+        <p class="progress">Kasus {{ step_num }} dari {{ total }}</p>
+        <h1>{{ quiz.judul }}</h1>
+    </div>
+    <p class="score-pill">Skor: {{ earned_points }} / {{ total_points }} PTS</p>
 </div>
 
-<p class="progress">
-    Kasus {{ step_num }} dari {{ total }}
-</p>
-
-<h1>{{ quiz.judul }}</h1>
-
-<!-- 1. TARGET MITOS -->
-<div class="section">
-    <p class="section-title">1. Target Mitos</p>
-    <p><strong>Klaim Mitos:</strong> "{{ quiz.mitos }}"</p>
-    <p><strong>Skenario:</strong> {{ quiz.skenario }}</p>
+<div class="brief">
+    <p><strong>Mitos:</strong> "{{ quiz.mitos }}"</p>
+    <p><strong>Situasi:</strong> {{ quiz.skenario }}</p>
 </div>
 
-<!-- 2. LANGKAH-LANGKAH INVESTIGASI -->
-{% if quiz.investigasi %}
-<div class="section">
-    <p class="section-title">2. Langkah-Langkah Investigasi</p>
-    <ol class="step-list">
-        {% for step in quiz.investigasi %}
-            <li><strong>{{ step.judul }}:</strong> {{ step.deskripsi }}</li>
-        {% endfor %}
-    </ol>
-</div>
-{% endif %}
-
-<!-- 3. BUKTI LOG SISTEM -->
-{% if quiz.log_sistem %}
-<div class="section">
-    <p class="section-title">3. Bukti Log Sistem</p>
-    <pre class="log-box">{{ quiz.log_sistem }}</pre>
-</div>
-{% elif quiz.bukti %}
-<div class="section">
-    <p class="section-title">3. Bukti</p>
-    <ul class="bukti-list">
-        {% for item in quiz.bukti %}
-            <li>{{ item }}</li>
-        {% endfor %}
-    </ul>
-</div>
-{% endif %}
-
-<!-- PESAN ERROR -->
 {% if error %}
     <div class="error">{{ error }}</div>
 {% endif %}
 
-<!-- FEEDBACK JAWABAN -->
 {% if feedback %}
 
     <div class="feedback {{ 'feedback-ok' if feedback.is_correct else 'feedback-bad' }}">
         <p class="feedback-title">
-            {{ '[BERHASIL] Mitigasi Terverifikasi!' if feedback.is_correct else '[BELUM TEPAT] Mitigasi Belum Lengkap / Masih Kesalahpahaman' }}
+            {{ 'Kasus selesai ditangani' if feedback.is_correct else 'Masih kesalahpahaman' }}
         </p>
 
-        {% if feedback.is_correct and quiz.flag %}
-            <p>
-                <strong>Captured Flag:</strong>
-                <code class="flag-code">{{ quiz.flag }}</code>
-            </p>
+        {% if feedback.summary %}
+            <p>{{ feedback.summary }}</p>
         {% endif %}
 
-        <p><strong>Pilihan kamu:</strong></p>
-        <ul class="feedback-list">
-            {% for chosen in feedback.chosen_list %}
-                <li>{{ chosen }}</li>
-            {% endfor %}
-        </ul>
+        {% if feedback.mode == 'desktop_sim' %}
+            <p><strong>Poin diperoleh:</strong> {{ feedback.poin }} / {{ feedback.max_poin }} PTS</p>
+        {% endif %}
+
+        {% if feedback.wrong_attempts %}
+            <p><strong>Tindakan kurang tepat yang sempat dicoba:</strong></p>
+            <ul class="feedback-list">
+                {% for w in feedback.wrong_attempts %}
+                    <li>{{ w }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <p><strong>Tindakan akhir:</strong> {{ feedback.chosen_list | join(', ') }}</p>
 
         {% if not feedback.is_correct %}
-            <p><strong>Tindakan mitigasi yang tepat:</strong></p>
-            <ul class="feedback-list">
-                {% for act in correct_list %}
-                    <li>{{ act }}</li>
-                {% endfor %}
-            </ul>
-        {% endif %}
-
-        {% if quiz.langkah_pemulihan %}
-            <p><strong>Urutan Langkah Pemulihan yang Benar:</strong></p>
-            <ul class="feedback-list">
-                {% for langkah in quiz.langkah_pemulihan %}
-                    <li>{{ langkah }}</li>
-                {% endfor %}
-            </ul>
+            <p><strong>Tindakan benar:</strong> {{ correct_list | join(', ') }}</p>
         {% endif %}
     </div>
 
@@ -339,58 +688,433 @@ Quiz {{ step_num }}/{{ total }} - {{ quiz.judul }}
         <a class="btn" href="{{ url_for('quiz') }}">
             {{ 'Lihat Hasil' if is_last else 'Lanjut ke Kasus Berikutnya' }}
         </a>
-        <a class="btn btn-secondary" href="{{ url_for('index') }}">
-            Beranda
-        </a>
+        <a class="btn btn-secondary" href="{{ url_for('index') }}">Beranda</a>
     </div>
+
+{% elif quiz.mode == 'desktop_sim' %}
+
+    <div class="sim-layout">
+        <!-- KIRI: SIMULASI DESKTOP LAPTOP -->
+        <div class="laptop-screen">
+            <div class="desktop-area">
+                <p class="desktop-hint-empty" id="desktop-empty-hint">
+                    Klik ikon di taskbar atau notifikasi di pojok kanan bawah untuk memeriksa kondisi laptop.
+                </p>
+
+                <!-- Jendela 1: Keamanan Perangkat -->
+                <div class="os-window" id="win-av">
+                    <div class="win-titlebar">
+                        <span>Keamanan Perangkat</span>
+                        <button type="button" class="win-close" data-close="win-av" aria-label="Tutup">&times;</button>
+                    </div>
+                    <div class="win-body">
+                        <div class="win-status-ok">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                <path d="m9 12 2 2 4-4"/>
+                            </svg>
+                            <span>Perangkat dalam kondisi terlindungi</span>
+                        </div>
+                        <div class="win-row">
+                            <span>Perlindungan virus &amp; ancaman</span>
+                            <strong>Definisi terbaru</strong>
+                        </div>
+                        <div class="win-row">
+                            <span>Pemindaian terakhir</span>
+                            <span>Hari ini &middot; 0 ancaman</span>
+                        </div>
+                        <p class="win-note">
+                            Panel ini hanya melaporkan pemindaian dan definisi virus, bukan status pembaruan sistem operasi.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Jendela 2: Pembaruan Sistem -->
+                <div class="os-window" id="win-update">
+                    <div class="win-titlebar">
+                        <span>Pembaruan Sistem</span>
+                        <button type="button" class="win-close" data-close="win-update" aria-label="Tutup">&times;</button>
+                    </div>
+                    <div class="win-body">
+                        <div class="win-row">
+                            <div>
+                                <span class="update-badge">Pembaruan Keamanan Kritis</span>
+                                <div style="margin-top: 4px; font-weight: 600;">KB5034441 &amp; 2 paket lain</div>
+                            </div>
+                            <button type="button" class="win-btn-sm" id="btn-update-detail">Lihat detail</button>
+                        </div>
+                        <div class="win-row">
+                            <span>Durasi penundaan</span>
+                            <strong>Tertunda 47 hari</strong>
+                        </div>
+                        <div class="win-row">
+                            <span>Antrean pemasangan</span>
+                            <strong>3 pembaruan tertinggal</strong>
+                        </div>
+                        <div class="detail-box" id="update-detail-box">
+                            <strong>Rincian kerentanan:</strong> Menambal celah eksekusi kode jarak jauh pada komponen sistem.
+                            Status ancaman: celah sudah dieksploitasi secara aktif.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jendela 3: Proses Pemasangan & Restart -->
+                <div class="desktop-overlay" id="win-progress">
+                    <strong id="progress-title">Memasang pembaruan keamanan...</strong>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <p style="margin: 6px 0 0; font-size: 12.5px; color: #475569;" id="progress-desc">
+                        Mengunduh dan memasang 3 paket pembaruan sistem.
+                    </p>
+                </div>
+
+                <!-- Jendela 4: Langkah Pencegahan -->
+                <div class="os-window" id="win-prevent">
+                    <div class="win-titlebar">
+                        <span>{{ quiz.pencegahan.judul }}</span>
+                    </div>
+                    <div class="win-body">
+                        <div class="win-status-ok">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path d="M20 6 9 17l-5-5"/>
+                            </svg>
+                            <span>Pembaruan terpasang &amp; laptop telah di-restart</span>
+                        </div>
+                        <p style="margin: 0 0 8px;">Aktifkan pencegahan berikut agar pembaruan keamanan tidak tertunda lagi:</p>
+                        <div class="toggle-row">
+                            <span style="font-weight: 600;">{{ quiz.pencegahan.label_toggle }}</span>
+                            <button type="button" class="toggle-btn" id="btn-auto-toggle" aria-pressed="false">
+                                <span class="toggle-pill"></span>
+                                <span id="toggle-text">Mati</span>
+                            </button>
+                        </div>
+                        <p class="win-note">{{ quiz.pencegahan.jam_aktif }}</p>
+                    </div>
+                </div>
+
+                <!-- Overlay Konsekuensi Kesalahan -->
+                <div class="desktop-overlay overlay-danger" id="win-fail">
+                    <h3 id="fail-title">Terjadi Insiden</h3>
+                    <p id="fail-desc"></p>
+                    <button type="button" class="btn" id="btn-retry-desktop">Coba Lagi</button>
+                </div>
+
+                <!-- Toast Notifikasi Awal -->
+                <div class="desktop-toast is-open" id="desktop-toast">
+                    <p class="toast-title">Pembaruan Sistem</p>
+                    <p class="toast-text">Pembaruan keamanan penting tersedia untuk perangkat ini.</p>
+                    <div class="toast-actions">
+                        <button type="button" class="win-btn-sm win-btn-primary" id="btn-toast-open">Lihat pembaruan</button>
+                        <button type="button" class="win-btn-sm" id="btn-toast-later">Nanti</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Taskbar -->
+            <div class="taskbar">
+                <div class="taskbar-group">
+                    <button type="button" class="taskbar-btn" id="taskbar-av">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2.2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                        <span>Proteksi: Aktif</span>
+                    </button>
+                    <button type="button" class="taskbar-btn" id="taskbar-update">
+                        <span class="tray-dot" id="tray-dot"></span>
+                        <span id="tray-label">Pembaruan Sistem</span>
+                    </button>
+                </div>
+                <span class="taskbar-clock">10:15</span>
+            </div>
+        </div>
+
+        <!-- KANAN: PAPAN BUKTI & TINDAKAN -->
+        <div class="side-panel">
+            <div class="panel-card">
+                <div class="panel-head">
+                    <p class="panel-title">Temuan Bukti</p>
+                    <span class="panel-count"><span id="ev-count">0</span> / {{ quiz.bukti | length }}</span>
+                </div>
+                <ul class="evidence-list">
+                    {% for b in quiz.bukti %}
+                        <li class="evidence-item" data-ev-id="{{ b.id }}" data-ev-text="{{ b.teks }}">
+                            <span class="ev-mark">&nbsp;</span>
+                            <span class="ev-text">Bukti belum ditemukan</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="panel-card">
+                <div class="panel-head">
+                    <p class="panel-title">Tindakan Penanganan</p>
+                </div>
+                <p class="action-note" id="action-note">
+                    Temukan seluruh 5 bukti pada layar laptop untuk membuka pilihan tindakan.
+                </p>
+                <div class="sim-actions-list">
+                    {% for act in sim_actions_btns %}
+                        <button
+                            type="button"
+                            class="sim-choice-btn js-action-btn"
+                            data-action-id="{{ act.id }}"
+                            disabled
+                        >
+                            {{ act.label }}
+                        </button>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="guide-bar" id="guide-bar">
+        Mulai dengan memeriksa ikon <strong>Proteksi: Aktif</strong> dan notifikasi <strong>Pembaruan Sistem</strong> di layar laptop.
+    </div>
+
+    <form method="POST" id="sim-form">
+        <input type="hidden" name="step" value="{{ step_num - 1 }}">
+        <input type="hidden" name="sim_payload" id="sim-payload-input" value="{}">
+        <div class="actions">
+            <button type="submit" class="btn" id="btn-submit-sim" disabled>Selesaikan Kasus</button>
+            <a class="btn btn-secondary" href="{{ url_for('index') }}">Beranda</a>
+        </div>
+    </form>
+
+    <script>
+        (function () {
+            const actionsData = {{ sim_actions_btns | tojson }};
+            const totalEvidence = {{ quiz.bukti | length }};
+            const actionMap = {};
+            actionsData.forEach(function (item) {
+                actionMap[item.id] = item;
+            });
+
+            const state = {
+                evidenceFound: [],
+                wrongActions: [],
+                chosenAction: null,
+                autoUpdate: false,
+                phase: "investigate",
+            };
+
+            const winAv = document.getElementById("win-av");
+            const winUpdate = document.getElementById("win-update");
+            const winProgress = document.getElementById("win-progress");
+            const winPrevent = document.getElementById("win-prevent");
+            const winFail = document.getElementById("win-fail");
+            const toast = document.getElementById("desktop-toast");
+            const emptyHint = document.getElementById("desktop-empty-hint");
+            const detailBox = document.getElementById("update-detail-box");
+            const guideBar = document.getElementById("guide-bar");
+            const actionNote = document.getElementById("action-note");
+            const evCount = document.getElementById("ev-count");
+            const payloadInput = document.getElementById("sim-payload-input");
+            const submitBtn = document.getElementById("btn-submit-sim");
+            const trayDot = document.getElementById("tray-dot");
+            const trayLabel = document.getElementById("tray-label");
+
+            function closeAllWindows() {
+                [winAv, winUpdate, winProgress, winPrevent, winFail].forEach(function (el) {
+                    el.classList.remove("is-open");
+                });
+                emptyHint.style.display = "block";
+            }
+
+            function openWindow(win) {
+                closeAllWindows();
+                emptyHint.style.display = "none";
+                win.classList.add("is-open");
+            }
+
+            function unlockEvidence(ids) {
+                ids.forEach(function (id) {
+                    if (!state.evidenceFound.includes(id)) {
+                        state.evidenceFound.push(id);
+                    }
+                    const li = document.querySelector('.evidence-item[data-ev-id="' + id + '"]');
+                    if (li && !li.classList.contains("is-found")) {
+                        li.classList.add("is-found");
+                        li.querySelector(".ev-mark").innerHTML = "&#10003;";
+                        li.querySelector(".ev-text").textContent = li.getAttribute("data-ev-text");
+                    }
+                });
+
+                evCount.textContent = String(state.evidenceFound.length);
+
+                if (state.evidenceFound.length >= totalEvidence && state.phase === "investigate") {
+                    actionNote.textContent = "Semua bukti terkumpul. Pilih tindakan penanganan yang tepat.";
+                    document.querySelectorAll(".js-action-btn").forEach(function (btn) {
+                        btn.disabled = false;
+                    });
+                    guideBar.textContent = "Bukti sudah lengkap. Tentukan tindakan untuk menangani laptop ini.";
+                }
+            }
+
+            function syncPayload() {
+                payloadInput.value = JSON.stringify({
+                    evidence_found: state.evidenceFound,
+                    wrong_actions: state.wrongActions,
+                    chosen_action: state.chosenAction,
+                    auto_update: state.autoUpdate,
+                });
+                submitBtn.disabled = !(state.chosenAction && state.autoUpdate);
+            }
+
+            document.getElementById("taskbar-av").addEventListener("click", function () {
+                if (state.phase !== "investigate") return;
+                openWindow(winAv);
+                unlockEvidence(["av_def"]);
+                if (state.evidenceFound.length < totalEvidence) {
+                    guideBar.textContent = "Antivirus hanya memeriksa definisi virus. Cek juga menu Pembaruan Sistem.";
+                }
+            });
+
+            function openUpdateWindow() {
+                if (state.phase !== "investigate") return;
+                toast.classList.remove("is-open");
+                openWindow(winUpdate);
+                unlockEvidence(["critical_label", "delayed_47", "behind_3"]);
+                if (!state.evidenceFound.includes("active_exploit")) {
+                    guideBar.textContent = "Klik 'Lihat detail' di jendela Pembaruan Sistem untuk memeriksa tingkat risikonya.";
+                }
+            }
+
+            document.getElementById("taskbar-update").addEventListener("click", openUpdateWindow);
+            document.getElementById("btn-toast-open").addEventListener("click", openUpdateWindow);
+            document.getElementById("btn-toast-later").addEventListener("click", function () {
+                toast.classList.remove("is-open");
+            });
+
+            document.getElementById("btn-update-detail").addEventListener("click", function () {
+                detailBox.classList.add("is-open");
+                unlockEvidence(["active_exploit"]);
+            });
+
+            document.querySelectorAll(".win-close").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    const target = document.getElementById(btn.getAttribute("data-close"));
+                    if (target) {
+                        target.classList.remove("is-open");
+                    }
+                    emptyHint.style.display = "block";
+                });
+            });
+
+            document.querySelectorAll(".js-action-btn").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    if (state.phase !== "investigate") return;
+                    const id = btn.getAttribute("data-action-id");
+                    const act = actionMap[id];
+                    if (!act) return;
+
+                    toast.classList.remove("is-open");
+
+                    if (!act.benar) {
+                        state.phase = "failed";
+                        if (!state.wrongActions.includes(id)) {
+                            state.wrongActions.push(id);
+                        }
+                        document.getElementById("fail-title").textContent = act.konsekuensi_judul;
+                        document.getElementById("fail-desc").textContent = act.konsekuensi_teks;
+                        openWindow(winFail);
+                        guideBar.textContent = "Tindakan tersebut tidak menutup celah sistem. Klik 'Coba Lagi' pada layar laptop.";
+                        syncPayload();
+                        return;
+                    }
+
+                    state.phase = "installing";
+                    state.chosenAction = id;
+                    document.querySelectorAll(".js-action-btn").forEach(function (b) {
+                        b.disabled = true;
+                    });
+
+                    const fill = document.getElementById("progress-fill");
+                    const title = document.getElementById("progress-title");
+                    const desc = document.getElementById("progress-desc");
+                    fill.style.width = "0%";
+                    title.textContent = "Memasang 3 pembaruan keamanan...";
+                    desc.textContent = "Mengunduh dan memasang pembaruan sistem operasi.";
+                    openWindow(winProgress);
+                    guideBar.textContent = "Sedang memasang pembaruan dan menyiapkan restart sistem...";
+
+                    setTimeout(function () {
+                        fill.style.width = "60%";
+                    }, 50);
+
+                    setTimeout(function () {
+                        title.textContent = "Memulai ulang laptop...";
+                        desc.textContent = "Menerapkan tambalan keamanan pada sistem operasi.";
+                        fill.style.width = "100%";
+                    }, 700);
+
+                    setTimeout(function () {
+                        state.phase = "prevent";
+                        trayDot.classList.add("is-clean");
+                        trayLabel.textContent = "Sistem Terkini";
+                        openWindow(winPrevent);
+                        guideBar.textContent = "Terakhir, aktifkan pembaruan otomatis di layar laptop sebagai langkah pencegahan.";
+                        syncPayload();
+                    }, 1450);
+                });
+            });
+
+            document.getElementById("btn-retry-desktop").addEventListener("click", function () {
+                state.phase = "investigate";
+                closeAllWindows();
+                document.querySelectorAll(".js-action-btn").forEach(function (btn) {
+                    btn.disabled = state.evidenceFound.length < totalEvidence;
+                });
+                guideBar.textContent = "Pilih kembali tindakan penanganan yang benar-benar menutup celah keamanan.";
+            });
+
+            const toggleBtn = document.getElementById("btn-auto-toggle");
+            const toggleText = document.getElementById("toggle-text");
+            toggleBtn.addEventListener("click", function () {
+                if (state.phase !== "prevent") return;
+                state.autoUpdate = !state.autoUpdate;
+                toggleBtn.classList.toggle("is-on", state.autoUpdate);
+                toggleBtn.setAttribute("aria-pressed", state.autoUpdate ? "true" : "false");
+                toggleText.textContent = state.autoUpdate ? "Aktif" : "Mati";
+
+                if (state.autoUpdate) {
+                    guideBar.textContent = "Pencegahan aktif. Klik 'Selesaikan Kasus' untuk menyimpan hasil simulasi.";
+                    guideBar.classList.add("is-done");
+                } else {
+                    guideBar.textContent = "Aktifkan pembaruan otomatis untuk menyelesaikan langkah pencegahan.";
+                    guideBar.classList.remove("is-done");
+                }
+                syncPayload();
+            });
+
+            syncPayload();
+        })();
+    </script>
 
 {% else %}
 
-    <!-- 4. EKSEKUSI TINDAKAN MITIGASI -->
-    <h2>{{ '4. Eksekusi Tindakan Mitigasi' if quiz.investigasi else 'Pilih tindakan yang benar' }}</h2>
-
-    <p class="mitigation-hint">
-        {% if multi_select %}
-            Centang semua tindakan yang tepat (jawaban bisa lebih dari satu):
-        {% else %}
-            Pilih satu tindakan yang paling tepat:
-        {% endif %}
+    <h2>Pilih tindakan yang benar</h2>
+    <p style="font-size: 13px; color: #555; margin: 0 0 10px;">
+        {{ 'Centang semua tindakan yang tepat:' if multi_select else 'Pilih satu tindakan yang paling tepat:' }}
     </p>
-
     <form method="POST">
         <input type="hidden" name="step" value="{{ step_num - 1 }}">
-
         <div class="option-list">
             {% for option in options %}
                 <label class="option-item">
                     {% if multi_select %}
-                        <input
-                            type="checkbox"
-                            name="choices"
-                            value="{{ option }}"
-                            {% if option in selected %}checked{% endif %}
-                        >
+                        <input type="checkbox" name="choices" value="{{ option }}" {% if option in selected %}checked{% endif %}>
                     {% else %}
-                        <input
-                            type="radio"
-                            name="choice"
-                            value="{{ option }}"
-                            {% if option in selected %}checked{% endif %}
-                            required
-                        >
+                        <input type="radio" name="choice" value="{{ option }}" {% if option in selected %}checked{% endif %} required>
                     {% endif %}
                     <span>{{ option }}</span>
                 </label>
             {% endfor %}
         </div>
-
         <div class="actions">
-            <button type="submit" class="btn">
-                {{ 'Eksekusi Mitigasi' if multi_select else 'Kirim Jawaban' }}
-            </button>
-            <a class="btn btn-secondary" href="{{ url_for('index') }}">
-                Beranda
-            </a>
+            <button type="submit" class="btn">Kirim Jawaban</button>
+            <a class="btn btn-secondary" href="{{ url_for('index') }}">Beranda</a>
         </div>
     </form>
 
