@@ -4,6 +4,7 @@ QUIZZES = [
         "mode": "desktop_sim",
         "judul": "Antivirus & Update Sistem",
         "poin": 100,
+        "penalti_salah": 25,
         "mitos": "Kalau sudah pasang antivirus, tidak perlu update sistem.",
         "skenario": (
             "Laptop bagian keuangan menunjukkan ikon proteksi hijau, tetapi notifikasi "

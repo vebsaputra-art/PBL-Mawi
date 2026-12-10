@@ -42,6 +42,12 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
     margin: 0;
 }
 
+.score-pill.is-negative {
+    color: #991b1b;
+    background: #fef2f2;
+    border-color: #fca5a5;
+}
+
 .brief {
     background: #f9fafb;
     border: 1px solid #e5e7eb;
@@ -641,7 +647,9 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
         <p class="progress">Kasus {{ step_num }} dari {{ total }}</p>
         <h1>{{ quiz.judul }}</h1>
     </div>
-    <p class="score-pill">Skor: {{ earned_points }} / {{ total_points }} PTS</p>
+    <p class="score-pill {{ 'is-negative' if earned_points < 0 else '' }}" id="live-score-pill">
+        Skor: <span id="live-score-val">{{ earned_points }}</span> / {{ total_points }} PTS
+    </p>
 </div>
 
 <div class="brief">
@@ -796,6 +804,7 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
                 <!-- Overlay Konsekuensi Kesalahan -->
                 <div class="desktop-overlay overlay-danger" id="win-fail">
                     <h3 id="fail-title">Terjadi Insiden</h3>
+                    <p id="fail-penalty" style="font-weight: 700; margin-bottom: 8px;"></p>
                     <p id="fail-desc"></p>
                     <button type="button" class="btn" id="btn-retry-desktop">Coba Lagi</button>
                 </div>
@@ -886,6 +895,8 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
         (function () {
             const actionsData = {{ sim_actions_btns | tojson }};
             const totalEvidence = {{ quiz.bukti | length }};
+            const baseEarnedPoints = {{ earned_points }};
+            const penaltyPerWrong = {{ quiz.get('penalti_salah', 25) }};
             const actionMap = {};
             actionsData.forEach(function (item) {
                 actionMap[item.id] = item;
@@ -914,6 +925,14 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
             const submitBtn = document.getElementById("btn-submit-sim");
             const trayDot = document.getElementById("tray-dot");
             const trayLabel = document.getElementById("tray-label");
+            const liveScorePill = document.getElementById("live-score-pill");
+            const liveScoreVal = document.getElementById("live-score-val");
+
+            function updateLiveScore() {
+                const current = baseEarnedPoints - penaltyPerWrong * state.wrongActions.length;
+                liveScoreVal.textContent = String(current);
+                liveScorePill.classList.toggle("is-negative", current < 0);
+            }
 
             function closeAllWindows() {
                 [winAv, winUpdate, winProgress, winPrevent, winFail].forEach(function (el) {
@@ -1013,13 +1032,16 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
 
                     if (!act.benar) {
                         state.phase = "failed";
-                        if (!state.wrongActions.includes(id)) {
-                            state.wrongActions.push(id);
-                        }
+                        state.wrongActions.push(id);
+                        updateLiveScore();
+                        const totalPenalty = penaltyPerWrong * state.wrongActions.length;
                         document.getElementById("fail-title").textContent = act.konsekuensi_judul;
+                        document.getElementById("fail-penalty").textContent =
+                            "Poin -" + penaltyPerWrong + " PTS (total pengurangan: -" + totalPenalty + " PTS)";
                         document.getElementById("fail-desc").textContent = act.konsekuensi_teks;
                         openWindow(winFail);
-                        guideBar.textContent = "Tindakan tersebut tidak menutup celah sistem. Klik 'Coba Lagi' pada layar laptop.";
+                        guideBar.textContent =
+                            "Tindakan tersebut keliru (-" + penaltyPerWrong + " PTS). Klik 'Coba Lagi' pada layar laptop.";
                         syncPayload();
                         return;
                     }

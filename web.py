@@ -80,11 +80,18 @@ def quiz_points(quiz_item):
     return int(quiz_item.get("poin", 100))
 
 
+def quiz_penalty(quiz_item):
+    """Ambil pengurangan poin untuk setiap langkah yang salah."""
+    return int(quiz_item.get("penalti_salah", 25))
+
+
 def earned_quiz_points(quiz_item, chosen):
     """Hitung poin yang diperoleh peserta untuk satu kasus."""
     if isinstance(chosen, dict) and chosen.get("mode") == "desktop_sim":
         return int(chosen.get("poin", 0))
-    return quiz_points(quiz_item) if is_answer_correct(quiz_item, chosen) else 0
+    if is_answer_correct(quiz_item, chosen):
+        return quiz_points(quiz_item)
+    return -quiz_penalty(quiz_item)
 
 
 def calculate_points(answers):
@@ -134,15 +141,25 @@ def evaluate_desktop_sim(quiz_item, payload):
         return None, "Aktifkan pembaruan otomatis pada langkah pencegahan sebelum menyelesaikan kasus."
 
     raw_wrong = payload.get("wrong_actions", [])
-    wrong_labels = []
+    wrong_counts = {}
+    wrong_order = []
     if isinstance(raw_wrong, list):
         for wid in raw_wrong:
             w_act = act_map.get(wid)
-            if w_act and not w_act.get("benar") and w_act["label"] not in wrong_labels:
-                wrong_labels.append(w_act["label"])
+            if w_act and not w_act.get("benar"):
+                label = w_act["label"]
+                wrong_counts[label] = wrong_counts.get(label, 0) + 1
+                if label not in wrong_order:
+                    wrong_order.append(label)
 
+    wrong_labels = [
+        f"{label} ({wrong_counts[label]}x)" if wrong_counts[label] > 1 else label
+        for label in wrong_order
+    ]
+    total_wrong = sum(wrong_counts.values())
     max_poin = quiz_points(quiz_item)
-    poin = max(50, max_poin - 15 * len(wrong_labels)) if wrong_labels else max_poin
+    penalti = quiz_penalty(quiz_item)
+    poin = max_poin - penalti * total_wrong
 
     return {
         "mode": "desktop_sim",
