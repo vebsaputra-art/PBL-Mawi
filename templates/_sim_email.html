@@ -1,0 +1,348 @@
+<!-- KIRI: SIMULASI KOTAK MASUK & NOTIFIKASI EMAIL -->
+<div class="email-workspace" id="email-workspace">
+    <!-- Topbar Email Client -->
+    <div class="email-topbar">
+        <div class="email-brand-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1e293b" stroke-width="2">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+            <span class="email-brand">Kotak Masuk</span>
+            <span class="email-addr">{{ quiz.email_sim.account }}</span>
+        </div>
+        <div class="email-top-pills">
+            <span class="email-unread-pill" id="mail-unread-pill">{{ quiz.email_sim.emails | length }} belum dibaca</span>
+            <span class="email-mfa-pill" id="mail-mfa-pill">MFA: Nonaktif</span>
+        </div>
+    </div>
+
+    <!-- Pop-up Notifikasi Pesan Masuk -->
+    <div class="notif-stack" id="mail-notif-stack"></div>
+
+    <!-- Daftar Email -->
+    <div class="mail-list" id="mail-list">
+        {% for mail in quiz.email_sim.emails %}
+            <button
+                type="button"
+                class="mail-row is-unread js-mail-row"
+                data-mail-id="{{ mail.id }}"
+            >
+                <div class="mail-row-top">
+                    <span class="mail-sender-wrap">
+                        <span class="mail-dot"></span>
+                        <strong class="mail-sender">{{ mail.sender }}</strong>
+                    </span>
+                    <span class="mail-time">{{ mail.time }}</span>
+                </div>
+                <div class="mail-subject">{{ mail.subject }}</div>
+                <div class="mail-preview">{{ mail.preview }}</div>
+            </button>
+        {% endfor %}
+    </div>
+
+    <!-- Area Baca Pesan / Progres / Pencegahan -->
+    <div class="mail-pane" id="mail-pane">
+        <p class="mail-empty" id="mail-empty">
+            Klik notifikasi yang muncul atau pilih salah satu pesan di kotak masuk untuk membacanya.
+        </p>
+
+        {% for mail in quiz.email_sim.emails %}
+        <div class="mail-reader js-mail-reader" id="reader-{{ mail.id }}">
+            <div class="mail-reader-head">
+                <div>
+                    {% if mail.badge %}
+                        <span class="update-badge">{{ mail.badge }}</span>
+                    {% endif %}
+                    <h2 class="mail-reader-subject">{{ mail.subject }}</h2>
+                    <p class="mail-reader-from">{{ mail.sender }} &lt;{{ mail.email }}&gt; &middot; {{ mail.time }}</p>
+                </div>
+            </div>
+
+            {% if mail.meta %}
+                <div class="mail-meta-box">
+                    {% for m in mail.meta %}
+                        <div class="win-row">
+                            <span>{{ m.label }}</span>
+                            <strong>{{ m.value }}</strong>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <p class="mail-body-text">{{ mail.body }}</p>
+
+            {% if mail.inspect_btn %}
+                <button
+                    type="button"
+                    class="win-btn-sm win-btn-primary js-mail-inspect"
+                    data-mail-id="{{ mail.id }}"
+                >
+                    {{ mail.inspect_btn }}
+                </button>
+                <div class="mail-inspect-box" id="inspect-{{ mail.id }}">
+                    {{ mail.inspect_result }}
+                </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+
+        <!-- Progres Pemulihan -->
+        <div class="mail-state-card" id="mail-progress">
+            <strong id="mail-prog-title">{{ quiz.email_sim.progress.step1_title }}</strong>
+            <div class="progress-track">
+                <div class="progress-fill" id="mail-prog-fill"></div>
+            </div>
+            <p class="mail-prog-desc" id="mail-prog-desc">{{ quiz.email_sim.progress.step1_desc }}</p>
+        </div>
+
+        <!-- Langkah Pencegahan MFA -->
+        <div class="mail-state-card" id="mail-prevent">
+            <p class="mail-prevent-title">{{ quiz.pencegahan.judul }}</p>
+            <div class="win-status-ok">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M20 6 9 17l-5-5"/>
+                </svg>
+                <span>{{ quiz.pencegahan.status_ok }}</span>
+            </div>
+            <p style="margin: 0 0 8px; font-size: 13px;">{{ quiz.pencegahan.prompt }}</p>
+            <div class="toggle-row">
+                <span style="font-weight: 600; font-size: 13px;">{{ quiz.pencegahan.label_toggle }}</span>
+                <button type="button" class="toggle-btn" id="btn-auto-toggle" aria-pressed="false">
+                    <span class="toggle-pill"></span>
+                    <span id="toggle-text">Mati</span>
+                </button>
+            </div>
+            <p class="win-note">{{ quiz.pencegahan.jam_aktif }}</p>
+        </div>
+
+        <!-- Notifikasi Darurat Konsekuensi Kesalahan -->
+        <div class="mail-state-card mail-alert-card" id="mail-fail">
+            <p class="mail-alert-kicker">Pemberitahuan Keamanan Baru</p>
+            <h3 id="mail-fail-title">Akun Terdampak</h3>
+            <p id="mail-fail-penalty" style="font-weight: 700; margin: 0 0 8px;"></p>
+            <p id="mail-fail-desc"></p>
+            <button type="button" class="btn" id="btn-retry-sim">Coba Lagi</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    window.initSimMode = function (core) {
+        const emailCfg = {{ quiz.email_sim | tojson }};
+        const mailMap = {};
+        emailCfg.emails.forEach(function (m) {
+            mailMap[m.id] = m;
+        });
+
+        const notifStack = document.getElementById("mail-notif-stack");
+        const unreadPill = document.getElementById("mail-unread-pill");
+        const mfaPill = document.getElementById("mail-mfa-pill");
+        const mailEmpty = document.getElementById("mail-empty");
+        const mailProgress = document.getElementById("mail-progress");
+        const mailPrevent = document.getElementById("mail-prevent");
+        const mailFail = document.getElementById("mail-fail");
+
+        const readMails = {};
+        const inspectedMails = {};
+
+        function hideAllPanes() {
+            mailEmpty.style.display = "none";
+            document.querySelectorAll(".js-mail-reader").forEach(function (el) {
+                el.classList.remove("is-open");
+            });
+            [mailProgress, mailPrevent, mailFail].forEach(function (el) {
+                el.classList.remove("is-open");
+            });
+        }
+
+        function updateUnreadCount() {
+            const remaining = emailCfg.emails.length - Object.keys(readMails).length;
+            unreadPill.textContent = remaining > 0 ? remaining + " belum dibaca" : "Semua terbaca";
+            unreadPill.classList.toggle("is-clean", remaining === 0);
+        }
+
+        function dismissNotif(mailId) {
+            const card = notifStack.querySelector('[data-notif-for="' + mailId + '"]');
+            if (card) card.remove();
+        }
+
+        function openMail(mailId) {
+            if (core.getPhase() !== "investigate") return;
+            const mail = mailMap[mailId];
+            if (!mail) return;
+
+            readMails[mailId] = true;
+            updateUnreadCount();
+            dismissNotif(mailId);
+
+            document.querySelectorAll(".js-mail-row").forEach(function (row) {
+                const isTarget = row.getAttribute("data-mail-id") === mailId;
+                row.classList.toggle("is-active", isTarget);
+                if (isTarget) row.classList.remove("is-unread");
+            });
+
+            hideAllPanes();
+            const reader = document.getElementById("reader-" + mailId);
+            if (reader) reader.classList.add("is-open");
+
+            core.unlockEvidence(mail.unlocks_on_open);
+            if (!core.allEvidenceFound()) {
+                if (mail.hint_before_inspect && !inspectedMails[mailId]) {
+                    core.setGuide(mail.hint_before_inspect);
+                } else if (mail.hint_after) {
+                    core.setGuide(mail.hint_after);
+                }
+            }
+        }
+
+        function pushNotif(title, text, mailId, variant) {
+            const card = document.createElement("div");
+            card.className = "notif-toast" + (variant ? " notif-" + variant : "");
+            if (mailId) card.setAttribute("data-notif-for", mailId);
+
+            const body = document.createElement("div");
+            body.className = "notif-body";
+            const tEl = document.createElement("p");
+            tEl.className = "notif-title";
+            tEl.textContent = title;
+            const pEl = document.createElement("p");
+            pEl.className = "notif-text";
+            pEl.textContent = text;
+            body.appendChild(tEl);
+            body.appendChild(pEl);
+
+            const actions = document.createElement("div");
+            actions.className = "notif-actions";
+
+            if (mailId) {
+                const openBtn = document.createElement("button");
+                openBtn.type = "button";
+                openBtn.className = "win-btn-sm win-btn-primary";
+                openBtn.textContent = "Buka";
+                openBtn.addEventListener("click", function () {
+                    openMail(mailId);
+                });
+                actions.appendChild(openBtn);
+            }
+
+            const closeBtn = document.createElement("button");
+            closeBtn.type = "button";
+            closeBtn.className = "win-close";
+            closeBtn.setAttribute("aria-label", "Tutup notifikasi");
+            closeBtn.innerHTML = "&times;";
+            closeBtn.addEventListener("click", function () {
+                card.remove();
+            });
+            actions.appendChild(closeBtn);
+
+            card.appendChild(body);
+            card.appendChild(actions);
+            notifStack.appendChild(card);
+
+            requestAnimationFrame(function () {
+                card.classList.add("is-visible");
+            });
+        }
+
+        // Munculkan notifikasi pesan email secara bertahap
+        emailCfg.emails.forEach(function (mail, idx) {
+            setTimeout(function () {
+                if (core.getPhase() === "investigate" && !readMails[mail.id]) {
+                    pushNotif(mail.toast_title, mail.toast_text, mail.id);
+                }
+            }, idx === 0 ? 120 : 600);
+        });
+
+        document.querySelectorAll(".js-mail-row").forEach(function (row) {
+            row.addEventListener("click", function () {
+                openMail(row.getAttribute("data-mail-id"));
+            });
+        });
+
+        document.querySelectorAll(".js-mail-inspect").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                const mailId = btn.getAttribute("data-mail-id");
+                const box = document.getElementById("inspect-" + mailId);
+                if (box) box.classList.add("is-open");
+                btn.disabled = true;
+                inspectedMails[mailId] = true;
+
+                const mail = mailMap[mailId];
+                if (mail) {
+                    core.unlockEvidence(mail.unlocks_on_inspect);
+                    if (!core.allEvidenceFound() && mail.hint_after) {
+                        core.setGuide(mail.hint_after);
+                    }
+                }
+            });
+        });
+
+        document.getElementById("btn-retry-sim").addEventListener("click", function () {
+            hideAllPanes();
+            mailEmpty.style.display = "block";
+            document.querySelectorAll(".js-mail-row").forEach(function (r) {
+                r.classList.remove("is-active");
+            });
+            core.retry();
+        });
+
+        return {
+            onWrongAction: function (act, penaltyPerWrong, totalPenalty) {
+                notifStack.innerHTML = "";
+                hideAllPanes();
+                document.getElementById("mail-fail-title").textContent = act.konsekuensi_judul;
+                document.getElementById("mail-fail-penalty").textContent =
+                    "Poin -" + penaltyPerWrong + " PTS (total pengurangan: -" + totalPenalty + " PTS)";
+                document.getElementById("mail-fail-desc").textContent = act.konsekuensi_teks;
+                mailFail.classList.add("is-open");
+                pushNotif(
+                    "Peringatan Keamanan",
+                    act.konsekuensi_judul + " (-" + penaltyPerWrong + " PTS)",
+                    null,
+                    "danger"
+                );
+            },
+            onCorrectAction: function () {
+                notifStack.innerHTML = "";
+                hideAllPanes();
+                const fill = document.getElementById("mail-prog-fill");
+                const title = document.getElementById("mail-prog-title");
+                const desc = document.getElementById("mail-prog-desc");
+                fill.style.width = "0%";
+                title.textContent = emailCfg.progress.step1_title;
+                desc.textContent = emailCfg.progress.step1_desc;
+                mailProgress.classList.add("is-open");
+                core.setGuide(emailCfg.progress.step1_title);
+
+                setTimeout(function () {
+                    fill.style.width = "60%";
+                }, 50);
+
+                setTimeout(function () {
+                    title.textContent = emailCfg.progress.step2_title;
+                    desc.textContent = emailCfg.progress.step2_desc;
+                    fill.style.width = "100%";
+                }, 700);
+
+                setTimeout(function () {
+                    hideAllPanes();
+                    mailPrevent.classList.add("is-open");
+                    core.enterPrevent();
+                }, 1450);
+            },
+            onPreventToggle: function (isOn) {
+                mfaPill.textContent = isOn ? "MFA: Aktif" : "MFA: Nonaktif";
+                mfaPill.classList.toggle("is-clean", isOn);
+                notifStack.innerHTML = "";
+                if (isOn) {
+                    pushNotif(
+                        "MFA Diaktifkan",
+                        "Login dari perangkat baru kini membutuhkan kode verifikasi.",
+                        null,
+                        "ok"
+                    );
+                }
+            },
+        };
+    };
+</script>

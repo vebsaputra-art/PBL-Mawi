@@ -1,0 +1,304 @@
+<!-- KIRI: SIMULASI DESKTOP LAPTOP -->
+<div class="laptop-screen">
+    <div class="desktop-area">
+        <p class="desktop-hint-empty" id="desktop-empty-hint">
+            Klik ikon di taskbar atau notifikasi di pojok kanan bawah untuk memeriksa kondisi laptop.
+        </p>
+
+        <!-- Jendela Dinamis Kasus -->
+        {% for win in quiz.desktop.windows %}
+        <div class="os-window js-case-window" id="sim-{{ win.id }}">
+            <div class="win-titlebar">
+                <span>{{ win.title }}</span>
+                <button type="button" class="win-close" data-close="sim-{{ win.id }}" aria-label="Tutup">&times;</button>
+            </div>
+            <div class="win-body">
+                {% if win.status_box %}
+                    <div class="{{ 'win-status-warn' if win.status_box.type == 'warn' else 'win-status-ok' }}">
+                        {% if win.status_box.type == 'warn' %}
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                                <line x1="12" y1="9" x2="12" y2="13"/>
+                                <line x1="12" y1="17" x2="12.01" y2="17"/>
+                            </svg>
+                        {% else %}
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                <path d="m9 12 2 2 4-4"/>
+                            </svg>
+                        {% endif %}
+                        <span>{{ win.status_box.text }}</span>
+                    </div>
+                {% endif %}
+
+                {% if win.badge or win.headline or win.detail_btn %}
+                    <div class="win-row">
+                        <div>
+                            {% if win.badge %}
+                                <span class="update-badge">{{ win.badge }}</span>
+                            {% endif %}
+                            {% if win.headline %}
+                                <div style="margin-top: 4px; font-weight: 600;">{{ win.headline }}</div>
+                            {% endif %}
+                        </div>
+                        {% if win.detail_btn %}
+                            <button type="button" class="win-btn-sm js-detail-btn" data-detail-for="{{ win.id }}">
+                                {{ win.detail_btn }}
+                            </button>
+                        {% endif %}
+                    </div>
+                {% endif %}
+
+                {% for row in win.rows %}
+                    <div class="win-row">
+                        <span>{{ row.label }}</span>
+                        {% if row.bold %}
+                            <strong>{{ row.value }}</strong>
+                        {% else %}
+                            <span>{{ row.value }}</span>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+
+                {% if win.detail_text %}
+                    <div class="detail-box" id="detail-{{ win.id }}">
+                        {{ win.detail_text }}
+                    </div>
+                {% endif %}
+
+                {% if win.note %}
+                    <p class="win-note">{{ win.note }}</p>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+
+        <!-- Jendela Proses Pemulihan -->
+        <div class="desktop-overlay" id="win-progress">
+            <strong id="progress-title">{{ quiz.desktop.progress.step1_title }}</strong>
+            <div class="progress-track">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <p style="margin: 6px 0 0; font-size: 12.5px; color: #475569;" id="progress-desc">
+                {{ quiz.desktop.progress.step1_desc }}
+            </p>
+        </div>
+
+        <!-- Jendela Langkah Pencegahan -->
+        <div class="os-window" id="win-prevent">
+            <div class="win-titlebar">
+                <span>{{ quiz.pencegahan.judul }}</span>
+            </div>
+            <div class="win-body">
+                <div class="win-status-ok">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <path d="M20 6 9 17l-5-5"/>
+                    </svg>
+                    <span>{{ quiz.pencegahan.status_ok }}</span>
+                </div>
+                <p style="margin: 0 0 8px;">{{ quiz.pencegahan.prompt }}</p>
+                <div class="toggle-row">
+                    <span style="font-weight: 600;">{{ quiz.pencegahan.label_toggle }}</span>
+                    <button type="button" class="toggle-btn" id="btn-auto-toggle" aria-pressed="false">
+                        <span class="toggle-pill"></span>
+                        <span id="toggle-text">Mati</span>
+                    </button>
+                </div>
+                <p class="win-note">{{ quiz.pencegahan.jam_aktif }}</p>
+            </div>
+        </div>
+
+        <!-- Overlay Konsekuensi Kesalahan -->
+        <div class="desktop-overlay overlay-danger" id="win-fail">
+            <h3 id="fail-title">Terjadi Insiden</h3>
+            <p id="fail-penalty" style="font-weight: 700; margin-bottom: 8px;"></p>
+            <p id="fail-desc"></p>
+            <button type="button" class="btn" id="btn-retry-sim">Coba Lagi</button>
+        </div>
+
+        <!-- Toast Notifikasi Awal -->
+        <div class="desktop-toast is-open" id="desktop-toast">
+            <p class="toast-title">{{ quiz.desktop.toast.title }}</p>
+            <p class="toast-text">{{ quiz.desktop.toast.text }}</p>
+            <div class="toast-actions">
+                <button
+                    type="button"
+                    class="win-btn-sm win-btn-primary js-open-win"
+                    data-opens="sim-{{ quiz.desktop.toast.opens }}"
+                >
+                    {{ quiz.desktop.toast.open_label }}
+                </button>
+                <button type="button" class="win-btn-sm" id="btn-toast-later">Nanti</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Taskbar -->
+    <div class="taskbar">
+        <div class="taskbar-group">
+            {% for tb in quiz.desktop.taskbar %}
+                <button
+                    type="button"
+                    class="taskbar-btn js-open-win"
+                    id="tb-{{ tb.id }}"
+                    data-opens="sim-{{ tb.opens }}"
+                    data-clean-label="{{ tb.clean_label or '' }}"
+                >
+                    {% if tb.icon == 'shield' %}
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2.2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                    {% elif tb.icon == 'alert' %}
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.2">
+                            <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                            <line x1="12" y1="9" x2="12" y2="13"/>
+                            <line x1="12" y1="17" x2="12.01" y2="17"/>
+                        </svg>
+                    {% endif %}
+                    {% if tb.dot %}
+                        <span class="tray-dot js-tray-dot"></span>
+                    {% endif %}
+                    <span class="js-tb-label">{{ tb.label }}</span>
+                </button>
+            {% endfor %}
+        </div>
+        <span class="taskbar-clock">{{ quiz.desktop.clock }}</span>
+    </div>
+</div>
+
+<script>
+    window.initSimMode = function (core) {
+        const desktopCfg = {{ quiz.desktop | tojson }};
+        const winCfgMap = {};
+        desktopCfg.windows.forEach(function (w) {
+            winCfgMap[w.id] = w;
+        });
+
+        const winProgress = document.getElementById("win-progress");
+        const winPrevent = document.getElementById("win-prevent");
+        const winFail = document.getElementById("win-fail");
+        const toast = document.getElementById("desktop-toast");
+        const emptyHint = document.getElementById("desktop-empty-hint");
+        const openedDetails = {};
+
+        function closeAllWindows() {
+            document.querySelectorAll(".js-case-window").forEach(function (el) {
+                el.classList.remove("is-open");
+            });
+            [winProgress, winPrevent, winFail].forEach(function (el) {
+                el.classList.remove("is-open");
+            });
+            emptyHint.style.display = "block";
+        }
+
+        function openWindowEl(winEl) {
+            if (!winEl) return;
+            closeAllWindows();
+            emptyHint.style.display = "none";
+            winEl.classList.add("is-open");
+        }
+
+        document.querySelectorAll(".js-open-win").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                if (core.getPhase() !== "investigate") return;
+                const targetId = btn.getAttribute("data-opens");
+                const rawWinId = targetId.replace(/^sim-/, "");
+                const winCfg = winCfgMap[rawWinId];
+
+                toast.classList.remove("is-open");
+                openWindowEl(document.getElementById(targetId));
+
+                if (winCfg) {
+                    core.unlockEvidence(winCfg.unlocks_on_open);
+                    if (!core.allEvidenceFound()) {
+                        if (winCfg.hint_before_detail && !openedDetails[rawWinId]) {
+                            core.setGuide(winCfg.hint_before_detail);
+                        } else if (winCfg.hint_after) {
+                            core.setGuide(winCfg.hint_after);
+                        }
+                    }
+                }
+            });
+        });
+
+        document.getElementById("btn-toast-later").addEventListener("click", function () {
+            toast.classList.remove("is-open");
+        });
+
+        document.querySelectorAll(".js-detail-btn").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                const winId = btn.getAttribute("data-detail-for");
+                const detailBox = document.getElementById("detail-" + winId);
+                if (detailBox) detailBox.classList.add("is-open");
+                openedDetails[winId] = true;
+                const winCfg = winCfgMap[winId];
+                if (winCfg) {
+                    core.unlockEvidence(winCfg.unlocks_on_detail);
+                    if (!core.allEvidenceFound() && winCfg.hint_after) {
+                        core.setGuide(winCfg.hint_after);
+                    }
+                }
+            });
+        });
+
+        document.querySelectorAll(".win-close").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                const target = document.getElementById(btn.getAttribute("data-close"));
+                if (target) target.classList.remove("is-open");
+                emptyHint.style.display = "block";
+            });
+        });
+
+        document.getElementById("btn-retry-sim").addEventListener("click", function () {
+            closeAllWindows();
+            core.retry();
+        });
+
+        return {
+            onWrongAction: function (act, penaltyPerWrong, totalPenalty) {
+                toast.classList.remove("is-open");
+                document.getElementById("fail-title").textContent = act.konsekuensi_judul;
+                document.getElementById("fail-penalty").textContent =
+                    "Poin -" + penaltyPerWrong + " PTS (total pengurangan: -" + totalPenalty + " PTS)";
+                document.getElementById("fail-desc").textContent = act.konsekuensi_teks;
+                openWindowEl(winFail);
+            },
+            onCorrectAction: function () {
+                toast.classList.remove("is-open");
+                const fill = document.getElementById("progress-fill");
+                const title = document.getElementById("progress-title");
+                const desc = document.getElementById("progress-desc");
+                fill.style.width = "0%";
+                title.textContent = desktopCfg.progress.step1_title;
+                desc.textContent = desktopCfg.progress.step1_desc;
+                openWindowEl(winProgress);
+                core.setGuide(desktopCfg.progress.step1_title);
+
+                setTimeout(function () {
+                    fill.style.width = "60%";
+                }, 50);
+
+                setTimeout(function () {
+                    title.textContent = desktopCfg.progress.step2_title;
+                    desc.textContent = desktopCfg.progress.step2_desc;
+                    fill.style.width = "100%";
+                }, 700);
+
+                setTimeout(function () {
+                    document.querySelectorAll(".js-tray-dot").forEach(function (dot) {
+                        dot.classList.add("is-clean");
+                    });
+                    document.querySelectorAll(".taskbar-btn").forEach(function (tb) {
+                        const cleanLabel = tb.getAttribute("data-clean-label");
+                        if (cleanLabel) {
+                            const lblEl = tb.querySelector(".js-tb-label");
+                            if (lblEl) lblEl.textContent = cleanLabel;
+                        }
+                    });
+                    openWindowEl(winPrevent);
+                    core.enterPrevent();
+                }, 1450);
+            },
+        };
+    };
+</script>

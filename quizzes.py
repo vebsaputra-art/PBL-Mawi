@@ -23,6 +23,82 @@ QUIZZES = [
             "Matikan notifikasi pembaruan sistem",
             "Tambah antivirus kedua sebagai pengganti update",
         ],
+        "desktop": {
+            "clock": "10:15",
+            "initial_hint": (
+                "Mulai dengan memeriksa ikon Proteksi: Aktif dan notifikasi "
+                "Pembaruan Sistem di layar laptop."
+            ),
+            "toast": {
+                "title": "Pembaruan Sistem",
+                "text": "Pembaruan keamanan penting tersedia untuk perangkat ini.",
+                "open_label": "Lihat pembaruan",
+                "opens": "win_update",
+            },
+            "taskbar": [
+                {
+                    "id": "btn_av",
+                    "icon": "shield",
+                    "label": "Proteksi: Aktif",
+                    "opens": "win_av",
+                },
+                {
+                    "id": "btn_update",
+                    "dot": True,
+                    "label": "Pembaruan Sistem",
+                    "clean_label": "Sistem Terkini",
+                    "opens": "win_update",
+                },
+            ],
+            "windows": [
+                {
+                    "id": "win_av",
+                    "title": "Keamanan Perangkat",
+                    "status_box": {
+                        "type": "ok",
+                        "text": "Perangkat dalam kondisi terlindungi",
+                    },
+                    "rows": [
+                        {"label": "Perlindungan virus & ancaman", "value": "Definisi terbaru", "bold": True},
+                        {"label": "Pemindaian terakhir", "value": "Hari ini · 0 ancaman", "bold": False},
+                    ],
+                    "note": (
+                        "Panel ini hanya melaporkan pemindaian dan definisi virus, "
+                        "bukan status pembaruan sistem operasi."
+                    ),
+                    "unlocks_on_open": ["av_def"],
+                    "hint_after": (
+                        "Antivirus hanya memeriksa definisi virus. Cek juga menu Pembaruan Sistem."
+                    ),
+                },
+                {
+                    "id": "win_update",
+                    "title": "Pembaruan Sistem",
+                    "badge": "Pembaruan Keamanan Kritis",
+                    "headline": "KB5034441 & 2 paket lain",
+                    "detail_btn": "Lihat detail",
+                    "detail_text": (
+                        "Rincian kerentanan: Menambal celah eksekusi kode jarak jauh pada "
+                        "komponen sistem. Status ancaman: celah sudah dieksploitasi secara aktif."
+                    ),
+                    "rows": [
+                        {"label": "Durasi penundaan", "value": "Tertunda 47 hari", "bold": True},
+                        {"label": "Antrean pemasangan", "value": "3 pembaruan tertinggal", "bold": True},
+                    ],
+                    "unlocks_on_open": ["critical_label", "delayed_47", "behind_3"],
+                    "unlocks_on_detail": ["active_exploit"],
+                    "hint_before_detail": (
+                        "Klik 'Lihat detail' di jendela Pembaruan Sistem untuk memeriksa tingkat risikonya."
+                    ),
+                },
+            ],
+            "progress": {
+                "step1_title": "Memasang 3 pembaruan keamanan...",
+                "step1_desc": "Mengunduh dan memasang pembaruan sistem operasi.",
+                "step2_title": "Memulai ulang laptop...",
+                "step2_desc": "Menerapkan tambalan keamanan pada sistem operasi.",
+            },
+        },
         "aksi": [
             {
                 "id": "patch_restart",
@@ -63,11 +139,162 @@ QUIZZES = [
         ],
         "pencegahan": {
             "judul": "Pembaruan Sistem > Opsi Lanjutan",
+            "status_ok": "Pembaruan terpasang & laptop telah di-restart",
+            "prompt": "Aktifkan pencegahan berikut agar pembaruan keamanan tidak tertunda lagi:",
             "label_toggle": "Unduh & pasang pembaruan keamanan secara otomatis",
             "jam_aktif": "Jam aktif: 08.00 - 21.00 (restart otomatis hanya di luar jam kerja)",
             "ringkasan": (
                 "Pembaruan keamanan terpasang, laptop sudah di-restart, dan pembaruan "
                 "otomatis aktif agar celah serupa tidak tertunda lagi."
+            ),
+        },
+    },
+    {
+        "id": 2,
+        "mode": "email_sim",
+        "judul": "Password dan MFA",
+        "poin": 100,
+        "penalti_salah": 25,
+        "mitos": "Password yang panjang dan unik sudah cukup, MFA tidak diperlukan.",
+        "skenario": (
+            "Pengguna menerima peringatan kebocoran data. Ada login dari perangkat asing "
+            "ke akun emailnya, padahal passwordnya sangat kuat."
+        ),
+        "bukti": [
+            {"id": "leak_other", "teks": "Data layanan lain bocor"},
+            {"id": "foreign_login", "teks": "Login berhasil dari perangkat asing"},
+            {"id": "reused_3", "teks": "Password yang sama dipakai di 3 akun"},
+            {"id": "mfa_off", "teks": "MFA nonaktif"},
+            {"id": "strong_no_stop", "teks": "Password kuat tidak mencegah login tersebut"},
+        ],
+        "tindakan_benar": "Mengganti password unik di tiap akun penting dan mengaktifkan MFA",
+        "kesalahpahaman": [
+            "Menganggap password kuat sudah cukup",
+            "Mengganti password hanya di akun yang bocor",
+            "Mengganti password email tanpa mengaktifkan MFA",
+        ],
+        "email_sim": {
+            "account": "pengguna@kampus.ac.id",
+            "initial_hint": (
+                "Notifikasi email baru muncul di kotak masuk. Klik notifikasi atau pilih pesan "
+                "di daftar email untuk memeriksa seluruh bukti."
+            ),
+            "emails": [
+                {
+                    "id": "mail_leak",
+                    "sender": "BelanjaKita Security",
+                    "email": "security@belanjakita.example",
+                    "subject": "Pemberitahuan Kebocoran Data Layanan",
+                    "time": "09:40",
+                    "preview": "Basis data pengguna layanan kami mengalami kebocoran...",
+                    "toast_title": "Email Masuk · BelanjaKita Security",
+                    "toast_text": "Pemberitahuan Kebocoran Data Layanan",
+                    "badge": "Kebocoran Data",
+                    "meta": [
+                        {"label": "Sumber kebocoran", "value": "Layanan BelanjaKita (minggu lalu)"},
+                        {"label": "Data terdampak", "value": "Email dan kata sandi akun"},
+                    ],
+                    "body": (
+                        "Kami menginformasikan bahwa basis data pengguna pada layanan BelanjaKita "
+                        "mengalami kebocoran minggu lalu. Segera periksa akun lain yang mungkin terdampak."
+                    ),
+                    "inspect_btn": "Periksa kecocokan password akun Anda",
+                    "inspect_result": (
+                        "Hasil audit: Password 16 karakter yang ikut bocor ternyata dipakai "
+                        "sama di 3 akun penting (Email Utama, Portal Akademik, dan Dompet Digital)."
+                    ),
+                    "unlocks_on_open": ["leak_other"],
+                    "unlocks_on_inspect": ["reused_3"],
+                    "hint_before_inspect": (
+                        "Klik 'Periksa kecocokan password akun Anda' di dalam pesan untuk melihat akun yang memakai password sama."
+                    ),
+                    "hint_after": "Periksa juga pesan peringatan login dari perangkat asing di kotak masuk.",
+                },
+                {
+                    "id": "mail_login",
+                    "sender": "Keamanan Akun Email",
+                    "email": "noreply@kampus.ac.id",
+                    "subject": "Peringatan: Login berhasil dari perangkat asing",
+                    "time": "09:52",
+                    "preview": "Terdeteksi login baru dari perangkat Linux (IP tidak dikenal)...",
+                    "toast_title": "Notifikasi Keamanan · Email Kampus",
+                    "toast_text": "Login berhasil dari perangkat asing (Linux)",
+                    "badge": "Perangkat Asing",
+                    "meta": [
+                        {"label": "Perangkat", "value": "Linux · IP tidak dikenal (03:14)"},
+                        {"label": "Status akses", "value": "Login berhasil"},
+                        {"label": "Status MFA", "value": "Nonaktif"},
+                    ],
+                    "body": (
+                        "Akun email Anda baru saja diakses dari perangkat yang belum pernah "
+                        "digunakan sebelumnya."
+                    ),
+                    "inspect_btn": "Analisis penyebab login berhasil",
+                    "inspect_result": (
+                        "Password Anda memang kuat (16 karakter kompleks), tetapi karena password cocok "
+                        "dengan data bocor dan MFA nonaktif, sistem tetap mengizinkan login."
+                    ),
+                    "unlocks_on_open": ["foreign_login", "mfa_off"],
+                    "unlocks_on_inspect": ["strong_no_stop"],
+                    "hint_before_inspect": (
+                        "Klik 'Analisis penyebab login berhasil' di dalam pesan untuk mengetahui mengapa password kuat tetap tembus."
+                    ),
+                    "hint_after": "Buka pesan kebocoran data di kotak masuk jika masih ada bukti yang belum terkumpul.",
+                },
+            ],
+            "progress": {
+                "step1_title": "Mengganti password unik di 3 akun penting...",
+                "step1_desc": "Menerapkan password berbeda untuk Email, Portal Akademik, dan Dompet Digital.",
+                "step2_title": "Memutus sesi perangkat asing...",
+                "step2_desc": "Menyiapkan pengaturan autentikasi dua faktor (MFA).",
+            },
+        },
+        "aksi": [
+            {
+                "id": "unique_pw_mfa",
+                "label": "Mengganti password unik di tiap akun penting dan mengaktifkan MFA",
+                "benar": True,
+            },
+            {
+                "id": "trust_strong_pw",
+                "label": "Menganggap password kuat sudah cukup dan biarkan saja",
+                "benar": False,
+                "konsekuensi_judul": "Notifikasi Masuk: Pelaku Mengakses Akun Lagi",
+                "konsekuensi_teks": (
+                    "Password yang panjang tetap bisa dipakai login karena sudah bocor dari layanan lain. "
+                    "Perangkat asing kembali masuk ke email dan mengakses dua akun penting lainnya."
+                ),
+            },
+            {
+                "id": "change_leaked_only",
+                "label": "Mengganti password hanya di akun layanan yang bocor",
+                "benar": False,
+                "konsekuensi_judul": "Notifikasi Masuk: Email & Akun Lain Dibobol",
+                "konsekuensi_teks": (
+                    "Akun layanan yang bocor memang diperbarui, tetapi email dan 2 akun lain "
+                    "masih memakai password lama yang sama sehingga tetap berhasil dimasuki."
+                ),
+            },
+            {
+                "id": "change_no_mfa",
+                "label": "Mengganti password email saja tanpa mengaktifkan MFA",
+                "benar": False,
+                "konsekuensi_judul": "Notifikasi Masuk: Akun Tetap Rentan Tanpa MFA",
+                "konsekuensi_teks": (
+                    "Dua akun lain yang memakai password sama tetap terancam, dan tanpa MFA "
+                    "siapa pun yang memperoleh password tetap dapat masuk dari perangkat asing."
+                ),
+            },
+        ],
+        "pencegahan": {
+            "judul": "Pengaturan Keamanan Akun > Autentikasi Dua Faktor (MFA)",
+            "status_ok": "Password unik sudah diterapkan pada 3 akun penting",
+            "prompt": "Aktifkan verifikasi tambahan berikut agar akun tidak bisa dimasuki hanya dengan password:",
+            "label_toggle": "Wajibkan kode MFA saat login dari perangkat baru",
+            "jam_aktif": "Setiap login baru akan meminta kode 6 digit dari aplikasi autentikator.",
+            "ringkasan": (
+                "Password unik telah diterapkan di tiap akun penting dan MFA aktif sehingga "
+                "login dari perangkat asing tertahan."
             ),
         },
     },

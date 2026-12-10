@@ -63,14 +63,17 @@ def normalize_selected(chosen):
     return [value] if value else []
 
 
+SIMULATION_MODES = ("desktop_sim", "email_sim")
+
+
 def is_simulation(quiz_item):
-    """Tentukan apakah kasus menggunakan mode simulasi desktop interaktif."""
-    return quiz_item.get("mode") == "desktop_sim" and bool(quiz_item.get("aksi"))
+    """Tentukan apakah kasus menggunakan mode simulasi interaktif."""
+    return quiz_item.get("mode") in SIMULATION_MODES and bool(quiz_item.get("aksi"))
 
 
 def is_answer_correct(quiz_item, chosen):
     """Periksa apakah jawaban atau hasil simulasi peserta tepat."""
-    if isinstance(chosen, dict) and chosen.get("mode") == "desktop_sim":
+    if isinstance(chosen, dict) and chosen.get("mode") in SIMULATION_MODES:
         return bool(chosen.get("is_correct"))
     return set(normalize_selected(chosen)) == set(correct_actions(quiz_item))
 
@@ -87,7 +90,7 @@ def quiz_penalty(quiz_item):
 
 def earned_quiz_points(quiz_item, chosen):
     """Hitung poin yang diperoleh peserta untuk satu kasus."""
-    if isinstance(chosen, dict) and chosen.get("mode") == "desktop_sim":
+    if isinstance(chosen, dict) and chosen.get("mode") in SIMULATION_MODES:
         return int(chosen.get("poin", 0))
     if is_answer_correct(quiz_item, chosen):
         return quiz_points(quiz_item)
@@ -129,7 +132,7 @@ def evaluate_desktop_sim(quiz_item, payload):
     required_ids = [item["id"] for item in quiz_item.get("bukti", [])]
     found_ids = payload.get("evidence_found", [])
     if not isinstance(found_ids, list) or not set(required_ids).issubset(set(found_ids)):
-        return None, "Kumpulkan semua bukti pada layar laptop terlebih dahulu."
+        return None, "Kumpulkan semua bukti pada simulasi terlebih dahulu."
 
     act_map = {item["id"]: item for item in quiz_item.get("aksi", [])}
     chosen_id = payload.get("chosen_action", "")
@@ -138,7 +141,7 @@ def evaluate_desktop_sim(quiz_item, payload):
         return None, "Pilih tindakan perbaikan yang tepat pada simulasi terlebih dahulu."
 
     if not payload.get("auto_update"):
-        return None, "Aktifkan pembaruan otomatis pada langkah pencegahan sebelum menyelesaikan kasus."
+        return None, "Aktifkan langkah pencegahan sebelum menyelesaikan kasus."
 
     raw_wrong = payload.get("wrong_actions", [])
     wrong_counts = {}
@@ -162,7 +165,7 @@ def evaluate_desktop_sim(quiz_item, payload):
     poin = max_poin - penalti * total_wrong
 
     return {
-        "mode": "desktop_sim",
+        "mode": quiz_item.get("mode", "desktop_sim"),
         "is_correct": True,
         "chosen_label": chosen_act["label"],
         "wrong_attempts": wrong_labels,
@@ -261,7 +264,7 @@ def quiz():
                 earned_points=earned_points,
                 total_points=total_points,
                 feedback={
-                    "mode": "desktop_sim",
+                    "mode": sim_result["mode"],
                     "chosen_list": [sim_result["chosen_label"]],
                     "wrong_attempts": sim_result["wrong_attempts"],
                     "summary": sim_result["summary"],
@@ -382,7 +385,7 @@ def result():
         if is_correct:
             score += 1
 
-        if isinstance(raw_chosen, dict) and raw_chosen.get("mode") == "desktop_sim":
+        if isinstance(raw_chosen, dict) and raw_chosen.get("mode") in SIMULATION_MODES:
             chosen_list = [raw_chosen.get("chosen_label", "")]
             summary = raw_chosen.get("summary")
             myth_triggered = raw_chosen.get("wrong_attempts", [])
