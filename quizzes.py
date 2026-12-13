@@ -298,4 +298,139 @@ QUIZZES = [
             ),
         },
     },
+    {
+        "id": 3,
+        "mode": "mobile_wifi_sim",
+        "judul": "Wi-Fi Publik",
+        "poin": 100,
+        "penalti_salah": 25,
+        "mitos": "Wi-Fi publik yang berpassword aman dipakai untuk mobile banking.",
+        "skenario": (
+            "Di sebuah kafe ada dua jaringan bernama hampir sama. Satu berpassword, "
+            "satu terbuka dengan sinyal terkuat dan meminta password email di halaman login."
+        ),
+        "bukti": [
+            {"id": "similar_ssid", "teks": "Dua jaringan bernama mirip"},
+            {"id": "open_strongest", "teks": "Jaringan terbuka bersinyal terkuat"},
+            {"id": "shared_pw", "teks": "Password dibagikan ke semua pelanggan"},
+            {"id": "portal_email_pw", "teks": "Portal meminta password email"},
+            {"id": "invalid_cert", "teks": "Peringatan sertifikat tidak valid"},
+        ],
+        "tindakan_benar": "Memakai data seluler (atau VPN tepercaya) untuk mobile banking",
+        "kesalahpahaman": [
+            "Menyamakan Wi-Fi berpassword dengan aman",
+            "Memilih jaringan berdasarkan kekuatan sinyal",
+            "Mengabaikan peringatan sertifikat",
+        ],
+        "wifi_sim": {
+            "cafe_name": "KopiSudut",
+            "initial_hint": (
+                "Periksa daftar jaringan Wi-Fi di layar ponsel, buka portal login, "
+                "lalu cek aplikasi Mobile Banking untuk mengumpulkan seluruh bukti."
+            ),
+            "networks": [
+                {
+                    "id": "wifi_open",
+                    "ssid": "KopiSudut_FREE",
+                    "security": "Terbuka (Tanpa Password)",
+                    "locked": False,
+                    "bars": 4,
+                    "signal_label": "Sinyal terkuat (Penuh)",
+                    "detail": (
+                        "Jaringan terbuka tanpa password dengan sinyal paling kuat di kafe. "
+                        "Membuka halaman login tambahan (captive portal)."
+                    ),
+                    "unlocks": ["similar_ssid", "open_strongest"],
+                },
+                {
+                    "id": "wifi_pw",
+                    "ssid": "KopiSudut_Guest",
+                    "security": "Berpassword (WPA2)",
+                    "locked": True,
+                    "bars": 2,
+                    "signal_label": "Sinyal sedang",
+                    "detail": (
+                        "Password Wi-Fi 'kopisudut2026' tertulis di papan kasir dan dibagikan "
+                        "ke semua pelanggan kafe yang datang."
+                    ),
+                    "unlocks": ["similar_ssid", "shared_pw"],
+                },
+            ],
+            "portal": {
+                "url": "http://portal.kopisudut-login.net",
+                "heading": "Selamat Datang di Wi-Fi Gratis Kafe",
+                "note": "Masukkan email dan password email Anda untuk mengakses internet gratis.",
+                "inspect_btn": "Periksa permintaan halaman login",
+                "inspect_text": (
+                    "Halaman login Wi-Fi publik tidak seharusnya meminta password email pribadi. "
+                    "Ini merupakan ciri halaman jebakan (credential harvesting)."
+                ),
+                "unlocks": ["portal_email_pw"],
+            },
+            "banking": {
+                "app_name": "BankKita Mobile",
+                "url": "m.bankkita.co.id",
+                "cert_title": "Peringatan Sertifikat Tidak Valid",
+                "cert_text": (
+                    "Sertifikat keamanan untuk m.bankkita.co.id tidak cocok dengan penerbit resmi. "
+                    "Lalu lintas berisiko disadap oleh pihak di tengah jaringan."
+                ),
+                "unlocks": ["invalid_cert"],
+            },
+            "progress": {
+                "step1_title": "Memutuskan sambungan Wi-Fi publik...",
+                "step1_desc": "Menonaktifkan Wi-Fi kafe dan beralih ke jaringan seluler pribadi.",
+                "step2_title": "Memverifikasi koneksi BankKita Mobile...",
+                "step2_desc": "Memastikan sertifikat HTTPS valid melalui data seluler 4G.",
+            },
+        },
+        "aksi": [
+            {
+                "id": "use_cellular_vpn",
+                "label": "Memakai data seluler (atau VPN tepercaya) untuk mobile banking",
+                "benar": True,
+            },
+            {
+                "id": "use_pw_wifi",
+                "label": "Tetap memakai Wi-Fi kafe yang berpassword untuk transaksi",
+                "benar": False,
+                "konsekuensi_judul": "Jaringan Bersama Tetap Rentan Disadap",
+                "konsekuensi_teks": (
+                    "Password Wi-Fi kafe dibagikan ke semua pengunjung, sehingga pengguna lain "
+                    "berada di jaringan yang sama dan tetap dapat memantau lalu lintas sesi Anda."
+                ),
+            },
+            {
+                "id": "pick_strongest",
+                "label": "Memilih Wi-Fi terbuka karena sinyalnya paling kuat",
+                "benar": False,
+                "konsekuensi_judul": "Terjebak Hotspot Palsu (Evil Twin)",
+                "konsekuensi_teks": (
+                    "Sinyal terkuat berasal dari titik akses tiruan yang sengaja dibuat lebih kuat "
+                    "untuk memancing pengguna dan mencuri password email di portal login."
+                ),
+            },
+            {
+                "id": "ignore_cert",
+                "label": "Mengabaikan peringatan sertifikat dan lanjut membuka mobile banking",
+                "benar": False,
+                "konsekuensi_judul": "Data Transaksi Dicegat (Man-in-the-Middle)",
+                "konsekuensi_teks": (
+                    "Mengabaikan sertifikat tidak valid membiarkan perantara membaca PIN dan data "
+                    "transaksi mobile banking secara langsung."
+                ),
+            },
+        ],
+        "pencegahan": {
+            "judul": "Pengaturan Jaringan > Keamanan Transaksi",
+            "status_ok": "Terhubung melalui Data Seluler 4G · Sertifikat Bank Valid",
+            "prompt": "Aktifkan perlindungan berikut agar ponsel tidak otomatis tersambung ke Wi-Fi publik:",
+            "label_toggle": "Nonaktifkan sambung otomatis Wi-Fi publik saat memakai aplikasi sensitif",
+            "jam_aktif": "Aplikasi mobile banking hanya berjalan aman di data seluler atau VPN tepercaya.",
+            "ringkasan": (
+                "Transaksi dipindahkan ke data seluler pribadi dengan sertifikat bank tervalidasi "
+                "serta sambung otomatis Wi-Fi publik dimatikan."
+            ),
+        },
+    },
 ]

@@ -63,7 +63,7 @@ def normalize_selected(chosen):
     return [value] if value else []
 
 
-SIMULATION_MODES = ("desktop_sim", "email_sim")
+SIMULATION_MODES = ("desktop_sim", "email_sim", "mobile_wifi_sim")
 
 
 def is_simulation(quiz_item):

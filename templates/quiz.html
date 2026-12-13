@@ -968,13 +968,259 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
     line-height: 1.45;
 }
 
+/* Simulasi Ponsel & Wi-Fi Publik */
+.phone-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: #eef2f6;
+    border: 1px solid #cbd5e1;
+    min-height: 430px;
+}
+
+.phone-shell {
+    width: 100%;
+    max-width: 340px;
+    background: #fff;
+    border: 2px solid #1e293b;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+    display: flex;
+    flex-direction: column;
+}
+
+.phone-statusbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 14px;
+    background: #0f172a;
+    color: #f8fafc;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.phone-net-badge {
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: #334155;
+    color: #e2e8f0;
+    font-size: 10.5px;
+}
+
+.phone-net-badge.is-warn {
+    background: #b91c1c;
+    color: #fff;
+}
+
+.phone-net-badge.is-safe {
+    background: #15803d;
+    color: #fff;
+}
+
+.phone-body {
+    padding: 12px;
+    min-height: 315px;
+    display: flex;
+    flex-direction: column;
+    background: #f8fafc;
+}
+
+.phone-view {
+    display: none;
+    flex: 1;
+    flex-direction: column;
+}
+
+.phone-view.is-open {
+    display: flex;
+}
+
+.phone-app-title {
+    margin: 0 0 2px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.phone-app-sub {
+    margin: 0 0 10px;
+    font-size: 11.5px;
+    color: #64748b;
+}
+
+.wifi-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.wifi-item {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+}
+
+.wifi-item:hover {
+    border-color: #64748b;
+}
+
+.wifi-item.is-selected {
+    border-color: #2563eb;
+    background: #eff6ff;
+}
+
+.wifi-ssid {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 2px;
+}
+
+.wifi-meta {
+    font-size: 11.5px;
+    color: #475569;
+    margin: 0;
+}
+
+.wifi-signal {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.wifi-bar {
+    width: 3px;
+    background: #cbd5e1;
+    border-radius: 1px;
+}
+
+.wifi-bar.is-on {
+    background: #0f172a;
+}
+
+.wifi-bar:nth-child(1) { height: 4px; }
+.wifi-bar:nth-child(2) { height: 8px; }
+.wifi-bar:nth-child(3) { height: 12px; }
+.wifi-bar:nth-child(4) { height: 16px; }
+
+.phone-detail-card {
+    display: none;
+    margin-top: 10px;
+    padding: 10px;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    font-size: 12px;
+    color: #334155;
+    line-height: 1.45;
+}
+
+.phone-detail-card.is-open {
+    display: block;
+}
+
+.browser-bar {
+    padding: 6px 9px;
+    background: #e2e8f0;
+    border: 1px solid #cbd5e1;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+    color: #334155;
+    margin-bottom: 10px;
+    word-break: break-all;
+}
+
+.portal-card {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    padding: 11px;
+}
+
+.portal-field {
+    padding: 6px 8px;
+    margin: 6px 0;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    font-size: 11.5px;
+    color: #475569;
+}
+
+.cert-box {
+    padding: 11px;
+    background: #fef2f2;
+    border: 1px solid #f87171;
+    color: #7f1d1d;
+    font-size: 12.5px;
+    line-height: 1.45;
+}
+
+.cert-box h3 {
+    margin: 0 0 6px;
+    font-size: 13.5px;
+    color: #991b1b;
+}
+
+.phone-nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid #cbd5e1;
+    background: #fff;
+}
+
+.phone-tab {
+    position: relative;
+    padding: 9px 4px;
+    border: none;
+    border-right: 1px solid #e2e8f0;
+    background: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    cursor: pointer;
+}
+
+.phone-tab:last-child {
+    border-right: none;
+}
+
+.phone-tab.is-active {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.phone-tab-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #dc2626;
+    margin-left: 4px;
+    vertical-align: middle;
+}
+
+.phone-tab-dot.is-seen {
+    display: none;
+}
+
 @media (max-width: 780px) {
     .sim-layout {
         grid-template-columns: 1fr;
     }
 
     .laptop-screen,
-    .email-workspace {
+    .email-workspace,
+    .phone-stage {
         min-height: 360px;
     }
 }
@@ -1014,7 +1260,7 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
             <p>{{ feedback.summary }}</p>
         {% endif %}
 
-        {% if feedback.mode in ('desktop_sim', 'email_sim') %}
+        {% if feedback.mode in ('desktop_sim', 'email_sim', 'mobile_wifi_sim') %}
             <p><strong>Poin diperoleh:</strong> {{ feedback.poin }} / {{ feedback.max_poin }} PTS</p>
         {% endif %}
 
@@ -1041,10 +1287,125 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
         <a class="btn btn-secondary" href="{{ url_for('index') }}">Beranda</a>
     </div>
 
-{% elif quiz.mode in ('desktop_sim', 'email_sim') %}
+{% elif quiz.mode in ('desktop_sim', 'email_sim', 'mobile_wifi_sim') %}
 
     <div class="sim-layout">
-        {% if quiz.mode == 'email_sim' %}
+        {% if quiz.mode == 'mobile_wifi_sim' %}
+            <!-- KIRI: SIMULASI PONSEL & WI-FI KAFE -->
+            <div class="phone-stage">
+                <div class="phone-shell">
+                    <div class="phone-statusbar">
+                        <span>14:20</span>
+                        <span class="phone-net-badge" id="phone-net-badge">Belum terhubung</span>
+                        <span>78%</span>
+                    </div>
+
+                    <div class="phone-body">
+                        <!-- Tab 1: Daftar Wi-Fi -->
+                        <div class="phone-view is-open" id="pv-wifi">
+                            <p class="phone-app-title">Wi-Fi Sekitar ({{ quiz.wifi_sim.cafe_name }})</p>
+                            <p class="phone-app-sub">Ketuk tiap jaringan untuk melihat detailnya.</p>
+                            <div class="wifi-list">
+                                {% for net in quiz.wifi_sim.networks %}
+                                    <button type="button" class="wifi-item js-wifi-item" data-net-id="{{ net.id }}">
+                                        <div>
+                                            <p class="wifi-ssid">{{ net.ssid }}</p>
+                                            <p class="wifi-meta">{{ net.security }} &middot; {{ net.signal_label }}</p>
+                                        </div>
+                                        <span class="wifi-signal" aria-hidden="true">
+                                            {% for i in range(1, 5) %}
+                                                <span class="wifi-bar {{ 'is-on' if i <= net.bars else '' }}"></span>
+                                            {% endfor %}
+                                        </span>
+                                    </button>
+                                {% endfor %}
+                            </div>
+                            <div class="phone-detail-card" id="wifi-detail-card">
+                                <p id="wifi-detail-text" style="margin: 0 0 8px;"></p>
+                                <button type="button" class="win-btn-sm win-btn-primary" id="btn-goto-portal" style="display: none;">
+                                    Buka Portal Login
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Tab 2: Portal Login -->
+                        <div class="phone-view" id="pv-portal">
+                            <p class="phone-app-title">Portal Login Wi-Fi</p>
+                            <div class="browser-bar">{{ quiz.wifi_sim.portal.url }}</div>
+                            <div class="portal-card">
+                                <strong style="font-size: 13px;">{{ quiz.wifi_sim.portal.heading }}</strong>
+                                <p style="font-size: 12px; color: #475569; margin: 4px 0 8px;">{{ quiz.wifi_sim.portal.note }}</p>
+                                <div class="portal-field">Email: pelanggan@email.com</div>
+                                <div class="portal-field">Password Email: &bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</div>
+                                <button type="button" class="win-btn-sm win-btn-primary" id="btn-portal-inspect" style="margin-top: 6px;">
+                                    {{ quiz.wifi_sim.portal.inspect_btn }}
+                                </button>
+                                <div class="mail-inspect-box" id="portal-inspect-box">
+                                    {{ quiz.wifi_sim.portal.inspect_text }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tab 3: Aplikasi Mobile Banking -->
+                        <div class="phone-view" id="pv-bank">
+                            <p class="phone-app-title">{{ quiz.wifi_sim.banking.app_name }}</p>
+                            <p class="phone-app-sub">{{ quiz.wifi_sim.banking.url }}</p>
+                            <div class="cert-box" id="bank-cert-warn">
+                                <h3>{{ quiz.wifi_sim.banking.cert_title }}</h3>
+                                <p style="margin: 0;">{{ quiz.wifi_sim.banking.cert_text }}</p>
+                            </div>
+
+                            <div class="mail-state-card" id="phone-progress" style="margin-top: 4px;">
+                                <strong id="phone-prog-title">{{ quiz.wifi_sim.progress.step1_title }}</strong>
+                                <div class="progress-track"><div class="progress-fill" id="phone-prog-fill"></div></div>
+                                <p class="mail-prog-desc" id="phone-prog-desc">{{ quiz.wifi_sim.progress.step1_desc }}</p>
+                            </div>
+
+                            <div class="mail-state-card" id="phone-prevent" style="margin-top: 4px;">
+                                <div class="win-status-ok" style="font-size: 12px;">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                        <path d="M20 6 9 17l-5-5"/>
+                                    </svg>
+                                    <span>{{ quiz.pencegahan.status_ok }}</span>
+                                </div>
+                                <p style="margin: 0 0 8px; font-size: 12px;">{{ quiz.pencegahan.prompt }}</p>
+                                <div class="toggle-row" style="padding: 8px;">
+                                    <span style="font-weight: 600; font-size: 12px;">{{ quiz.pencegahan.label_toggle }}</span>
+                                    <button type="button" class="toggle-btn" id="btn-auto-toggle" aria-pressed="false">
+                                        <span class="toggle-pill"></span>
+                                        <span id="toggle-text">Mati</span>
+                                    </button>
+                                </div>
+                                <p class="win-note">{{ quiz.pencegahan.jam_aktif }}</p>
+                            </div>
+                        </div>
+
+                        <!-- Layar Gagal Konsekuensi -->
+                        <div class="phone-view" id="pv-fail">
+                            <div class="mail-state-card mail-alert-card is-open">
+                                <p class="mail-alert-kicker">Koneksi Tidak Aman</p>
+                                <h3 id="phone-fail-title">Terjadi Risiko</h3>
+                                <p id="phone-fail-penalty" style="font-weight: 700; margin: 0 0 8px;"></p>
+                                <p id="phone-fail-desc"></p>
+                                <button type="button" class="btn" id="btn-retry-sim">Coba Lagi</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="phone-nav">
+                        <button type="button" class="phone-tab is-active js-phone-tab" data-tab="wifi">
+                            Wi-Fi<span class="phone-tab-dot" id="dot-wifi"></span>
+                        </button>
+                        <button type="button" class="phone-tab js-phone-tab" data-tab="portal">
+                            Portal<span class="phone-tab-dot" id="dot-portal"></span>
+                        </button>
+                        <button type="button" class="phone-tab js-phone-tab" data-tab="bank">
+                            Bank<span class="phone-tab-dot" id="dot-bank"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        {% elif quiz.mode == 'email_sim' %}
             <!-- KIRI: SIMULASI KOTAK MASUK & NOTIFIKASI EMAIL -->
             <div class="email-workspace" id="email-workspace">
                 <div class="email-topbar">
@@ -1342,7 +1703,13 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
     </div>
 
     <div class="guide-bar" id="guide-bar">
-        {{ quiz.email_sim.initial_hint if quiz.mode == 'email_sim' else quiz.desktop.initial_hint }}
+        {% if quiz.mode == 'mobile_wifi_sim' %}
+            {{ quiz.wifi_sim.initial_hint }}
+        {% elif quiz.mode == 'email_sim' %}
+            {{ quiz.email_sim.initial_hint }}
+        {% else %}
+            {{ quiz.desktop.initial_hint }}
+        {% endif %}
     </div>
 
     <form method="POST" id="sim-form">
@@ -1446,7 +1813,144 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
                 },
             };
 
-            {% if quiz.mode == 'email_sim' %}
+            {% if quiz.mode == 'mobile_wifi_sim' %}
+                function initMobileWifiMode(core) {
+                    const wifiCfg = {{ quiz.wifi_sim | tojson }};
+                    const netMap = {};
+                    wifiCfg.networks.forEach(function (n) {
+                        netMap[n.id] = n;
+                    });
+
+                    const netBadge = document.getElementById("phone-net-badge");
+                    const detailCard = document.getElementById("wifi-detail-card");
+                    const detailText = document.getElementById("wifi-detail-text");
+                    const gotoPortalBtn = document.getElementById("btn-goto-portal");
+                    const certWarn = document.getElementById("bank-cert-warn");
+                    const phoneProgress = document.getElementById("phone-progress");
+                    const phonePrevent = document.getElementById("phone-prevent");
+                    let portalInspected = false;
+
+                    function switchTab(tabName) {
+                        document.querySelectorAll(".phone-view").forEach(function (v) {
+                            v.classList.remove("is-open");
+                        });
+                        document.querySelectorAll(".js-phone-tab").forEach(function (t) {
+                            t.classList.toggle("is-active", t.getAttribute("data-tab") === tabName);
+                        });
+                        const target = document.getElementById("pv-" + tabName);
+                        if (target) target.classList.add("is-open");
+
+                        const dot = document.getElementById("dot-" + tabName);
+                        if (dot) dot.classList.add("is-seen");
+
+                        if (tabName === "portal" && !portalInspected && !core.allEvidenceFound()) {
+                            core.setGuide("Klik 'Periksa permintaan halaman login' pada portal Wi-Fi.");
+                        } else if (tabName === "bank" && core.getPhase() === "investigate") {
+                            core.unlockEvidence(wifiCfg.banking.unlocks);
+                            if (!core.allEvidenceFound()) {
+                                core.setGuide("Peringatan sertifikat ditemukan. Pastikan tab Wi-Fi dan Portal juga sudah diperiksa.");
+                            }
+                        }
+                    }
+
+                    document.querySelectorAll(".js-phone-tab").forEach(function (tab) {
+                        tab.addEventListener("click", function () {
+                            if (core.getPhase() !== "investigate") return;
+                            switchTab(tab.getAttribute("data-tab"));
+                        });
+                    });
+
+                    document.querySelectorAll(".js-wifi-item").forEach(function (btn) {
+                        btn.addEventListener("click", function () {
+                            if (core.getPhase() !== "investigate") return;
+                            const id = btn.getAttribute("data-net-id");
+                            const net = netMap[id];
+                            if (!net) return;
+
+                            document.querySelectorAll(".js-wifi-item").forEach(function (item) {
+                                item.classList.toggle("is-selected", item.getAttribute("data-net-id") === id);
+                            });
+
+                            detailText.textContent = net.detail;
+                            detailCard.classList.add("is-open");
+                            gotoPortalBtn.style.display = net.locked ? "none" : "inline-block";
+
+                            netBadge.textContent = net.ssid;
+                            netBadge.className = "phone-net-badge is-warn";
+                            document.getElementById("dot-wifi").classList.add("is-seen");
+
+                            core.unlockEvidence(net.unlocks);
+                            if (!core.allEvidenceFound()) {
+                                core.setGuide(
+                                    net.locked
+                                        ? "Password dibagikan ke semua pelanggan. Periksa juga jaringan terbuka, Portal, dan Bank."
+                                        : "Jaringan terbuka memunculkan portal login. Buka tab Portal dan cek tab Bank."
+                                );
+                            }
+                        });
+                    });
+
+                    gotoPortalBtn.addEventListener("click", function () {
+                        if (core.getPhase() !== "investigate") return;
+                        switchTab("portal");
+                    });
+
+                    document.getElementById("btn-portal-inspect").addEventListener("click", function () {
+                        document.getElementById("portal-inspect-box").classList.add("is-open");
+                        this.disabled = true;
+                        portalInspected = true;
+                        core.unlockEvidence(wifiCfg.portal.unlocks);
+                        if (!core.allEvidenceFound()) {
+                            core.setGuide("Portal meminta password email. Sekarang buka tab Bank untuk memeriksa sertifikat.");
+                        }
+                    });
+
+                    document.getElementById("btn-retry-sim").addEventListener("click", function () {
+                        switchTab("wifi");
+                        core.retry();
+                    });
+
+                    return {
+                        onWrongAction: function (act, penaltyPerWrong, totalPenalty) {
+                            document.getElementById("phone-fail-title").textContent = act.konsekuensi_judul;
+                            document.getElementById("phone-fail-penalty").textContent =
+                                "Poin -" + penaltyPerWrong + " PTS (total pengurangan: -" + totalPenalty + " PTS)";
+                            document.getElementById("phone-fail-desc").textContent = act.konsekuensi_teks;
+                            switchTab("fail");
+                        },
+                        onCorrectAction: function () {
+                            switchTab("bank");
+                            certWarn.style.display = "none";
+                            phoneProgress.classList.add("is-open");
+
+                            const fill = document.getElementById("phone-prog-fill");
+                            const title = document.getElementById("phone-prog-title");
+                            const desc = document.getElementById("phone-prog-desc");
+                            fill.style.width = "0%";
+                            title.textContent = wifiCfg.progress.step1_title;
+                            desc.textContent = wifiCfg.progress.step1_desc;
+                            core.setGuide(wifiCfg.progress.step1_title);
+
+                            setTimeout(function () {
+                                fill.style.width = "60%";
+                            }, 50);
+                            setTimeout(function () {
+                                title.textContent = wifiCfg.progress.step2_title;
+                                desc.textContent = wifiCfg.progress.step2_desc;
+                                fill.style.width = "100%";
+                                netBadge.textContent = "4G Seluler";
+                                netBadge.className = "phone-net-badge is-safe";
+                            }, 700);
+                            setTimeout(function () {
+                                phoneProgress.classList.remove("is-open");
+                                phonePrevent.classList.add("is-open");
+                                core.enterPrevent();
+                            }, 1450);
+                        },
+                    };
+                }
+                const simModule = initMobileWifiMode(core);
+            {% elif quiz.mode == 'email_sim' %}
                 function initEmailMode(core) {
                     const emailCfg = {{ quiz.email_sim | tojson }};
                     const mailMap = {};
