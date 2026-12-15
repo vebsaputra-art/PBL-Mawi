@@ -432,5 +432,140 @@ QUIZZES = [
                 "serta sambung otomatis Wi-Fi publik dimatikan."
             ),
         },
+    }, 
+          {
+        "id": 4,
+        "mode": "call_sim",
+        "desktop": {},
+        "judul": 'Telepon "Bank"',
+        "poin": 100,
+        "penalti_salah": 25,
+        "mitos": "Penelepon yang tahu nama dan data kita pasti benar-benar dari bank.",
+        "skenario": (
+            "Penelepon mengaku dari bank, menyebut nama dan 4 digit akhir kartu, "
+            "menekan dengan batas waktu 5 menit, lalu meminta kode OTP."
+        ),
+        "bukti": [
+            {"id": "mobile_num", "teks": "Menggunakan nomor seluler biasa"},
+            {"id": "leaked_info", "teks": "Menyebut data pribadi (bisa dari kebocoran data)"},
+            {"id": "time_limit", "teks": "Memberi tekanan waktu batas 5 menit"},
+            {"id": "ask_otp", "teks": "Meminta kode OTP rahasia"},
+            {"id": "forbid_hangup", "teks": "Melarang menutup telepon dan menghubungi bank"},
+        ],
+        "tindakan_benar": "Menutup telepon dan menghubungi call center resmi dari nomor di kartu",
+        "kesalahpahaman": [
+            "Percaya karena penelepon tahu data",
+            "Memberi sebagian OTP",
+            "Memverifikasi lewat saluran yang dikendalikan penelepon",
+        ],
+        "call_sim": {
+            "caller_name": "CS Keamanan Bank",
+            "caller_number": "+62 812-9988-4410",
+            "initial_hint": (
+                "Ketuk setiap kotak percakapan telepon & notifikasi SMS di layar HP untuk memeriksa kejanggalan."
+            ),
+            "bubbles": [
+                {
+                    "id": "b_num",
+                    "type": "caller_info",
+                    "speaker": "Panggilan Suara Masuk",
+                    "text": "CS Keamanan Bank · +62 812-9988-4410 (Nomor HP Pribadi)",
+                    "badge": "Ketuk Cek Nomor",
+                    "unlocks": ["mobile_num"],
+                    "hint": "Call center resmi bank menggunakan nomor pendek khusus (14000 / 1500xxx), bukan nomor HP pribadi.",
+                },
+                {
+                    "id": "b_data",
+                    "type": "speech",
+                    "speaker": "🗣️ Penelepon:",
+                    "text": "“Halo Bapak/Ibu Budi, kartu Anda berakhiran **** 4821 terdeteksi transaksi Rp 8.500.000!”",
+                    "badge": "Ketuk Cek Ucapan",
+                    "unlocks": ["leaked_info"],
+                    "hint": "Nama & 4 digit akhir kartu bisa berasal dari kebocoran data, bukan bukti resmi dari bank.",
+                },
+                {
+                    "id": "b_timer",
+                    "type": "timer",
+                    "speaker": "⏳ Tekanan Waktu:",
+                    "text": "“Selesaikan verifikasi dalam 5 menit (04:58) atau saldo rekening Anda langsung hangus!”",
+                    "badge": "Ketuk Cek Waktu",
+                    "unlocks": ["time_limit"],
+                    "hint": "Batas waktu 5 menit sengaja dibuat agar korban panik dan tidak sempat berpikir jernih.",
+                },
+                {
+                    "id": "b_otp",
+                    "type": "sms",
+                    "speaker": "💬 SMS Masuk — BANK-OTP:",
+                    "text": "Kode OTP Anda: 849201 (RAHASIA). Penelepon meminta Anda membacakan kode ini sekarang.",
+                    "badge": "Ketuk Cek SMS",
+                    "unlocks": ["ask_otp"],
+                    "hint": "Bank resmi tidak pernah meminta kode OTP (baik seluruhnya maupun sebagian) dengan alasan apa pun.",
+                },
+                {
+                    "id": "b_forbid",
+                    "type": "speech_warn",
+                    "speaker": "🗣️ Penelepon:",
+                    "text": "“Jangan tutup telepon ini atau menghubungi nomor lain selama proses pembatalan!”",
+                    "badge": "Ketuk Cek Larangan",
+                    "unlocks": ["forbid_hangup"],
+                    "hint": "Pelaku melarang menutup telepon agar Anda tidak mengecek langsung ke saluran resmi bank.",
+                },
+            ],
+            "progress": {
+                "step1_title": "Memutus panggilan telepon mencurigakan...",
+                "step1_desc": "Menutup telepon dari +62 812-9988-4410 tanpa memberikan kode OTP.",
+                "step2_title": "Menghubungi Call Center resmi di belakang kartu...",
+                "step2_desc": "Memastikan kondisi rekening aman lewat saluran resmi bank.",
+            },
+        },
+        "aksi": [
+            {
+                "id": "hangup_call_center",
+                "label": "Menutup telepon dan menghubungi call center resmi dari nomor di kartu",
+                "benar": True,
+            },
+            {
+                "id": "believe_data",
+                "label": "Percaya karena penelepon tahu nama dan 4 digit akhir kartu",
+                "benar": False,
+                "konsekuensi_judul": "Rekening Dibobol Lewat Rekayasa Sosial",
+                "konsekuensi_teks": (
+                    "Data seperti nama dan 4 digit kartu bisa didapat dari kebocoran data. "
+                    "Mempercayai penelepon membuat pelaku leluasa mengambil alih akun Anda."
+                ),
+            },
+            {
+                "id": "give_partial_otp",
+                "label": "Memberikan sebagian kode OTP saja agar terasa aman",
+                "benar": False,
+                "konsekuensi_judul": "Kode OTP Berhasil Disalahgunakan",
+                "konsekuensi_teks": (
+                    "Memberikan sebagian OTP tetap sangat berbahaya dan mempermudah pelaku "
+                    "menyelesaikan pengambilalihan transaksi di akun bank Anda."
+                ),
+            },
+            {
+                "id": "verify_caller_channel",
+                "label": "Memverifikasi lewat nomor atau saluran yang diberikan penelepon",
+                "benar": False,
+                "konsekuensi_judul": "Terjebak Saluran Palsu Milik Penipu",
+                "konsekuensi_teks": (
+                    "Saluran komunikasi yang diberikan oleh penelepon sepenuhnya dikendalikan "
+                    "oleh pelaku untuk mengelabui korban."
+                ),
+            },
+        ],
+        "pencegahan": {
+            "judul": "Pengaturan Keamanan Telepon & Perbankan",
+            "status_ok": "Panggilan ditutup · Terverifikasi lewat Call Center Resmi",
+            "prompt": "Aktifkan perlindungan berikut agar terhindar dari penipuan telepon:",
+            "label_toggle": "Aktifkan blokir panggilan spam & peringatan anti-berbagi OTP",
+            "jam_aktif": "Ingat: Bank tidak pernah meminta PIN, password, atau kode OTP lewat telepon.",
+            "ringkasan": (
+                "Panggilan mencurigakan diputus, verifikasi dilakukan lewat nomor resmi di kartu, "
+                "dan blokir panggilan spam diaktifkan."
+            ),
+        },
     },
+
 ]
