@@ -436,7 +436,6 @@ QUIZZES = [
           {
         "id": 4,
         "mode": "call_sim",
-        "desktop": {},
         "judul": 'Telepon "Bank"',
         "poin": 100,
         "penalti_salah": 25,
