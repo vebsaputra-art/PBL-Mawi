@@ -176,15 +176,19 @@ def evaluate_desktop_sim(quiz_item, payload):
     }, None
 
 
+
 def validasi_masuk(username, kelompok):
-    """Validasi nama samaran dan kelompok responden."""
+    """Validasi nama samaran dan status responden."""
     if len(username) < 3:
         return "Nama samaran minimal 3 karakter."
+    if len(username) > 50:
+        return "Nama samaran maksimal 50 karakter."
     if "@" in username or re.search(r"\d{8,}", username) or username.isdigit():
-        return "Jangan gunakan nama asli, email, atau NIM."
+        return "Jangan Gunakan Nama Asli, Email, atau NIM Anda!"
     if kelompok not in ALLOWED_GROUPS:
-        return "Pilih kelompok yang tersedia."
+        return "Pilih status yang tersedia."
     return None
+
 
 
 @app.route("/")
