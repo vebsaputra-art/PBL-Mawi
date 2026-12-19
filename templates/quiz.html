@@ -1221,45 +1221,38 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
 
 /* Simulasi Panggilan Telepon (Kasus 4) */
 .call-screen {
-    background: linear-gradient(180deg, #090e1a 0%, #162032 100%);
-    border-radius: 18px;
-    border: 2px solid #334155;
-    padding: 14px 12px;
-    color: #f8fafc;
-    min-height: 370px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    color: #0f172a;
+    min-height: 365px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    overflow: hidden;
     flex: 1;
 }
 
 .ringing-view {
     text-align: center;
-    padding: 24px 10px;
+    padding: 36px 14px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    background: #1e293b;
+    color: #f8fafc;
     flex: 1;
 }
 
 .ring-avatar {
-    width: 64px;
-    height: 64px;
+    width: 58px;
+    height: 58px;
     border-radius: 50%;
-    background: #1e293b;
-    border: 2px solid #38bdf8;
+    background: #334155;
     display: flex;
     align-items: center;
     justify-content: center;
     margin-bottom: 14px;
-    animation: pulseRing 1.4s infinite;
-}
-
-@keyframes pulseRing {
-    0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55); }
-    70% { box-shadow: 0 0 0 14px rgba(34, 197, 94, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
 }
 
 .btn-answer-call {
@@ -1267,82 +1260,74 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
     background: #16a34a;
     color: #fff;
     border: none;
-    border-radius: 999px;
-    padding: 11px 24px;
-    font-size: 13.5px;
-    font-weight: 700;
+    border-radius: 6px;
+    padding: 9px 22px;
+    font-size: 13px;
+    font-weight: 600;
     cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    transition: background 0.15s, transform 0.15s;
+    transition: background 0.15s;
 }
 
 .btn-answer-call:hover {
     background: #15803d;
-    transform: scale(1.03);
 }
 
 .active-call-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-bottom: 10px;
-    margin-bottom: 10px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 10px 12px;
+    background: #1e293b;
+    color: #f8fafc;
 }
 
 .wa-chat-area {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    max-height: 295px;
+    gap: 7px;
+    padding: 10px;
+    background: #f1f5f9;
+    max-height: 300px;
     overflow-y: auto;
-    padding-right: 2px;
+    flex: 1;
 }
 
 .wa-bubble {
-    width: 94%;
+    width: 100%;
     text-align: left;
-    background: #1f2c34;
-    border: 1.5px dashed #38bdf8;
-    border-radius: 4px 12px 12px 12px;
-    padding: 9px 11px;
-    color: #e9edef;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-left: 3px solid #64748b;
+    border-radius: 4px;
+    padding: 8px 10px;
+    color: #0f172a;
     cursor: pointer;
     display: block;
     transition: background 0.15s, border-color 0.15s;
 }
 
 .wa-bubble:hover {
-    background: #263740;
-}
-
-.wa-bubble.is-checked {
-    border: 1.5px solid #22c55e;
-    background: #143628;
+    background: #f8fafc;
+    border-color: #94a3b8;
 }
 
 .wa-bubble.type-sms {
-    align-self: flex-end;
-    border-radius: 12px 4px 12px 12px;
-    background: #2b2410;
-    border-color: #fbbf24;
+    background: #fffbeb;
+    border-color: #fde68a;
+    border-left-color: #d97706;
 }
 
-.wa-bubble.type-sms.is-checked {
-    border-color: #22c55e;
-    background: #143628;
+.wa-bubble.type-timer,
+.wa-bubble.type-speech_warn {
+    background: #fef2f2;
+    border-color: #fecaca;
+    border-left-color: #dc2626;
 }
 
-.wa-bubble.type-timer {
-    border-color: #f87171;
-    background: #2c1519;
-}
-
-.wa-bubble.type-timer.is-checked {
-    border-color: #22c55e;
-    background: #143628;
+.wa-bubble.is-checked {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+    border-left-color: #16a34a;
 }
 
 .wa-top {
@@ -1350,35 +1335,836 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
     justify-content: space-between;
     align-items: center;
     gap: 6px;
-    font-size: 10.5px;
+    font-size: 11px;
     font-weight: 700;
-    color: #7dd3fc;
+    color: #334155;
     margin-bottom: 3px;
 }
 
 .wa-badge {
-    background: #0284c7;
-    color: #fff;
-    padding: 1px 7px;
-    border-radius: 999px;
-    font-size: 9.5px;
+    background: #e2e8f0;
+    color: #334155;
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 600;
     flex-shrink: 0;
 }
 
 .wa-bubble.is-checked .wa-badge {
-    background: #16a34a;
+    background: #dcfce7;
+    color: #166534;
 }
 
 .wa-msg {
     font-size: 12px;
     line-height: 1.4;
+    color: #1e293b;
 }
 
 .wa-time {
     text-align: right;
-    font-size: 9.5px;
-    color: #94a3b8;
+    font-size: 10px;
+    color: #64748b;
     margin-top: 3px;
+}
+
+/* Simulasi QR Code (Kasus 5) */
+.qr-stage {
+    position: relative;
+    min-height: 430px;
+    border: 1px solid #cbd5e1;
+    background: #eef2f6;
+    color: #0f172a;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.qr-hud-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 9px 12px;
+    background: #f8fafc;
+    border-bottom: 1px solid #cbd5e1;
+    font-size: 12px;
+}
+
+.qr-loc-pill {
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.qr-mode-tabs {
+    display: flex;
+    gap: 6px;
+}
+
+.qr-tab-btn {
+    padding: 4px 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+    background: #fff;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+}
+
+.qr-tab-btn:hover {
+    background: #f1f5f9;
+}
+
+.qr-tab-btn.is-active {
+    background: #1e293b;
+    border-color: #1e293b;
+    color: #fff;
+}
+
+.qr-tab-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #dc2626;
+    margin-left: 5px;
+    vertical-align: middle;
+}
+
+.qr-tab-dot.is-done {
+    background: #16a34a;
+}
+
+.qr-workspace {
+    flex: 1;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.qr-view {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.qr-view.is-open {
+    display: flex;
+}
+
+.qr-pillar-scene {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px 12px;
+    background: #d8dee6;
+    border: 1px solid #cbd5e1;
+}
+
+.qr-poster {
+    width: 100%;
+    max-width: 286px;
+    background: #ffffff;
+    color: #0f172a;
+    border: 1px solid #94a3b8;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+    overflow: hidden;
+}
+
+.qr-poster-head {
+    text-align: center;
+    padding: 10px 10px 8px;
+    background: #1e3a5f;
+    color: #fff;
+}
+
+.qr-poster-head strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.qr-poster-head span {
+    font-size: 11px;
+    color: #dbeafe;
+}
+
+.qr-stack-area {
+    position: relative;
+    padding: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fff;
+    perspective: 700px;
+}
+
+.qr-card-frame {
+    position: relative;
+    width: 158px;
+    height: 158px;
+}
+
+.qr-layer {
+    position: absolute;
+    inset: 0;
+    padding: 8px;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.qr-layer-real {
+    background: #f0fdf4;
+    border-color: #86efac;
+    z-index: 1;
+}
+
+.qr-real-tag {
+    position: absolute;
+    bottom: 4px;
+    left: 6px;
+    right: 6px;
+    text-align: center;
+    font-size: 9px;
+    font-weight: 700;
+    background: #166534;
+    color: #fff;
+    padding: 2px 4px;
+}
+
+.qr-layer-fake {
+    z-index: 2;
+    background: #fff;
+    border: 1px solid #94a3b8;
+    transform-origin: bottom left;
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.18);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+}
+
+.qr-peel-corner {
+    position: absolute;
+    top: -1px;
+    right: -1px;
+    width: 28px;
+    height: 28px;
+    background: linear-gradient(225deg, #e2e8f0 46%, #94a3b8 50%, transparent 52%);
+    pointer-events: none;
+}
+
+.qr-fake-tag {
+    position: absolute;
+    top: 4px;
+    left: 6px;
+    font-size: 9px;
+    font-weight: 700;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #475569;
+    padding: 1px 4px;
+}
+
+.qr-peel-controls {
+    width: 100%;
+    max-width: 286px;
+    margin-top: 10px;
+    padding: 8px 10px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.qr-peel-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11.5px;
+    color: #334155;
+    font-weight: 600;
+}
+
+.qr-peel-slider {
+    width: 100%;
+    accent-color: #1e293b;
+    cursor: pointer;
+}
+
+.qr-peel-btn {
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    background: #1e293b;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.qr-peel-btn:hover {
+    background: #334155;
+}
+
+.qr-peel-btn.is-done {
+    background: #166534;
+}
+
+.qr-identity-btn {
+    width: 100%;
+    text-align: left;
+    padding: 8px 10px;
+    background: #f8fafc;
+    border: none;
+    border-top: 1px solid #cbd5e1;
+    color: #334155;
+    cursor: pointer;
+}
+
+.qr-identity-btn:hover {
+    background: #f1f5f9;
+}
+
+.qr-identity-btn.is-checked {
+    background: #f0fdf4;
+    border-top-color: #86efac;
+}
+
+.qr-id-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 4px;
+}
+
+.qr-mini-badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 1px 6px;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+}
+
+.qr-mini-badge.is-done {
+    background: #dcfce7;
+    border-color: #86efac;
+    color: #166534;
+}
+
+.qr-id-line {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #475569;
+    padding: 1px 0;
+}
+
+.qr-id-line strong {
+    color: #991b1b;
+}
+
+/* Pratinjau tautan kamera */
+.xray-banner {
+    padding: 8px 10px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    font-size: 11.5px;
+}
+
+.xray-card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.xray-card.is-checked {
+    border-color: #86efac;
+    background: #f0fdf4;
+}
+
+.xray-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.xray-url-bar {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11.5px;
+    padding: 6px 8px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    word-break: break-all;
+    color: #0f172a;
+}
+
+.url-part-bad {
+    color: #991b1b;
+    background: #fef2f2;
+    text-decoration: underline;
+    text-decoration-color: #dc2626;
+}
+
+.url-part-muted {
+    color: #64748b;
+}
+
+.xray-mock-form {
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr 0.6fr;
+    gap: 6px;
+}
+
+.xray-field {
+    padding: 5px 7px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    font-size: 11px;
+    color: #475569;
+}
+
+.xray-field.is-cvv {
+    border-color: #fca5a5;
+    background: #fef2f2;
+    color: #991b1b;
+    font-weight: 600;
+}
+
+.xray-apk-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 9px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    font-size: 11.5px;
+    color: #991b1b;
+}
+
+.xray-inspect-btn {
+    align-self: flex-start;
+    padding: 5px 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+    background: #fff;
+    color: #1e293b;
+    border: 1px solid #94a3b8;
+    cursor: pointer;
+}
+
+.xray-inspect-btn:hover {
+    background: #f1f5f9;
+}
+
+.xray-card.is-checked .xray-inspect-btn {
+    background: #166534;
+    border-color: #166534;
+    color: #fff;
+}
+
+.xray-detail {
+    display: none;
+    font-size: 11.5px;
+    color: #166534;
+    line-height: 1.4;
+    border-top: 1px solid #bbf7d0;
+    padding-top: 6px;
+}
+
+.xray-card.is-checked .xray-detail {
+    display: block;
+}
+
+/* Catatan singkat (Kasus 5 & 6) */
+.edu-callout {
+    padding: 8px 10px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 3px solid #334155;
+    font-size: 12px;
+    line-height: 1.45;
+    color: #334155;
+}
+
+.edu-callout strong {
+    display: block;
+    color: #0f172a;
+    font-size: 11.5px;
+    margin-bottom: 2px;
+}
+
+.lab-state-card {
+    display: none;
+    background: #ffffff;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    padding: 16px;
+    margin: 14px;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
+}
+
+.lab-state-card.is-open {
+    display: block;
+}
+
+.lab-state-card.is-danger {
+    background: #fef2f2;
+    border-color: #f87171;
+    color: #7f1d1d;
+}
+
+.lab-state-card h3 {
+    margin: 0 0 8px;
+    font-size: 15px;
+}
+
+/* Simulasi Unduhan & Hash (Kasus 6) */
+.hash-stage {
+    position: relative;
+    min-height: 430px;
+    border: 1px solid #cbd5e1;
+    background: #eef2f6;
+    color: #0f172a;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.hash-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 9px 12px;
+    background: #f8fafc;
+    border-bottom: 1px solid #cbd5e1;
+    font-size: 12px;
+}
+
+.hash-lab-title {
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 12.5px;
+}
+
+.hash-status-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.hash-chip {
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #475569;
+}
+
+.hash-chip.is-warn {
+    border-color: #fca5a5;
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+.hash-chip.is-ok {
+    border-color: #86efac;
+    background: #f0fdf4;
+    color: #166534;
+}
+
+.hash-body {
+    flex: 1;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.hash-file-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 9px 11px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+}
+
+.hash-file-name {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.hash-av-mirage {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #166534;
+}
+
+.hash-station-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+.hash-tab {
+    padding: 6px 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+    background: #fff;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+    text-align: center;
+}
+
+.hash-tab:hover {
+    background: #f8fafc;
+}
+
+.hash-tab.is-active {
+    background: #1e293b;
+    border-color: #1e293b;
+    color: #fff;
+}
+
+.hash-panel {
+    display: none;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.hash-panel.is-open {
+    display: flex;
+}
+
+.lab-card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.lab-card.is-checked {
+    border-color: #86efac;
+    background: #f0fdf4;
+}
+
+.lab-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.lab-btn {
+    align-self: flex-start;
+    padding: 5px 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+    background: #fff;
+    color: #1e293b;
+    border: 1px solid #94a3b8;
+    cursor: pointer;
+}
+
+.lab-btn:hover {
+    background: #f1f5f9;
+}
+
+.lab-card.is-checked .lab-btn {
+    background: #166534;
+    border-color: #166534;
+    color: #fff;
+}
+
+.origin-chain {
+    display: none;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 11px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.lab-card.is-checked .origin-chain {
+    display: flex;
+}
+
+.chain-node {
+    padding: 2px 6px;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+}
+
+.chain-node.is-bad {
+    background: #fef2f2;
+    border-color: #fca5a5;
+    color: #991b1b;
+    font-weight: 700;
+}
+
+.size-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.size-row {
+    display: grid;
+    grid-template-columns: 68px 1fr 60px;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+    color: #334155;
+}
+
+.size-track {
+    height: 11px;
+    background: #e2e8f0;
+    overflow: hidden;
+}
+
+.size-fill {
+    height: 100%;
+    width: 0%;
+    transition: width 0.55s ease;
+}
+
+.size-fill.is-official {
+    background: #16a34a;
+}
+
+.size-fill.is-mirror {
+    background: #dc2626;
+}
+
+.digest-mini {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+    padding: 6px 8px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    word-break: break-all;
+    color: #0f172a;
+}
+
+.digest-mini.is-trap {
+    border-color: #fcd34d;
+    background: #fffbeb;
+    color: #92400e;
+}
+
+/* Terminal biasa & perbandingan 8 blok hash */
+.hash-terminal {
+    background: #18181b;
+    border: 1px solid #3f3f46;
+    padding: 9px 11px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+    color: #e4e4e7;
+    line-height: 1.5;
+}
+
+.term-prompt {
+    color: #86efac;
+}
+
+.term-out {
+    color: #fafafa;
+    margin-top: 4px;
+    word-break: break-all;
+}
+
+.diff-grid-wrap {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.diff-grid-wrap.is-open {
+    display: flex;
+}
+
+.diff-row-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.diff-blocks {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10.5px;
+}
+
+.diff-blk {
+    text-align: center;
+    padding: 4px 3px;
+    border: 1px solid #bbf7d0;
+    background: #f0fdf4;
+    color: #166534;
+}
+
+.diff-blk.is-mismatch {
+    background: #fef2f2;
+    border-color: #fca5a5;
+    color: #991b1b;
+    font-weight: 700;
+}
+
+.diff-score-bar {
+    padding: 6px 9px;
+    font-size: 11.5px;
+    font-weight: 600;
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
+    color: #991b1b;
+    text-align: center;
 }
 
 @media (max-width: 780px) {
@@ -1388,8 +2174,18 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
 
     .laptop-screen,
     .email-workspace,
-    .phone-stage {
+    .phone-stage,
+    .qr-stage,
+    .hash-stage {
         min-height: 360px;
+    }
+
+    .xray-mock-form {
+        grid-template-columns: 1fr;
+    }
+
+    .diff-blocks {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
@@ -1428,7 +2224,7 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
             <p>{{ feedback.summary }}</p>
         {% endif %}
 
-        {% if feedback.mode in ('desktop_sim', 'email_sim', 'mobile_wifi_sim', 'call_sim') %}
+        {% if feedback.mode in ('desktop_sim', 'email_sim', 'mobile_wifi_sim', 'call_sim', 'qr_sim', 'hash_sim') %}
             <p><strong>Poin diperoleh:</strong> {{ feedback.poin }} / {{ feedback.max_poin }} PTS</p>
         {% endif %}
 
@@ -1455,7 +2251,7 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
         <a class="btn btn-secondary" href="{{ url_for('index') }}">Beranda</a>
     </div>
 
-{% elif quiz.mode in ('desktop_sim', 'email_sim', 'mobile_wifi_sim', 'call_sim') %}
+{% elif quiz.mode in ('desktop_sim', 'email_sim', 'mobile_wifi_sim', 'call_sim', 'qr_sim', 'hash_sim') %}
 
     <div class="sim-layout">
         {% if quiz.mode == 'mobile_wifi_sim' %}
@@ -1696,9 +2492,9 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
                             <div class="call-screen">
                                 <!-- LAYAR 1: PANGGILAN MASUK (BERDERING) -->
                                 <div class="ringing-view" id="call-ringing-screen">
-                                    <div style="font-size: 11px; color: #38bdf8; font-weight: 700; letter-spacing: 1px; margin-bottom: 12px;">PANGGILAN SUARA MASUK...</div>
+                                    <div style="font-size: 12px; color: #cbd5e1; margin-bottom: 14px;">Panggilan masuk</div>
                                     <div class="ring-avatar">
-                                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2">
+                                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e2e8f0" stroke-width="2">
                                             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
                                         </svg>
                                     </div>
@@ -1716,7 +2512,7 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
                                             <div style="font-size: 12.5px; font-weight: 700;">{{ quiz.call_sim.caller_name }}</div>
                                             <div style="font-size: 10.5px; color: #4ade80;">&#9679; Terhubung &middot; <span id="call-live-timer">00:01</span></div>
                                         </div>
-                                        <span style="background: #dc2626; color: #fff; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 999px;">Rekaman Langsung</span>
+                                        <span style="font-size: 10.5px; color: #cbd5e1;">Catatan panggilan</span>
                                     </div>
 
                                     <div class="wa-chat-area">
@@ -1727,7 +2523,7 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
                                                     <span class="wa-badge">{{ b.badge }}</span>
                                                 </div>
                                                 <div class="wa-msg">{{ b.text }}</div>
-                                                <div class="wa-time">10:15 &middot; Ketuk untuk periksa</div>
+                                                <div class="wa-time">10:15</div>
                                             </button>
                                         {% endfor %}
                                     </div>
@@ -1769,6 +2565,332 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
                 </div>
             </div>
 
+
+        {% elif quiz.mode == 'qr_sim' %}
+            <!-- KIRI: SIMULASI STIKER QR & PRATINJAU TAUTAN -->
+            <div class="qr-stage">
+                <div class="qr-hud-bar">
+                    <span class="qr-loc-pill">{{ quiz.qr_sim.location_label }}</span>
+                    <div class="qr-mode-tabs">
+                        <button type="button" class="qr-tab-btn is-active" id="qr-tab-phys">
+                            1. Cek fisik<span class="qr-tab-dot" id="qr-dot-phys"></span>
+                        </button>
+                        <button type="button" class="qr-tab-btn" id="qr-tab-xray">
+                            2. Pratinjau tautan<span class="qr-tab-dot" id="qr-dot-xray"></span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="qr-workspace" id="qr-main-view">
+                    <!-- VIEW 1: INSPEKSI FISIK TIANG PARKIR -->
+                    <div class="qr-view is-open" id="qr-view-phys">
+                        <div class="qr-pillar-scene">
+                            <div class="qr-poster">
+                                
+                                <div class="qr-poster-head">
+                                    <strong>Parkir Zona B3</strong>
+                                    <span>Pindai kode untuk membayar</span>
+                                </div>
+
+                                <div class="qr-stack-area">
+                                    <div class="qr-card-frame">
+                                        <!-- QR Asli di Bawah -->
+                                        <div class="qr-layer qr-layer-real">
+                                            <svg width="122" height="122" viewBox="0 0 21 21" aria-label="QR Asli">
+                                                <rect width="21" height="21" fill="#f0fdf4"/>
+                                                <path fill="#14532d" d="M1,1h6v6h-6z M2,2v4h4v-4z M3,3h2v2h-2z M14,1h6v6h-6z M15,2v4h4v-4z M16,3h2v2h-2z M1,14h6v6h-6z M2,15v4h4v-4z M3,16h2v2h-2z"/>
+                                                <path fill="#166534" d="M9,2h2v2h-2z M10,5h2v2h-2z M8,8h3v3h-3z M12,9h2v2h-2z M2,9h2v2h-2z M5,10h2v2h-2z M15,9h2v2h-2z M18,10h2v2h-2z M9,13h2v2h-2z M12,14h3v2h-3z M16,13h3v3h-3z M9,17h4v2h-4z M15,18h4v2h-4z"/>
+                                            </svg>
+                                            <span class="qr-real-tag">QR asli</span>
+                                        </div>
+
+                                        <!-- Stiker QR Palsu di Atas (Terkelupas) -->
+                                        <div class="qr-layer qr-layer-fake" id="qr-fake-sticker" title="Klik atau geser slider untuk mengupas stiker">
+                                            <span class="qr-fake-tag">STIKER</span>
+                                            <div class="qr-peel-corner"></div>
+                                            <svg width="122" height="122" viewBox="0 0 21 21" aria-label="Stiker QR Palsu">
+                                                <rect width="21" height="21" fill="#fffbeb"/>
+                                                <path fill="#0f172a" d="M1,1h6v6h-6z M2,2v4h4v-4z M3,3h2v2h-2z M14,1h6v6h-6z M15,2v4h4v-4z M16,3h2v2h-2z M1,14h6v6h-6z M2,15v4h4v-4z M3,16h2v2h-2z"/>
+                                                <path fill="#1e293b" d="M9,1h3v2h-3z M8,4h2v3h-2z M11,5h2v2h-2z M2,9h3v2h-3z M6,9h2v3h-2z M10,9h3v2h-3z M14,9h2v3h-2z M17,9h3v2h-3z M9,13h4v2h-4z M14,14h2v2h-2z M17,13h3v3h-3z M8,17h3v3h-3z M12,17h4v3h-4z M17,18h3v2h-3z"/>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button type="button" class="qr-identity-btn" id="btn-qr-identity">
+                                    <div class="qr-id-head">
+                                        <span>{{ quiz.qr_sim.identity.title }}</span>
+                                        <span class="qr-mini-badge" id="qr-id-badge">Periksa</span>
+                                    </div>
+                                    {% for row in quiz.qr_sim.identity.rows %}
+                                        <div class="qr-id-line">
+                                            <span>{{ row.label }}</span>
+                                            <strong id="qr-id-val-{{ loop.index }}">&bull;&bull;&bull;</strong>
+                                        </div>
+                                    {% endfor %}
+                                </button>
+                            </div>
+
+                            <div class="qr-peel-controls">
+                                <div class="qr-peel-row">
+                                    <span>Tarik sudut terkelupas (<span id="qr-peel-pct">0</span>%)</span>
+                                    <button type="button" class="qr-peel-btn" id="btn-qr-peel">Kupas stiker</button>
+                                </div>
+                                <input type="range" min="0" max="100" value="0" class="qr-peel-slider" id="qr-peel-slider" aria-label="Geser untuk mengupas stiker QR">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- VIEW 2: PRATINJAU TAUTAN KAMERA -->
+                    <div class="qr-view" id="qr-view-xray">
+                        <div class="xray-banner">
+                            <span><strong>Pratinjau kamera:</strong> alamat dan isi halaman dibaca tanpa langsung dibuka.</span>
+                        </div>
+
+                        <!-- A. URL Tujuan -->
+                        <div class="xray-card" id="xray-card-domain">
+                            <div class="xray-card-head">
+                                <span>A. Alamat tujuan</span>
+                                <span class="qr-mini-badge" id="badge-xray-domain">Belum dicek</span>
+                            </div>
+                            <div class="xray-url-bar">
+                                <span class="url-part-bad">{{ quiz.qr_sim.xray.url_scheme }}</span><span class="url-part-bad">{{ quiz.qr_sim.xray.url_host }}</span><span class="url-part-muted">{{ quiz.qr_sim.xray.url_path }}</span>
+                            </div>
+                            <button type="button" class="xray-inspect-btn" id="btn-xray-domain">Cek domain</button>
+                            <div class="xray-detail">{{ quiz.qr_sim.xray.url_official_hint }} Tanpa HTTPS dan memakai domain <code>.top</code> yang tidak resmi!</div>
+                        </div>
+
+                        <!-- B. Form Kartu + CVV -->
+                        <div class="xray-card" id="xray-card-cvv">
+                            <div class="xray-card-head">
+                                <span>B. Formulir pembayaran</span>
+                                <span class="qr-mini-badge" id="badge-xray-cvv">Belum diperiksa</span>
+                            </div>
+                            <div class="xray-mock-form">
+                                <div class="xray-field">Nomor Kartu (16 digit)</div>
+                                <div class="xray-field">MM / YY</div>
+                                <div class="xray-field is-cvv">CVV (3 digit!)</div>
+                            </div>
+                            <button type="button" class="xray-inspect-btn" id="btn-xray-cvv">Cek kolom form</button>
+                            <div class="xray-detail">Halaman meminta nomor kartu lengkap sekaligus kode <strong>CVV</strong> rahasia.</div>
+                        </div>
+
+                        <!-- C. Paksa Install APK -->
+                        <div class="xray-card" id="xray-card-apk">
+                            <div class="xray-card-head">
+                                <span>C. File yang diminta dipasang</span>
+                                <span class="qr-mini-badge" id="badge-xray-apk">Belum dicek</span>
+                            </div>
+                            <div class="xray-apk-box">
+                                <span><strong>{{ quiz.qr_sim.xray.apk_name }}</strong> ({{ quiz.qr_sim.xray.apk_size }})</span>
+                                <span>Wajib Pasang</span>
+                            </div>
+                            <button type="button" class="xray-inspect-btn" id="btn-xray-apk">Cek izin APK</button>
+                            <div class="xray-detail">Izin berbahaya yang diminta: <strong>{{ quiz.qr_sim.xray.apk_perms }}</strong>.</div>
+                        </div>
+                    </div>
+
+                    <!-- KARTU EDUKASI DINAMIS -->
+                    <div class="edu-callout" id="qr-edu-box">
+                        <strong id="qr-edu-title">Catatan</strong>
+                        <span id="qr-edu-text">QR code bukan sekadar gambar pasif, melainkan kode yang menyimpan alamat tautan atau perintah teks. Periksa fisik stiker dulu sebelum memindai!</span>
+                    </div>
+                </div>
+
+                <!-- Overlay Progress / Pencegahan / Gagal -->
+                <div class="lab-state-card" id="qr-progress">
+                    <strong id="qr-prog-title">{{ quiz.qr_sim.progress.step1_title }}</strong>
+                    <div class="progress-track"><div class="progress-fill" id="qr-prog-fill"></div></div>
+                    <p style="font-size: 12.5px; color: #475569; margin: 4px 0 0;" id="qr-prog-desc">{{ quiz.qr_sim.progress.step1_desc }}</p>
+                </div>
+
+                <div class="lab-state-card" id="qr-prevent">
+                    <p style="font-weight: 700; font-size: 13px; margin: 0 0 8px;">{{ quiz.pencegahan.judul }}</p>
+                    <div class="win-status-ok" style="font-size: 12px;">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>
+                        <span>{{ quiz.pencegahan.status_ok }}</span>
+                    </div>
+                    <p style="margin: 0 0 8px; font-size: 12px;">{{ quiz.pencegahan.prompt }}</p>
+                    <div class="toggle-row" style="padding: 8px;">
+                        <span style="font-weight: 600; font-size: 12px;">{{ quiz.pencegahan.label_toggle }}</span>
+                        <button type="button" class="toggle-btn" id="btn-auto-toggle" aria-pressed="false">
+                            <span class="toggle-pill"></span>
+                            <span id="toggle-text">Mati</span>
+                        </button>
+                    </div>
+                    <p class="win-note">{{ quiz.pencegahan.jam_aktif }}</p>
+                </div>
+
+                <div class="lab-state-card is-danger" id="qr-fail">
+                    <p style="font-size: 11px; font-weight: 700; text-transform: uppercase; margin: 0 0 4px;">Dampak Salah Langkah</p>
+                    <h3 id="qr-fail-title">Tautan tidak aman</h3>
+                    <p id="qr-fail-penalty" style="font-weight: 700; font-size: 12.5px; margin: 0 0 8px;"></p>
+                    <p id="qr-fail-desc" style="font-size: 12.5px; margin: 0 0 12px;"></p>
+                    <button type="button" class="btn" id="btn-retry-qr">Coba Lagi</button>
+                </div>
+            </div>
+
+        {% elif quiz.mode == 'hash_sim' %}
+            <!-- KIRI: LAB FORENSIK UNDUHAN & VERIFIKASI HASH SHA-256 -->
+            <div class="hash-stage">
+                <div class="hash-topbar">
+                    <span class="hash-lab-title">Pemeriksaan file unduhan</span>
+                    <div class="hash-status-strip">
+                        <span class="hash-chip" id="chip-origin">Sumber: ?</span>
+                        <span class="hash-chip" id="chip-size">Ukuran: ?</span>
+                        <span class="hash-chip" id="chip-mirror">Mirror: ?</span>
+                        <span class="hash-chip" id="chip-sha">SHA-256: ?</span>
+                    </div>
+                </div>
+
+                <div class="hash-body" id="hash-main-view">
+                    <div class="hash-file-banner">
+                        <div>
+                            <div class="hash-file-name">{{ quiz.hash_sim.filename }}</div>
+                            <div style="font-size: 11px; color: #64748b; margin-top: 2px;">Di folder Unduhan (belum dijalankan)</div>
+                        </div>
+                        <span class="hash-av-mirage">Antivirus: 0 ancaman</span>
+                    </div>
+
+                    <div class="hash-station-tabs">
+                        <button type="button" class="hash-tab is-active" data-h-tab="h-tab-origin">1. Info file</button>
+                        <button type="button" class="hash-tab" data-h-tab="h-tab-compare">2. Referensi hash</button>
+                        <button type="button" class="hash-tab" data-h-tab="h-tab-term">3. Terminal</button>
+                    </div>
+
+                    <!-- STASIUN 1: ASAL UNDUHAN & UKURAN FILE -->
+                    <div class="hash-panel is-open" id="h-tab-origin">
+                        <div class="lab-card" id="card-origin">
+                            <div class="lab-card-head">
+                                <span>A. Riwayat sumber unduhan</span>
+                                <span class="qr-mini-badge" id="badge-origin">Belum dicek</span>
+                            </div>
+                            <button type="button" class="lab-btn" id="btn-check-origin">Cek asal unduhan</button>
+                            <div class="origin-chain">
+                                <span class="chain-node">Pencarian</span>
+                                <span>&rarr;</span>
+                                <span class="chain-node is-bad">{{ quiz.hash_sim.mirror_domain }}</span>
+                                <span style="color:#64748b;">(&ne; {{ quiz.hash_sim.official_domain }})</span>
+                            </div>
+                        </div>
+
+                        <div class="lab-card" id="card-size">
+                            <div class="lab-card-head">
+                                <span>B. Ukuran file</span>
+                                <span class="qr-mini-badge" id="badge-size">Belum dibandingkan</span>
+                            </div>
+                            <div class="size-bars">
+                                <div class="size-row">
+                                    <span>Resmi</span>
+                                    <div class="size-track"><div class="size-fill is-official" id="bar-size-off"></div></div>
+                                    <span id="txt-size-off">-- MB</span>
+                                </div>
+                                <div class="size-row">
+                                    <span>Unduhan</span>
+                                    <div class="size-track"><div class="size-fill is-mirror" id="bar-size-mir"></div></div>
+                                    <span id="txt-size-mir">-- MB</span>
+                                </div>
+                            </div>
+                            <button type="button" class="lab-btn" id="btn-check-size">Bandingkan ukuran</button>
+                        </div>
+                    </div>
+
+                    <!-- STASIUN 2: HASH RESMI VS JEBAKAN MIRROR -->
+                    <div class="hash-panel" id="h-tab-compare">
+                        <div class="lab-card" id="card-off-hash">
+                            <div class="lab-card-head">
+                                <span>A. Situs Resmi: {{ quiz.hash_sim.official_domain }}</span>
+                                <span class="qr-mini-badge" id="badge-off-hash">Belum diambil</span>
+                            </div>
+                            <div class="digest-mini" id="val-off-hash">Klik tombol untuk mengambil SHA-256 resmi pengembang...</div>
+                            <button type="button" class="lab-btn" id="btn-get-off-hash">Ambil Hash Resmi</button>
+                        </div>
+
+                        <div class="lab-card" id="card-mir-hash">
+                            <div class="lab-card-head">
+                                <span>B. Klaim Halaman Mirror: {{ quiz.hash_sim.mirror_domain }}</span>
+                                <span class="qr-mini-badge" id="badge-mir-hash">Belum dicek</span>
+                            </div>
+                            <div class="digest-mini is-trap">
+                                Klaim halaman mirror: "Hash cocok" — {{ quiz.hash_sim.mirror_hash[:16] }}...{{ quiz.hash_sim.mirror_hash[-8:] }}
+                            </div>
+                            <button type="button" class="lab-btn" id="btn-check-mir-hash">Cek keabsahan sumber</button>
+                            <div class="xray-detail" id="txt-mir-detail" style="color:#92400e; border-top-color:#fde68a;">
+                                <strong>Catatan:</strong> Hash di halaman ini berasal dari mirror yang sama dengan file, jadi tidak bisa dijadikan acuan.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STASIUN 3: TERMINAL SHA256SUM & DIFF VISUAL -->
+                    <div class="hash-panel" id="h-tab-term">
+                        <div class="lab-card" id="card-sha-term">
+                            <div class="lab-card-head">
+                                <span>Hitung checksum file</span>
+                                <span class="qr-mini-badge" id="badge-sha-term">Siap dijalankan</span>
+                            </div>
+                            <div class="hash-terminal">
+                                <div><span class="term-prompt">user@laptop:~/Downloads$</span> <span id="term-cmd-typed">_</span></div>
+                                <div class="term-out" id="term-cmd-out">Klik tombol di bawah untuk menghitung sidik jari digital file unduhan.</div>
+                            </div>
+                            <button type="button" class="lab-btn" id="btn-run-sha">Jalankan sha256sum</button>
+
+                            <div class="diff-grid-wrap" id="hash-diff-wrap">
+                                <div class="diff-row-label">
+                                    <span>Resmi (pengembangresmi.example)</span>
+                                    <span>8 blok &times; 8 hex</span>
+                                </div>
+                                <div class="diff-blocks" id="diff-blocks-off"></div>
+
+                                <div class="diff-row-label" style="margin-top:4px;">
+                                    <span>File Unduhan (mirror)</span>
+                                    <span style="color:#991b1b;">Tidak sama</span>
+                                </div>
+                                <div class="diff-blocks" id="diff-blocks-mir"></div>
+
+                                <div class="diff-score-bar" id="diff-score-bar">0 dari 8 blok cocok — file tidak sama dengan rilis resmi</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KARTU EDUKASI LAB -->
+                    <div class="edu-callout" id="hash-edu-box">
+                        <strong id="hash-edu-title">Catatan</strong>
+                        <span id="hash-edu-text">Antivirus yang menampilkan "0 ancaman" tidak menjamin file asli atau bebas modifikasi. Periksa sumber, ukuran, dan hash resmi!</span>
+                    </div>
+                </div>
+
+                <!-- Overlay Progress / Pencegahan / Gagal -->
+                <div class="lab-state-card" id="hash-progress">
+                    <strong id="hash-prog-title">{{ quiz.hash_sim.progress.step1_title }}</strong>
+                    <div class="progress-track"><div class="progress-fill" id="hash-prog-fill"></div></div>
+                    <p style="font-size: 12.5px; color: #475569; margin: 4px 0 0;" id="hash-prog-desc">{{ quiz.hash_sim.progress.step1_desc }}</p>
+                </div>
+
+                <div class="lab-state-card" id="hash-prevent">
+                    <p style="font-weight: 700; font-size: 13px; margin: 0 0 8px;">{{ quiz.pencegahan.judul }}</p>
+                    <div class="win-status-ok" style="font-size: 12px;">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>
+                        <span>{{ quiz.pencegahan.status_ok }}</span>
+                    </div>
+                    <p style="margin: 0 0 8px; font-size: 12px;">{{ quiz.pencegahan.prompt }}</p>
+                    <div class="toggle-row" style="padding: 8px;">
+                        <span style="font-weight: 600; font-size: 12px;">{{ quiz.pencegahan.label_toggle }}</span>
+                        <button type="button" class="toggle-btn" id="btn-auto-toggle" aria-pressed="false">
+                            <span class="toggle-pill"></span>
+                            <span id="toggle-text">Mati</span>
+                        </button>
+                    </div>
+                    <p class="win-note">{{ quiz.pencegahan.jam_aktif }}</p>
+                </div>
+
+                <div class="lab-state-card is-danger" id="hash-fail">
+                    <p style="font-size: 11px; font-weight: 700; text-transform: uppercase; margin: 0 0 4px;">Peringatan Integritas File</p>
+                    <h3 id="hash-fail-title">Installer Tidak Tepercaya</h3>
+                    <p id="hash-fail-penalty" style="font-weight: 700; font-size: 12.5px; margin: 0 0 8px;"></p>
+                    <p id="hash-fail-desc" style="font-size: 12.5px; margin: 0 0 12px;"></p>
+                    <button type="button" class="btn" id="btn-retry-hash">Coba Lagi</button>
+                </div>
+            </div>
 
         {% else %}
             <!-- KIRI: SIMULASI DESKTOP LAPTOP -->
@@ -1965,6 +3087,10 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
             {{ quiz.email_sim.initial_hint }}
         {% elif quiz.mode == 'call_sim' %}
             {{ quiz.call_sim.initial_hint }}
+        {% elif quiz.mode == 'qr_sim' %}
+            {{ quiz.qr_sim.initial_hint }}
+        {% elif quiz.mode == 'hash_sim' %}
+            {{ quiz.hash_sim.initial_hint }}
         {% else %}
             {{ quiz.desktop.initial_hint }}
         {% endif %}
@@ -2462,7 +3588,7 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
                         ringingScreen.style.display = "none";
                         activeScreen.style.display = "block";
                         callBadge.textContent = "Terhubung";
-                        core.setGuide("Ketuk setiap kotak percakapan dan SMS di layar ponsel untuk memeriksa bukti.");
+                        core.setGuide("Periksa tiap catatan panggilan dan SMS di layar ponsel.");
 
                         stopTimer();
                         timerId = setInterval(function () {
@@ -2482,7 +3608,7 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
 
                             btn.classList.add("is-checked");
                             const badge = btn.querySelector(".wa-badge");
-                            if (badge) badge.textContent = "Terperiksa";
+                            if (badge) badge.textContent = "Dicek";
 
                             core.unlockEvidence(bubble.unlocks);
                             if (!core.allEvidenceFound() && bubble.hint) {
@@ -2534,6 +3660,402 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
                     };
                 }
                 const simModule = initCallMode(core);
+            {% elif quiz.mode == 'qr_sim' %}
+                function initQrMode(core) {
+                    const qrCfg = {{ quiz.qr_sim | tojson }};
+                    const tabPhys = document.getElementById("qr-tab-phys");
+                    const tabXray = document.getElementById("qr-tab-xray");
+                    const viewPhys = document.getElementById("qr-view-phys");
+                    const viewXray = document.getElementById("qr-view-xray");
+                    const mainView = document.getElementById("qr-main-view");
+                    const dotPhys = document.getElementById("qr-dot-phys");
+                    const dotXray = document.getElementById("qr-dot-xray");
+
+                    const fakeSticker = document.getElementById("qr-fake-sticker");
+                    const peelSlider = document.getElementById("qr-peel-slider");
+                    const peelPct = document.getElementById("qr-peel-pct");
+                    const peelBtn = document.getElementById("btn-qr-peel");
+
+                    const eduTitle = document.getElementById("qr-edu-title");
+                    const eduText = document.getElementById("qr-edu-text");
+
+                    const qrProgress = document.getElementById("qr-progress");
+                    const qrPrevent = document.getElementById("qr-prevent");
+                    const qrFail = document.getElementById("qr-fail");
+
+                    const foundFlags = {
+                        peel: false,
+                        identity: false,
+                        domain: false,
+                        cvv: false,
+                        apk: false,
+                    };
+
+                    function setEdu(title, text) {
+                        eduTitle.textContent = title;
+                        eduText.textContent = text;
+                    }
+
+                    function updateTabDots() {
+                        dotPhys.classList.toggle("is-done", foundFlags.peel && foundFlags.identity);
+                        dotXray.classList.toggle("is-done", foundFlags.domain && foundFlags.cvv && foundFlags.apk);
+                    }
+
+                    function switchTab(which) {
+                        const isPhys = which === "phys";
+                        tabPhys.classList.toggle("is-active", isPhys);
+                        tabXray.classList.toggle("is-active", !isPhys);
+                        viewPhys.classList.toggle("is-open", isPhys);
+                        viewXray.classList.toggle("is-open", !isPhys);
+                    }
+
+                    function showStateCard(cardEl) {
+                        mainView.style.display = cardEl ? "none" : "flex";
+                        [qrProgress, qrPrevent, qrFail].forEach(function (el) {
+                            el.classList.toggle("is-open", el === cardEl);
+                        });
+                    }
+
+                    function applyPeel(val) {
+                        const pct = Math.max(0, Math.min(100, Number(val)));
+                        peelSlider.value = String(pct);
+                        peelPct.textContent = String(pct);
+                        const tx = pct * 0.72;
+                        const ty = -pct * 0.24;
+                        const rot = pct * 0.22;
+                        const ry = pct * 0.42;
+                        fakeSticker.style.transform =
+                            "translate(" + tx + "px, " + ty + "px) rotate(" + rot + "deg) rotateY(" + ry + "deg)";
+                        fakeSticker.style.opacity = String(1 - pct * 0.0022);
+
+                        if (pct >= 55 && !foundFlags.peel && core.getPhase() === "investigate") {
+                            foundFlags.peel = true;
+                            peelBtn.textContent = "Terlihat";
+                            peelBtn.classList.add("is-done");
+                            core.unlockEvidence(qrCfg.peel.unlocks);
+                            setEdu(qrCfg.peel.edu_title, qrCfg.peel.edu_text);
+                            updateTabDots();
+                            if (!core.allEvidenceFound() && !foundFlags.identity) {
+                                core.setGuide("Ada QR asli yang tertutup stiker palsu! Periksa juga Plakat Identitas Pengelola.");
+                            } else if (!core.allEvidenceFound()) {
+                                core.setGuide("Bagian fisik sudah dicek. Lanjut buka tab '2. Pratinjau tautan'.");
+                            }
+                        }
+                    }
+
+                    tabPhys.addEventListener("click", function () {
+                        if (core.getPhase() !== "investigate") return;
+                        switchTab("phys");
+                    });
+                    tabXray.addEventListener("click", function () {
+                        if (core.getPhase() !== "investigate") return;
+                        switchTab("xray");
+                    });
+
+                    peelSlider.addEventListener("input", function () {
+                        applyPeel(peelSlider.value);
+                    });
+                    peelBtn.addEventListener("click", function () {
+                        if (core.getPhase() !== "investigate") return;
+                        applyPeel(95);
+                    });
+                    fakeSticker.addEventListener("click", function () {
+                        if (core.getPhase() !== "investigate") return;
+                        applyPeel(Number(peelSlider.value) >= 55 ? 10 : 95);
+                    });
+
+                    document.getElementById("btn-qr-identity").addEventListener("click", function () {
+                        if (core.getPhase() !== "investigate") return;
+                        this.classList.add("is-checked");
+                        const badge = document.getElementById("qr-id-badge");
+                        badge.textContent = "Dicek";
+                        badge.classList.add("is-done");
+                        qrCfg.identity.rows.forEach(function (row, idx) {
+                            const el = document.getElementById("qr-id-val-" + (idx + 1));
+                            if (el) el.textContent = row.value;
+                        });
+                        foundFlags.identity = true;
+                        core.unlockEvidence(qrCfg.identity.unlocks);
+                        setEdu(qrCfg.identity.edu_title, qrCfg.identity.edu_text);
+                        updateTabDots();
+                        if (!core.allEvidenceFound() && foundFlags.peel) {
+                            core.setGuide("Bagian fisik sudah lengkap. Lanjut buka tab '2. Pratinjau tautan'.");
+                        }
+                    });
+
+                    document.getElementById("btn-xray-domain").addEventListener("click", function () {
+                        if (core.getPhase() !== "investigate") return;
+                        document.getElementById("xray-card-domain").classList.add("is-checked");
+                        const badge = document.getElementById("badge-xray-domain");
+                        badge.textContent = "Tidak resmi";
+                        badge.classList.add("is-done");
+                        this.textContent = "Dicek";
+                        foundFlags.domain = true;
+                        core.unlockEvidence(qrCfg.xray.unlocks_domain);
+                        setEdu(qrCfg.xray.url_edu_title, qrCfg.xray.url_edu_text);
+                        updateTabDots();
+                    });
+
+                    document.getElementById("btn-xray-cvv").addEventListener("click", function () {
+                        if (core.getPhase() !== "investigate") return;
+                        document.getElementById("xray-card-cvv").classList.add("is-checked");
+                        const badge = document.getElementById("badge-xray-cvv");
+                        badge.textContent = "Berbahaya";
+                        badge.classList.add("is-done");
+                        this.textContent = "Dicek";
+                        foundFlags.cvv = true;
+                        core.unlockEvidence(qrCfg.xray.unlocks_cvv);
+                        setEdu(qrCfg.xray.cvv_edu_title, qrCfg.xray.cvv_edu_text);
+                        updateTabDots();
+                    });
+
+                    document.getElementById("btn-xray-apk").addEventListener("click", function () {
+                        if (core.getPhase() !== "investigate") return;
+                        document.getElementById("xray-card-apk").classList.add("is-checked");
+                        const badge = document.getElementById("badge-xray-apk");
+                        badge.textContent = "Berbahaya";
+                        badge.classList.add("is-done");
+                        this.textContent = "Dicek";
+                        foundFlags.apk = true;
+                        core.unlockEvidence(qrCfg.xray.unlocks_apk);
+                        setEdu(qrCfg.xray.apk_edu_title, qrCfg.xray.apk_edu_text);
+                        updateTabDots();
+                    });
+
+                    document.getElementById("btn-retry-qr").addEventListener("click", function () {
+                        showStateCard(null);
+                        core.retry();
+                    });
+
+                    return {
+                        onWrongAction: function (act, penaltyPerWrong, totalPenalty) {
+                            document.getElementById("qr-fail-title").textContent = act.konsekuensi_judul;
+                            document.getElementById("qr-fail-penalty").textContent =
+                                "Poin -" + penaltyPerWrong + " PTS (total pengurangan: -" + totalPenalty + " PTS)";
+                            document.getElementById("qr-fail-desc").textContent = act.konsekuensi_teks;
+                            showStateCard(qrFail);
+                        },
+                        onCorrectAction: function () {
+                            showStateCard(qrProgress);
+                            const fill = document.getElementById("qr-prog-fill");
+                            const title = document.getElementById("qr-prog-title");
+                            const desc = document.getElementById("qr-prog-desc");
+                            fill.style.width = "0%";
+                            title.textContent = qrCfg.progress.step1_title;
+                            desc.textContent = qrCfg.progress.step1_desc;
+                            core.setGuide(qrCfg.progress.step1_title);
+
+                            setTimeout(function () {
+                                fill.style.width = "55%";
+                            }, 50);
+                            setTimeout(function () {
+                                title.textContent = qrCfg.progress.step2_title;
+                                desc.textContent = qrCfg.progress.step2_desc;
+                                fill.style.width = "100%";
+                            }, 720);
+                            setTimeout(function () {
+                                showStateCard(qrPrevent);
+                                core.enterPrevent();
+                            }, 1450);
+                        },
+                    };
+                }
+                const simModule = initQrMode(core);
+
+            {% elif quiz.mode == 'hash_sim' %}
+                function initHashMode(core) {
+                    const hashCfg = {{ quiz.hash_sim | tojson }};
+                    const mainView = document.getElementById("hash-main-view");
+                    const hashProgress = document.getElementById("hash-progress");
+                    const hashPrevent = document.getElementById("hash-prevent");
+                    const hashFail = document.getElementById("hash-fail");
+                    const eduTitle = document.getElementById("hash-edu-title");
+                    const eduText = document.getElementById("hash-edu-text");
+
+                    let termRunning = false;
+                    let termDone = false;
+
+                    function setEdu(title, text) {
+                        eduTitle.textContent = title;
+                        eduText.textContent = text;
+                    }
+
+                    function setChip(id, text, cls) {
+                        const el = document.getElementById(id);
+                        if (!el) return;
+                        el.textContent = text;
+                        el.className = "hash-chip " + (cls || "");
+                    }
+
+                    function showStateCard(cardEl) {
+                        mainView.style.display = cardEl ? "none" : "flex";
+                        [hashProgress, hashPrevent, hashFail].forEach(function (el) {
+                            el.classList.toggle("is-open", el === cardEl);
+                        });
+                    }
+
+                    document.querySelectorAll(".hash-tab").forEach(function (btn) {
+                        btn.addEventListener("click", function () {
+                            if (core.getPhase() !== "investigate") return;
+                            const target = btn.getAttribute("data-h-tab");
+                            document.querySelectorAll(".hash-tab").forEach(function (b) {
+                                b.classList.toggle("is-active", b === btn);
+                            });
+                            document.querySelectorAll(".hash-panel").forEach(function (p) {
+                                p.classList.toggle("is-open", p.id === target);
+                            });
+                        });
+                    });
+
+                    document.getElementById("btn-check-origin").addEventListener("click", function () {
+                        if (core.getPhase() !== "investigate") return;
+                        document.getElementById("card-origin").classList.add("is-checked");
+                        const badge = document.getElementById("badge-origin");
+                        badge.textContent = "Dari Mirror";
+                        badge.classList.add("is-done");
+                        this.textContent = "Dicek";
+                        setChip("chip-origin", "Sumber: mirror", "is-warn");
+                        core.unlockEvidence(["from_mirror"]);
+                        setEdu("Risiko Situs Mirror", hashCfg.edu_notes.origin);
+                    });
+
+                    document.getElementById("btn-check-size").addEventListener("click", function () {
+                        if (core.getPhase() !== "investigate") return;
+                        document.getElementById("card-size").classList.add("is-checked");
+                        const badge = document.getElementById("badge-size");
+                        badge.textContent = "+7,6 MB";
+                        badge.classList.add("is-done");
+                        this.textContent = "Dicek";
+                        document.getElementById("bar-size-off").style.width = "84%";
+                        document.getElementById("bar-size-mir").style.width = "100%";
+                        document.getElementById("txt-size-off").textContent = hashCfg.official_size_mb.toFixed(1) + " MB";
+                        document.getElementById("txt-size-mir").textContent = hashCfg.mirror_size_mb.toFixed(1) + " MB";
+                        setChip("chip-size", "Ukuran: +7,6 MB", "is-warn");
+                        core.unlockEvidence(["size_larger"]);
+                        setEdu("Selisih Ukuran File", hashCfg.edu_notes.size);
+                    });
+
+                    document.getElementById("btn-get-off-hash").addEventListener("click", function () {
+                        if (core.getPhase() !== "investigate") return;
+                        document.getElementById("card-off-hash").classList.add("is-checked");
+                        const badge = document.getElementById("badge-off-hash");
+                        badge.textContent = "Tersimpan";
+                        badge.classList.add("is-done");
+                        this.textContent = "Diambil";
+                        document.getElementById("val-off-hash").textContent = hashCfg.official_hash;
+                        core.unlockEvidence(["official_hash_avail"]);
+                        setEdu("Hash resmi pengembang", hashCfg.edu_notes.official_hash);
+                    });
+
+                    document.getElementById("btn-check-mir-hash").addEventListener("click", function () {
+                        if (core.getPhase() !== "investigate") return;
+                        document.getElementById("card-mir-hash").classList.add("is-checked");
+                        const badge = document.getElementById("badge-mir-hash");
+                        badge.textContent = "Bukan acuan";
+                        badge.classList.add("is-done");
+                        this.textContent = "Dicek";
+                        document.getElementById("txt-mir-detail").style.display = "block";
+                        setChip("chip-mirror", "Mirror: tidak tepercaya", "is-warn");
+                        core.unlockEvidence(["mirror_hash_trap"]);
+                        setEdu("Hash dari halaman mirror", hashCfg.edu_notes.mirror_hash);
+                    });
+
+                    function renderDiffBlocks(containerId, hexStr, refStr) {
+                        const box = document.getElementById(containerId);
+                        box.innerHTML = "";
+                        for (let i = 0; i < 64; i += 8) {
+                            const chunk = hexStr.slice(i, i + 8);
+                            const refChunk = refStr.slice(i, i + 8);
+                            const span = document.createElement("span");
+                            span.className = "diff-blk" + (chunk !== refChunk ? " is-mismatch" : "");
+                            span.textContent = chunk;
+                            box.appendChild(span);
+                        }
+                    }
+
+                    document.getElementById("btn-run-sha").addEventListener("click", function () {
+                        if (core.getPhase() !== "investigate" || termRunning || termDone) return;
+                        termRunning = true;
+                        const btn = this;
+                        btn.disabled = true;
+                        btn.textContent = "Menghitung...";
+
+                        const cmdText = "sha256sum " + hashCfg.filename;
+                        const typedEl = document.getElementById("term-cmd-typed");
+                        const outEl = document.getElementById("term-cmd-out");
+                        typedEl.textContent = "";
+                        outEl.textContent = "Memproses blok byte installer...";
+
+                        let idx = 0;
+                        const typer = setInterval(function () {
+                            idx += 2;
+                            typedEl.textContent = cmdText.slice(0, idx);
+                            if (idx >= cmdText.length) {
+                                clearInterval(typer);
+                                setTimeout(function () {
+                                    outEl.textContent = hashCfg.mirror_hash + "  " + hashCfg.filename;
+                                    renderDiffBlocks("diff-blocks-off", hashCfg.official_hash, hashCfg.official_hash);
+                                    renderDiffBlocks("diff-blocks-mir", hashCfg.mirror_hash, hashCfg.official_hash);
+                                    document.getElementById("hash-diff-wrap").classList.add("is-open");
+                                    document.getElementById("card-sha-term").classList.add("is-checked");
+                                    const badge = document.getElementById("badge-sha-term");
+                                    badge.textContent = "Tidak cocok";
+                                    badge.classList.add("is-done");
+                                    btn.textContent = "Selesai Diverifikasi";
+                                    setChip("chip-sha", "SHA-256: beda", "is-warn");
+                                    core.unlockEvidence(["hash_mismatch"]);
+                                    setEdu("Perbedaan nilai SHA-256", hashCfg.edu_notes.mismatch);
+                                    termRunning = false;
+                                    termDone = true;
+                                }, 350);
+                            }
+                        }, 30);
+                    });
+
+                    document.getElementById("btn-retry-hash").addEventListener("click", function () {
+                        showStateCard(null);
+                        core.retry();
+                    });
+
+                    return {
+                        onWrongAction: function (act, penaltyPerWrong, totalPenalty) {
+                            document.getElementById("hash-fail-title").textContent = act.konsekuensi_judul;
+                            document.getElementById("hash-fail-penalty").textContent =
+                                "Poin -" + penaltyPerWrong + " PTS (total pengurangan: -" + totalPenalty + " PTS)";
+                            document.getElementById("hash-fail-desc").textContent = act.konsekuensi_teks;
+                            showStateCard(hashFail);
+                        },
+                        onCorrectAction: function () {
+                            showStateCard(hashProgress);
+                            const fill = document.getElementById("hash-prog-fill");
+                            const title = document.getElementById("hash-prog-title");
+                            const desc = document.getElementById("hash-prog-desc");
+                            fill.style.width = "0%";
+                            title.textContent = hashCfg.progress.step1_title;
+                            desc.textContent = hashCfg.progress.step1_desc;
+                            core.setGuide(hashCfg.progress.step1_title);
+
+                            setTimeout(function () {
+                                fill.style.width = "55%";
+                            }, 50);
+                            setTimeout(function () {
+                                title.textContent = hashCfg.progress.step2_title;
+                                desc.textContent = hashCfg.progress.step2_desc;
+                                fill.style.width = "100%";
+                                setChip("chip-origin", "Sumber: Resmi", "is-ok");
+                                setChip("chip-size", "Ukuran: 42,0 MB", "is-ok");
+                                setChip("chip-mirror", "Mirror: Diabaikan", "is-ok");
+                                setChip("chip-sha", "SHA-256: cocok", "is-ok");
+                            }, 750);
+                            setTimeout(function () {
+                                showStateCard(hashPrevent);
+                                core.enterPrevent();
+                            }, 1500);
+                        },
+                    };
+                }
+                const simModule = initHashMode(core);
+
             {% else %}
                 function initDesktopMode(core) {
                     const desktopCfg = {{ quiz.desktop | tojson }};

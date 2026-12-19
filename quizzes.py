@@ -458,63 +458,63 @@ QUIZZES = [
             "Memverifikasi lewat saluran yang dikendalikan penelepon",
         ],
         "call_sim": {
-            "caller_name": "CS Keamanan Bank",
+            "caller_name": "CS Bank (Tidak dikenal)",
             "caller_number": "+62 812-9988-4410",
             "initial_hint": (
-                "Ketuk setiap kotak percakapan telepon & notifikasi SMS di layar HP untuk memeriksa kejanggalan."
+                "Angkat panggilan lalu periksa tiap catatan percakapan dan SMS yang masuk."
             ),
             "bubbles": [
                 {
                     "id": "b_num",
                     "type": "caller_info",
-                    "speaker": "Panggilan Suara Masuk",
-                    "text": "CS Keamanan Bank · +62 812-9988-4410 (Nomor HP Pribadi)",
-                    "badge": "Ketuk Cek Nomor",
+                    "speaker": "Nomor pemanggil",
+                    "text": "+62 812-9988-4410 (nomor seluler pribadi)",
+                    "badge": "Periksa",
                     "unlocks": ["mobile_num"],
-                    "hint": "Call center resmi bank menggunakan nomor pendek khusus (14000 / 1500xxx), bukan nomor HP pribadi.",
+                    "hint": "Call center resmi bank umumnya memakai nomor layanan pendek (seperti 14000 / 1500xxx), bukan nomor HP pribadi.",
                 },
                 {
                     "id": "b_data",
                     "type": "speech",
-                    "speaker": "🗣️ Penelepon:",
-                    "text": "“Halo Bapak/Ibu Budi, kartu Anda berakhiran **** 4821 terdeteksi transaksi Rp 8.500.000!”",
-                    "badge": "Ketuk Cek Ucapan",
+                    "speaker": "Penelepon",
+                    "text": "\"Halo Bapak/Ibu Budi, kartu Anda yang berakhiran 4821 ada transaksi Rp 8.500.000.\"",
+                    "badge": "Periksa",
                     "unlocks": ["leaked_info"],
-                    "hint": "Nama & 4 digit akhir kartu bisa berasal dari kebocoran data, bukan bukti resmi dari bank.",
+                    "hint": "Nama dan 4 digit akhir kartu bisa didapat dari kebocoran data, jadi belum tentu benar-benar dari bank.",
                 },
                 {
                     "id": "b_timer",
                     "type": "timer",
-                    "speaker": "⏳ Tekanan Waktu:",
-                    "text": "“Selesaikan verifikasi dalam 5 menit (04:58) atau saldo rekening Anda langsung hangus!”",
-                    "badge": "Ketuk Cek Waktu",
+                    "speaker": "Penelepon (mendesak)",
+                    "text": "\"Harus dikonfirmasi dalam 5 menit (04:58) atau rekening Anda langsung diblokir permanen.\"",
+                    "badge": "Periksa",
                     "unlocks": ["time_limit"],
-                    "hint": "Batas waktu 5 menit sengaja dibuat agar korban panik dan tidak sempat berpikir jernih.",
+                    "hint": "Batas waktu sempit dipakai supaya korban panik dan tidak sempat mengecek ulang.",
                 },
                 {
                     "id": "b_otp",
                     "type": "sms",
-                    "speaker": "💬 SMS Masuk — BANK-OTP:",
-                    "text": "Kode OTP Anda: 849201 (RAHASIA). Penelepon meminta Anda membacakan kode ini sekarang.",
-                    "badge": "Ketuk Cek SMS",
+                    "speaker": "SMS · BANK-OTP",
+                    "text": "Kode OTP Anda: 849201 (rahasia). Penelepon meminta kode ini dibacakan sekarang.",
+                    "badge": "Periksa",
                     "unlocks": ["ask_otp"],
-                    "hint": "Bank resmi tidak pernah meminta kode OTP (baik seluruhnya maupun sebagian) dengan alasan apa pun.",
+                    "hint": "Bank tidak pernah meminta kode OTP lewat telepon, baik penuh maupun sebagian.",
                 },
                 {
                     "id": "b_forbid",
                     "type": "speech_warn",
-                    "speaker": "🗣️ Penelepon:",
-                    "text": "“Jangan tutup telepon ini atau menghubungi nomor lain selama proses pembatalan!”",
-                    "badge": "Ketuk Cek Larangan",
+                    "speaker": "Penelepon",
+                    "text": "\"Jangan tutup telepon ini dan jangan hubungi nomor lain selama proses pembatalan.\"",
+                    "badge": "Periksa",
                     "unlocks": ["forbid_hangup"],
-                    "hint": "Pelaku melarang menutup telepon agar Anda tidak mengecek langsung ke saluran resmi bank.",
+                    "hint": "Larangan menutup telepon mencegah korban mengecek kebenaran lewat saluran resmi bank.",
                 },
             ],
             "progress": {
-                "step1_title": "Memutus panggilan telepon mencurigakan...",
-                "step1_desc": "Menutup telepon dari +62 812-9988-4410 tanpa memberikan kode OTP.",
-                "step2_title": "Menghubungi Call Center resmi di belakang kartu...",
-                "step2_desc": "Memastikan kondisi rekening aman lewat saluran resmi bank.",
+                "step1_title": "Menutup panggilan mencurigakan...",
+                "step1_desc": "Panggilan dari +62 812-9988-4410 diakhiri tanpa memberikan OTP.",
+                "step2_title": "Menghubungi call center resmi...",
+                "step2_desc": "Konfirmasi dilakukan lewat nomor yang tertera di belakang kartu.",
             },
         },
         "aksi": [
@@ -563,6 +563,255 @@ QUIZZES = [
             "ringkasan": (
                 "Panggilan mencurigakan diputus, verifikasi dilakukan lewat nomor resmi di kartu, "
                 "dan blokir panggilan spam diaktifkan."
+            ),
+        },
+    },
+    {
+        "id": 5,
+        "mode": "qr_sim",
+        "judul": "QR Code",
+        "poin": 100,
+        "penalti_salah": 25,
+        "mitos": "QR code pasti aman karena hanya berupa gambar.",
+        "skenario": (
+            "Stiker QR pembayaran parkir ditempel di tiang. Tepinya terkelupas dan menutupi "
+            "QR lain, lalu mengarah ke situs tidak resmi yang meminta data kartu dan pemasangan file APK."
+        ),
+        "bukti": [
+            {"id": "stiker_tumpuk", "teks": "Stiker menutupi QR lain"},
+            {"id": "fake_domain", "teks": "Domain tujuan tidak resmi"},
+            {"id": "ask_cvv", "teks": "Meminta data kartu termasuk CVV"},
+            {"id": "no_identity", "teks": "Tidak ada identitas pengelola"},
+            {"id": "force_apk", "teks": "Memaksa memasang APK"},
+        ],
+        "tindakan_benar": "Tidak memindai, membayar lewat loket atau aplikasi resmi, dan melaporkan stiker",
+        "kesalahpahaman": [
+            "Menganggap QR pasti aman karena hanya gambar",
+            "Memasang aplikasi APK dari tautan QR",
+            "Menganggap ponsel lain otomatis aman memindai QR tersebut",
+        ],
+        "qr_sim": {
+            "location_label": "Tiang Parkir · Zona B3",
+            "initial_hint": (
+                "Cek kondisi fisik stiker QR dan bagian bawah papan dulu, lalu buka tab Pratinjau tautan."
+            ),
+            "peel": {
+                "badge": "Kondisi stiker",
+                "edu_title": "Stiker menumpuk",
+                "edu_text": (
+                    "QR menyimpan teks atau alamat web. Modus umum di tempat parkir adalah menempel "
+                    "stiker baru di atas QR asli supaya pembayaran diarahkan ke halaman palsu."
+                ),
+                "unlocks": ["stiker_tumpuk"],
+            },
+            "identity": {
+                "title": "Identitas pengelola",
+                "rows": [
+                    {"label": "Nama pengelola", "value": "Tidak tercantum"},
+                    {"label": "Logo resmi", "value": "Tidak ada"},
+                    {"label": "Kontak bantuan", "value": "Kosong"},
+                ],
+                "edu_title": "Papan tanpa identitas",
+                "edu_text": (
+                    "Stiker pembayaran resmi biasanya memuat nama pengelola, logo layanan resmi, "
+                    "dan nomor kontak bila terjadi kendala transaksi."
+                ),
+                "unlocks": ["no_identity"],
+            },
+            "xray": {
+                "url_scheme": "http://",
+                "url_host": "bayar-parkir-cepat.top",
+                "url_path": "/pay?slot=b3",
+                "url_official_hint": "Alamat pembayaran resmi seharusnya menggunakan HTTPS dan domain resmi pengelola.",
+                "url_edu_title": "Isi QR sama di semua ponsel",
+                "url_edu_text": (
+                    "Ponsel merek lain tetap membaca alamat web yang sama dari kode QR ini, "
+                    "jadi berpindah perangkat tidak membuat tautannya aman."
+                ),
+                "cvv_edu_title": "Permintaan CVV kartu",
+                "cvv_edu_text": (
+                    "CVV adalah 3 digit kode pengaman di belakang kartu. Jangan memasukkannya ke "
+                    "halaman yang sumbernya tidak jelas."
+                ),
+                "apk_name": "ParkirPay_v2.apk",
+                "apk_size": "8,4 MB",
+                "apk_perms": "Baca SMS, akses kontak, pasang aplikasi lain",
+                "apk_edu_title": "Unduhan file APK",
+                "apk_edu_text": (
+                    "Pembayaran parkir resmi tidak meminta pengguna memasang APK dari browser. "
+                    "Aplikasi di luar toko resmi berisiko menyadap SMS atau OTP."
+                ),
+                "unlocks_domain": ["fake_domain"],
+                "unlocks_cvv": ["ask_cvv"],
+                "unlocks_apk": ["force_apk"],
+            },
+            "progress": {
+                "step1_title": "Menutup pratinjau tautan...",
+                "step1_desc": "Stiker tidak dipindai dan file APK tidak dipasang.",
+                "step2_title": "Membayar lewat loket & melapor...",
+                "step2_desc": "Pembayaran diselesaikan melalui loket resmi dan stiker dilaporkan ke petugas.",
+            },
+        },
+        "aksi": [
+            {
+                "id": "no_scan_official_report",
+                "label": "Tidak memindai, membayar lewat loket atau aplikasi resmi, dan melaporkan stiker",
+                "benar": True,
+            },
+            {
+                "id": "assume_qr_safe",
+                "label": "Tetap memindai karena QR hanya berupa gambar yang tidak mungkin berbahaya",
+                "benar": False,
+                "konsekuensi_judul": "Terseret ke Situs Jebakan (Quishing)",
+                "konsekuensi_teks": (
+                    "QR menyimpan tautan terenkode. Saat dipindai, ponsel langsung diarahkan ke "
+                    "bayar-parkir-cepat.top yang dirancang mencuri data kartu dan CVV Anda."
+                ),
+            },
+            {
+                "id": "install_apk_qr",
+                "label": "Memasang file ParkirPay_v2.apk dari tautan QR agar parkir cepat selesai",
+                "benar": False,
+                "konsekuensi_judul": "Perangkat Terinfeksi Malware Pencuri OTP",
+                "konsekuensi_teks": (
+                    "File APK di luar toko aplikasi resmi meminta izin baca SMS dan kontak. "
+                    "Malware dapat menyadap kode OTP perbankan dan mengambil alih akun Anda."
+                ),
+            },
+            {
+                "id": "try_other_phone",
+                "label": "Memindai QR tersebut memakai ponsel lain karena dianggap otomatis aman",
+                "benar": False,
+                "konsekuensi_judul": "Semua Ponsel Tetap Mengarah ke Ancaman yang Sama",
+                "konsekuensi_teks": (
+                    "Tautan berbahaya tertanam di dalam QR, bukan di satu ponsel tertentu. "
+                    "Ponsel lain tetap membuka situs palsu yang sama dan ikut terancam."
+                ),
+            },
+        ],
+        "pencegahan": {
+            "judul": "Kebiasaan Aman Memindai QR Code",
+            "status_ok": "Stiker dilaporkan · Pembayaran lewat loket/aplikasi resmi",
+            "prompt": "Aktifkan perlindungan berikut sebelum memindai QR di ruang publik:",
+            "label_toggle": "Selalu pratinjau URL & matikan buka tautan QR otomatis",
+            "jam_aktif": "Cek fisik stiker, pastikan identitas pengelola jelas, dan jangan pernah install APK dari QR.",
+            "ringkasan": (
+                "Stiker QR palsu tidak dipindai, pembayaran dialihkan ke loket/aplikasi resmi, "
+                "stiker dilaporkan ke pengelola, serta mode pratinjau URL diaktifkan."
+            ),
+        },
+    },
+    {
+        "id": 6,
+        "mode": "hash_sim",
+        "judul": "Unduhan & Verifikasi Hash",
+        "poin": 100,
+        "penalti_salah": 25,
+        "mitos": "Kalau antivirus tidak menolak file unduhan, file itu pasti aman dan tidak perlu diperiksa hash-nya.",
+        "skenario": (
+            "Installer diunduh dari situs mirror. Hash hasil unduhan tidak cocok dengan hash "
+            "di situs resmi, dan ukuran file lebih besar."
+        ),
+        "bukti": [
+            {"id": "from_mirror", "teks": "File dari mirror, bukan situs resmi"},
+            {"id": "official_hash_avail", "teks": "Hash resmi tersedia di situs pengembang"},
+            {"id": "hash_mismatch", "teks": "Hash file tidak cocok"},
+            {"id": "size_larger", "teks": "Ukuran file lebih besar"},
+            {"id": "mirror_hash_trap", "teks": "Hash di halaman mirror cocok tetapi sumbernya tidak tepercaya"},
+        ],
+        "tindakan_benar": "Menghapus file, mengunduh ulang dari situs resmi, dan memverifikasi dengan hash resmi",
+        "kesalahpahaman": [
+            "Mengandalkan antivirus saja untuk menjamin keamanan file",
+            "Menganggap hash yang berbeda adalah hal wajar",
+            "Memercayai hash dari halaman mirror yang sama dengan file",
+        ],
+        "hash_sim": {
+            "filename": "MediaApp_Setup_v4.2.exe",
+            "official_domain": "pengembangresmi.example",
+            "mirror_domain": "unduh-cepat-mirror.xyz",
+            "official_size_mb": 42.0,
+            "mirror_size_mb": 49.6,
+            "official_hash": "a3f9c2814b70d52e91f84a6b30c7d9e2f1583a4b72c9e0d1648f2a9b3c5d7e14",
+            "mirror_hash": "9d12b0448f3a19e7c502b6d8a41f73e90c2b58d1a46e93f0b72c48e15a6f5c8a",
+            "initial_hint": (
+                "Periksa tab Info file, Referensi hash, lalu jalankan sha256sum di tab Terminal."
+            ),
+            "edu_notes": {
+                "origin": (
+                    "Mirror dikelola pihak ketiga. Jika file di server tersebut diganti, pengguna "
+                    "tidak tahu kecuali mengecek ke situs pengembang asli."
+                ),
+                "size": (
+                    "Ukuran file lebih besar 7,6 MB dari rilis resmi. Selisih ukuran tanpa keterangan "
+                    "versi baru perlu dicurigai sebagai tambahan file yang tidak diinginkan."
+                ),
+                "official_hash": (
+                    "Hash SHA-256 resmi dari situs pengembang dipakai sebagai pembanding utama "
+                    "untuk memastikan file belum berubah sejak dirilis."
+                ),
+                "mirror_hash": (
+                    "Hash yang ditulis di halaman mirror yang sama dengan file tidak bisa dipercaya, "
+                    "karena pihak yang mengubah file bisa ikut mengganti teks hash-nya."
+                ),
+                "mismatch": (
+                    "Perubahan sekecil apa pun pada isi file akan menghasilkan nilai SHA-256 yang "
+                    "jauh berbeda. Karena itu, hash yang tidak cocok tidak bisa dianggap wajar."
+                ),
+            },
+            "progress": {
+                "step1_title": "Menghapus installer dari mirror...",
+                "step1_desc": "MediaApp_Setup_v4.2.exe dihapus tanpa dijalankan.",
+                "step2_title": "Mengunduh ulang dari situs resmi...",
+                "step2_desc": "File resmi (42,0 MB) diunduh dan nilai SHA-256 cocok 8/8 blok.",
+            },
+        },
+        "aksi": [
+            {
+                "id": "delete_redownload_verify",
+                "label": "Menghapus file, mengunduh ulang dari situs resmi, dan memverifikasi dengan hash resmi",
+                "benar": True,
+            },
+            {
+                "id": "trust_av_only",
+                "label": "Langsung memasang installer karena antivirus menunjukkan 0 ancaman",
+                "benar": False,
+                "konsekuensi_judul": "Malware Baru Lolos dari Deteksi Antivirus",
+                "konsekuensi_teks": (
+                    "Antivirus umumnya mengandalkan tanda tangan ancaman yang sudah dikenal. "
+                    "Installer hasil modifikasi (+7,6 MB) yang belum masuk basis data tetap bisa "
+                    "lolos dan mengeksekusi kode berbahaya di sistem Anda."
+                ),
+            },
+            {
+                "id": "ignore_hash_diff",
+                "label": "Menganggap perbedaan hash itu wajar dan tetap melanjutkan instalasi",
+                "benar": False,
+                "konsekuensi_judul": "Integritas File Gagal Diverifikasi",
+                "konsekuensi_teks": (
+                    "Untuk berkas rilis yang sama, hash SHA-256 tidak pernah berubah karena faktor "
+                    "acak. Perbedaan karakter sekecil apa pun berarti isi file sudah berubah atau rusak."
+                ),
+            },
+            {
+                "id": "trust_mirror_hash",
+                "label": "Memercayai file karena cocok dengan hash yang tertulis di halaman mirror",
+                "benar": False,
+                "konsekuensi_judul": "Terjebak Hash Palsu di Sumber yang Sama",
+                "konsekuensi_teks": (
+                    "Membandingkan file dengan hash dari halaman mirror yang sama tidak membuktikan "
+                    "apa pun. Pelaku cukup mengganti file dan teks hash secara bersamaan."
+                ),
+            },
+        ],
+        "pencegahan": {
+            "judul": "Kebijakan Integritas Unduhan Perangkat",
+            "status_ok": "File resmi terunduh (42,0 MB) · SHA-256 COCOK (8/8 blok)",
+            "prompt": "Aktifkan kebiasaan berikut sebelum menjalankan installer dari internet:",
+            "label_toggle": "Wajib unduh dari situs resmi & cocokkan hash SHA-256 resmi",
+            "jam_aktif": "Antivirus adalah lapisan tambahan, bukan pengganti verifikasi sumber dan integritas file.",
+            "ringkasan": (
+                "File mirror yang tidak cocok hash-nya dihapus, installer resmi diunduh ulang, "
+                "hash SHA-256 terverifikasi identik 8/8 blok, dan kebijakan verifikasi diaktifkan."
             ),
         },
     },
