@@ -9,10 +9,10 @@
     Kelompok: {{ kelompok }}<br>
     ID: {{ pseudonim_id }}
 </p>
-<p class="meta">Login berhasil. Baca panduan singkat atau langsung jalankan simulasi kasus.</p>
+<p class="meta">Login berhasil! Baca panduan singkat untuk memahami alur simulasi atau langsung jalankan simulasi kasus.</p>
 <div class="actions">
     <a class="btn" href="{{ url_for('quiz') }}">Mulai Simulasi</a>
-    <a class="btn btn-secondary" href="{{ url_for('tutorial') }}">Cara Bermain</a>
+    <a class="btn btn-secondary" href="{{ url_for('tutorial') }}">Panduan Singkat</a>
     <a class="btn btn-secondary" href="{{ url_for('logout') }}">Keluar</a>
 </div>
 {% endblock %}
