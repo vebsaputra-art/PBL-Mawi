@@ -48,6 +48,48 @@
 .reset-form {
     margin: 0;
 }
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+}
+
+.modal-content {
+    background: #21324f;
+    color: #fff;
+    border: 1px solid #475569;
+    padding: 25px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.modal-content h3 {
+    margin-top: 0;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.modal-actions form {
+    margin: 0;
+}
+
+.modal-actions button {
+    padding: 10px 16px;
+    cursor: pointer;
+}
 {% endblock %}
 
 {% block content %}
@@ -100,10 +142,42 @@
 {% endfor %}
 
 <div class="actions">
-    <form class="reset-form" method="POST" action="{{ url_for('reset_quiz') }}">
-        <button type="submit" class="btn">Main Ulang</button>
-    </form>
+    <button type="button" class="btn" onclick="openResetModal()">
+        Main Ulang
+    </button>
+
     <a class="btn btn-secondary" href="{{ url_for('index') }}">Kembali ke Beranda</a>
     <a class="btn btn-secondary" href="{{ url_for('logout') }}">Keluar</a>
 </div>
+
+<!-- Custom Modal -->
+<div id="resetModal" class="modal">
+    <div class="modal-content">
+        <h3>Konfirmasi Main Ulang</h3>
+
+        <p>Apakah kamu yakin ingin mengulang simulasi?</p>
+        <p class="meta">Progres simulasi sebelumnya akan direset.</p>
+
+        <div class="modal-actions">
+            <button type="button" class="btn btn-secondary"
+                    onclick="closeResetModal()">
+                Batal
+            </button>
+
+            <form method="POST" action="{{ url_for('reset_quiz') }}">
+                <button type="submit" class="btn">Ya, Main Ulang</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+function openResetModal() {
+    document.getElementById("resetModal").style.display = "flex";
+}
+
+function closeResetModal() {
+    document.getElementById("resetModal").style.display = "none";
+}
+</script>
 {% endblock %}
