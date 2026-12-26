@@ -63,7 +63,16 @@ def normalize_selected(chosen):
     return [value] if value else []
 
 
-SIMULATION_MODES = ("desktop_sim", "email_sim", "mobile_wifi_sim", "call_sim", "qr_sim", "hash_sim")
+SIMULATION_MODES = (
+    "desktop_sim",
+    "email_sim",
+    "mobile_wifi_sim",
+    "call_sim",
+    "qr_sim",
+    "hash_sim",
+    "permission_sim",
+    "privacy_sim",
+)
 
 
 def is_simulation(quiz_item):
@@ -400,6 +409,7 @@ def result():
 
         review.append(
             {
+                "mode": item.get("mode", ""),
                 "judul": item["judul"],
                 "mitos": item["mitos"],
                 "chosen_list": chosen_list,

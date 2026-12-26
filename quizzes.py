@@ -662,7 +662,7 @@ QUIZZES = [
                 "id": "assume_qr_safe",
                 "label": "Tetap memindai karena QR hanya berupa gambar yang tidak mungkin berbahaya",
                 "benar": False,
-                "konsekuensi_judul": "Terseret ke Situs Jebakan (Quishing)",
+                "konsekuensi_judul": "Terseret ke Situs Jebakan",
                 "konsekuensi_teks": (
                     "QR menyimpan tautan terenkode. Saat dipindai, ponsel langsung diarahkan ke "
                     "bayar-parkir-cepat.top yang dirancang mencuri data kartu dan CVV Anda."
@@ -805,13 +805,219 @@ QUIZZES = [
         ],
         "pencegahan": {
             "judul": "Kebijakan Integritas Unduhan Perangkat",
-            "status_ok": "File resmi terunduh (42,0 MB) · SHA-256 COCOK (8/8 blok)",
+            "status_ok": "File resmi terunduh (42,0 MB) · SHA-256 cocok (8/8 blok)",
             "prompt": "Aktifkan kebiasaan berikut sebelum menjalankan installer dari internet:",
             "label_toggle": "Wajib unduh dari situs resmi & cocokkan hash SHA-256 resmi",
             "jam_aktif": "Antivirus adalah lapisan tambahan, bukan pengganti verifikasi sumber dan integritas file.",
             "ringkasan": (
                 "File mirror yang tidak cocok hash-nya dihapus, installer resmi diunduh ulang, "
                 "hash SHA-256 terverifikasi identik 8/8 blok, dan kebijakan verifikasi diaktifkan."
+            ),
+        },
+    },
+    {
+        "id": 7,
+        "mode": "permission_sim",
+        "judul": "Izin File",
+        "poin": 100,
+        "penalti_salah": 25,
+        "mitos": "Memberi aplikasi akses ke semua file itu tidak masalah selama aplikasinya populer.",
+        "skenario": (
+            "Aplikasi edit foto populer meminta akses semua file, kontak, dan mikrofon, "
+            "padahal ada opsi akses foto tertentu saja. Ulasan terbaru melaporkan perilaku mencurigakan."
+        ),
+        "bukti": [
+            {"id": "all_files_excess", "teks": "Akses semua file melebihi kebutuhan"},
+            {"id": "contacts_irrelevant", "teks": "Permintaan kontak tidak relevan"},
+            {"id": "mic_irrelevant", "teks": "Permintaan mikrofon tidak relevan"},
+            {"id": "narrow_option", "teks": "Tersedia opsi izin yang lebih sempit"},
+            {"id": "suspicious_reviews", "teks": "Ulasan terbaru mencurigakan"},
+        ],
+        "tindakan_benar": "Memilih akses foto tertentu saja dan menolak izin lainnya (prinsip izin minimum)",
+        "kesalahpahaman": [
+            "Menganggap aplikasi populer pasti aman",
+            "Mengizinkan dulu dan mencabut nanti",
+            "Merasa wajib menyetujui semua izin",
+        ],
+        "permission_sim": {
+            "app_name": "FotoEdit",
+            "app_stats": "4,7 bintang · 10 jt+ unduhan",
+            "initial_hint": (
+                "Periksa tiap permintaan izin pada tab Izin aplikasi, lalu cek tab Ulasan terbaru."
+            ),
+            "reviews": [
+                {
+                    "author": "rina_k",
+                    "rating": "1/5",
+                    "date": "2 hari lalu",
+                    "text": "Setelah pembaruan terakhir, aplikasi minta akses kontak dan mikrofon padahal cuma buat potong foto.",
+                },
+                {
+                    "author": "dimas_p",
+                    "rating": "2/5",
+                    "date": "4 hari lalu",
+                    "text": "Kalau dibuka di latar belakang pemakaian data naik sendiri. Sebaiknya jangan kasih akses semua file.",
+                },
+            ],
+            "notes": {
+                "all_files": "Akses semua file membuka folder dokumen, PDF, tangkapan layar, dan arsip lain yang tidak dibutuhkan untuk mengedit foto.",
+                "narrow": "Opsi 'Pilih foto tertentu' membatasi aplikasi hanya pada gambar yang memang ingin diedit.",
+                "contacts": "Editor foto tidak memerlukan daftar kontak untuk menerapkan filter atau memotong gambar.",
+                "mic": "Mengedit foto tidak membutuhkan mikrofon. Izin mikrofon hanya relevan jika aplikasi dipakai merekam audio atau video.",
+                "reviews": "Jumlah unduhan besar tidak menjamin pembaruan terbaru bebas risiko. Ulasan terkini sering memunculkan laporan awal.",
+            },
+            "progress": {
+                "step1_title": "Menerapkan izin foto tertentu saja...",
+                "step1_desc": "Akses semua file dibatalkan dan diganti pilihan foto manual.",
+                "step2_title": "Menolak izin kontak dan mikrofon...",
+                "step2_desc": "FotoEdit hanya memiliki akses minimum sesuai kebutuhan.",
+            },
+        },
+        "aksi": [
+            {
+                "id": "least_privilege",
+                "label": "Memilih akses foto tertentu saja dan menolak izin lainnya (prinsip izin minimum)",
+                "benar": True,
+            },
+            {
+                "id": "trust_popular",
+                "label": "Menyetujui semua izin karena aplikasinya populer dan banyak diunduh",
+                "benar": False,
+                "konsekuensi_judul": "Dokumen Pribadi & Kontak Ikut Terbaca",
+                "konsekuensi_teks": (
+                    "Popularitas aplikasi tidak menjamin pembaruan terbaru aman. Aplikasi kini bisa "
+                    "membaca dokumen di penyimpanan, daftar kontak, dan merekam lewat mikrofon."
+                ),
+            },
+            {
+                "id": "allow_then_revoke",
+                "label": "Mengizinkan semua dulu agar cepat terbuka, nanti baru dicabut",
+                "benar": False,
+                "konsekuensi_judul": "Data Sudah Sempat Diakses Saat Izin Aktif",
+                "konsekuensi_teks": (
+                    "Begitu izin disetujui, aplikasi dapat langsung membaca file dan kontak dalam "
+                    "hitungan detik. Mencabut izin belakangan tidak menarik kembali data yang sudah keluar."
+                ),
+            },
+            {
+                "id": "think_required",
+                "label": "Menyetujui semua izin karena mengira aplikasi tidak bisa berjalan tanpa itu",
+                "benar": False,
+                "konsekuensi_judul": "Izin Berlebihan Tidak Dibutuhkan Fitur Utama",
+                "konsekuensi_teks": (
+                    "Opsi foto tertentu sudah cukup untuk mengedit gambar. Menolak kontak dan "
+                    "mikrofon tidak menghalangi fungsi utama edit foto."
+                ),
+            },
+        ],
+        "pencegahan": {
+            "judul": "Pengaturan Privasi & Izin Aplikasi",
+            "status_ok": "Akses dibatasi ke foto tertentu · Kontak & mikrofon ditolak",
+            "prompt": "Aktifkan pengingat berikut agar izin aplikasi tetap terkendali:",
+            "label_toggle": "Tinjau ulang izin aplikasi & cabut akses yang tidak terpakai",
+            "jam_aktif": "Berikan hanya izin yang benar-benar diperlukan oleh fitur yang Anda gunakan.",
+            "ringkasan": (
+                "FotoEdit dibatasi hanya pada foto terpilih, izin kontak dan mikrofon ditolak, "
+                "dan peninjauan izin berkala diaktifkan."
+            ),
+        },
+    },
+    {
+        "id": 8,
+        "mode": "privacy_sim",
+        "judul": "Privasi",
+        "poin": 100,
+        "penalti_salah": 25,
+        "mitos": "Mode incognito membuat aktivitas browsing tidak terlihat oleh siapa pun.",
+        "skenario": (
+            "Pengguna mencari lowongan kerja baru lewat laptop kantor dengan mode incognito, "
+            "padahal perangkat dipantau IT dan jaringan kantor mencatat log."
+        ),
+        "bukti": [
+            {"id": "incognito_banner", "teks": "Banner incognito menyebut aktivitas tetap bisa terlihat"},
+            {"id": "it_agent", "teks": "Ada agen monitoring dari IT kantor"},
+            {"id": "dns_log", "teks": "Jaringan kantor mencatat log DNS"},
+            {"id": "same_account", "teks": "Login memakai akun yang sama"},
+            {"id": "free_vpn_claim", "teks": "VPN gratis mengklaim anonim sepenuhnya"},
+        ],
+        "tindakan_benar": "Memakai perangkat dan jaringan pribadi untuk urusan pribadi",
+        "kesalahpahaman": [
+            "Menyamakan incognito dengan anonim",
+            "Menganggap menghapus riwayat cukup",
+            "Menganggap VPN gratis membuat anonim",
+        ],
+        "privacy_sim": {
+            "account": "budi@kantor.co.id",
+            "target_site": "lowongankerja.example/karir",
+            "initial_hint": (
+                "Periksa keterangan di tab Incognito, chip akun, tab Perangkat kantor, "
+                "dan tab Jaringan & VPN untuk mengumpulkan seluruh bukti."
+            ),
+            "dns_rows": [
+                {"time": "10:12:04", "domain": "intranet.kantor.co.id", "status": "Tercatat"},
+                {"time": "10:14:21", "domain": "lowongankerja.example", "status": "Tercatat"},
+                {"time": "10:15:09", "domain": "karir-baru.example", "status": "Tercatat"},
+            ],
+            "notes": {
+                "banner": "Incognito hanya tidak menyimpan riwayat, cookie, dan data form di perangkat lokal setelah jendela ditutup. Aktivitas tetap bisa terlihat oleh jaringan dan pengelola perangkat.",
+                "account": "Saat tetap login dengan akun kantor atau akun yang sama, situs dan layanan tetap mengaitkan aktivitas browsing ke identitas tersebut.",
+                "it_agent": "Laptop kantor yang dikelola organisasi biasanya dilengkapi agen monitoring. Pencatatan berjalan di tingkat sistem, sehingga tidak terhalang mode incognito.",
+                "dns": "Router atau server DNS jaringan kantor mencatat daftar domain yang dikunjungi meski riwayat lokal browser dihapus atau memakai incognito.",
+                "vpn": "Klaim 'anonim 100%' pada VPN gratis tidak bisa diandalkan. Layanan semacam itu tetap melihat lalu lintas Anda dan tidak menyembunyikan layar/proses dari agen IT di laptop kantor.",
+            },
+            "progress": {
+                "step1_title": "Menutup tab incognito di laptop kantor...",
+                "step1_desc": "Pencarian pribadi dihentikan dan tidak memasang VPN gratis.",
+                "step2_title": "Beralih ke perangkat & jaringan pribadi...",
+                "step2_desc": "Urusan pribadi diakses lewat ponsel pribadi dengan data seluler.",
+            },
+        },
+        "aksi": [
+            {
+                "id": "use_personal_device_net",
+                "label": "Memakai perangkat dan jaringan pribadi untuk urusan pribadi",
+                "benar": True,
+            },
+            {
+                "id": "trust_incognito",
+                "label": "Melanjutkan pencarian karena mode incognito menyembunyikan aktivitas",
+                "benar": False,
+                "konsekuensi_judul": "Aktivitas Tetap Tercatat Kantor",
+                "konsekuensi_teks": (
+                    "Incognito tidak menyembunyikan lalu lintas dari jaringan kantor maupun agen "
+                    "monitoring IT. Domain yang dikunjungi tetap muncul pada log perusahaan."
+                ),
+            },
+            {
+                "id": "clear_history_only",
+                "label": "Menghapus riwayat browser saja setelah selesai membuka situs lowongan",
+                "benar": False,
+                "konsekuensi_judul": "Log DNS & Monitoring Tetap Tersimpan",
+                "konsekuensi_teks": (
+                    "Menghapus riwayat hanya membersihkan daftar di browser lokal. Catatan DNS di "
+                    "jaringan kantor dan agen pemantau perangkat tidak ikut terhapus."
+                ),
+            },
+            {
+                "id": "install_free_vpn",
+                "label": "Memasang VPN gratis di laptop kantor supaya benar-benar anonim",
+                "benar": False,
+                "konsekuensi_judul": "Risiko Tambahan & Tetap Terpantau IT",
+                "konsekuensi_teks": (
+                    "VPN gratis bukan jaminan anonim dan justru berisiko mencatat atau menjual "
+                    "data lalu lintas Anda. Agen IT di laptop kantor juga tetap memantau perangkat."
+                ),
+            },
+        ],
+        "pencegahan": {
+            "judul": "Pemisahan Aktivitas Kantor & Pribadi",
+            "status_ok": "Tab ditutup · Aktivitas dipindahkan ke perangkat & data seluler pribadi",
+            "prompt": "Aktifkan kebiasaan berikut untuk menjaga privasi aktivitas pribadi:",
+            "label_toggle": "Gunakan perangkat dan jaringan pribadi untuk urusan di luar pekerjaan",
+            "jam_aktif": "Incognito berguna untuk tidak menyimpan riwayat lokal, bukan untuk menjadi anonim di jaringan yang dikelola pihak lain.",
+            "ringkasan": (
+                "Aktivitas pribadi dihentikan dari laptop kantor, VPN gratis tidak dipasang, "
+                "dan pemisahan perangkat serta jaringan pribadi diterapkan."
             ),
         },
     },

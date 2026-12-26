@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_icons.html" import mode_icon %}
 
 {% block title %}Hasil Simulasi - Security Myth Buster{% endblock %}
 
@@ -44,6 +45,15 @@
 .status-bad {
     color: #fca5a5;
     font-weight: 600;
+}
+.ico {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    vertical-align: middle;
+}
+.ico svg {
+    flex-shrink: 0;
 }
 .reset-form {
     margin: 0;
@@ -106,7 +116,7 @@
 {% for item in review %}
     <div class="review-item">
         <p>
-            <strong>{{ loop.index }}. {{ item.judul }}</strong>
+            <strong class="ico">{{ mode_icon(item.mode, 15) }}<span>{{ loop.index }}. {{ item.judul }}</span></strong>
             &middot;
             <span class="{{ 'status-ok' if item.is_correct else 'status-bad' }}">
                 {{ 'Selesai' if item.is_correct else 'Belum Tepat' }}

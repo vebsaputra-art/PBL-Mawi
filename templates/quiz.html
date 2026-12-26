@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_icons.html" import icon, mode_icon %}
 
 {% block title %}
 Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
@@ -30,6 +31,25 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
 
 .case-header h1 {
     margin: 0;
+}
+
+.ico {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    vertical-align: middle;
+}
+
+.ico-sm {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    vertical-align: middle;
+}
+
+.ico svg,
+.ico-sm svg {
+    flex-shrink: 0;
 }
 
 .score-pill {
@@ -2167,6 +2187,290 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
     text-align: center;
 }
 
+/* Simulasi Izin File (Kasus 7) */
+.perm-body {
+    padding: 10px;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.perm-app-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+}
+
+.perm-app-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.perm-app-meta {
+    font-size: 11px;
+    color: #64748b;
+}
+
+.perm-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+
+.perm-tab {
+    padding: 6px 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+    background: #fff;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+}
+
+.perm-tab.is-active {
+    background: #1e293b;
+    border-color: #1e293b;
+    color: #fff;
+}
+
+.perm-panel {
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.perm-panel.is-open {
+    display: flex;
+}
+
+.perm-card {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    padding: 9px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.perm-card.is-checked {
+    background: #f0fdf4;
+    border-color: #86efac;
+}
+
+.perm-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.perm-card p {
+    margin: 0;
+    font-size: 11.5px;
+    color: #475569;
+    line-height: 1.4;
+}
+
+.perm-btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.perm-btn {
+    padding: 4px 9px;
+    font-size: 11px;
+    font-weight: 600;
+    background: #fff;
+    color: #1e293b;
+    border: 1px solid #94a3b8;
+    cursor: pointer;
+}
+
+.perm-btn:hover {
+    background: #f1f5f9;
+}
+
+.perm-btn.is-done {
+    background: #166534;
+    border-color: #166534;
+    color: #fff;
+}
+
+.perm-btn.is-warn-done {
+    background: #991b1b;
+    border-color: #991b1b;
+    color: #fff;
+}
+
+.perm-note-inline {
+    display: none;
+    font-size: 11px;
+    line-height: 1.4;
+    color: #166534;
+    border-top: 1px solid #bbf7d0;
+    padding-top: 5px;
+}
+
+.perm-note-inline.is-open {
+    display: block;
+}
+
+.review-card-mini {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    padding: 8px 9px;
+    font-size: 11.5px;
+    color: #334155;
+    line-height: 1.4;
+}
+
+.review-card-mini strong {
+    color: #0f172a;
+}
+
+/* Simulasi Privasi & Incognito (Kasus 8) */
+.priv-stage {
+    position: relative;
+    min-height: 430px;
+    border: 1px solid #cbd5e1;
+    background: #eef2f6;
+    color: #0f172a;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.priv-chrome-bar {
+    background: #202124;
+    color: #e8eaed;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.priv-chrome-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 11.5px;
+}
+
+.priv-incog-label {
+    font-weight: 700;
+    color: #e8eaed;
+}
+
+.priv-acct-btn {
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    background: #303134;
+    color: #e8eaed;
+    border: 1px solid #5f6368;
+    cursor: pointer;
+}
+
+.priv-acct-btn:hover {
+    background: #3c4043;
+}
+
+.priv-acct-btn.is-checked {
+    background: #14532d;
+    border-color: #4ade80;
+    color: #dcfce7;
+}
+
+.priv-url-row {
+    background: #303134;
+    border: 1px solid #3c4043;
+    padding: 4px 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11.5px;
+    color: #d2e3fc;
+}
+
+.priv-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    padding: 10px 12px 0;
+}
+
+.priv-tab {
+    padding: 6px 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+    background: #fff;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+}
+
+.priv-tab.is-active {
+    background: #1e293b;
+    border-color: #1e293b;
+    color: #fff;
+}
+
+.priv-body {
+    padding: 10px 12px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    flex: 1;
+}
+
+.priv-panel {
+    display: none;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.priv-panel.is-open {
+    display: flex;
+}
+
+.dns-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.dns-table th,
+.dns-table td {
+    text-align: left;
+    padding: 5px 6px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #1e293b;
+}
+
+.dns-table th {
+    background: #f8fafc;
+    font-family: system-ui, -apple-system, sans-serif;
+    color: #475569;
+    font-weight: 600;
+}
+
+.dns-table tr.is-target td {
+    background: #fef2f2;
+    color: #991b1b;
+    font-weight: 600;
+}
+
 @media (max-width: 780px) {
     .sim-layout {
         grid-template-columns: 1fr;
@@ -2176,7 +2480,8 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
     .email-workspace,
     .phone-stage,
     .qr-stage,
-    .hash-stage {
+    .hash-stage,
+    .priv-stage {
         min-height: 360px;
     }
 
@@ -2197,7 +2502,7 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
 <div class="case-header">
     <div>
         <p class="progress">Kasus {{ step_num }} dari {{ total }}</p>
-        <h1>{{ quiz.judul }}</h1>
+        <h1 class="ico">{{ mode_icon(quiz.mode, 20) }}<span>{{ quiz.judul }}</span></h1>
     </div>
     <p class="score-pill {{ 'is-negative' if earned_points < 0 else '' }}" id="live-score-pill">
         Skor: <span id="live-score-val">{{ earned_points }}</span> / {{ total_points }} PTS
@@ -2224,7 +2529,7 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
             <p>{{ feedback.summary }}</p>
         {% endif %}
 
-        {% if feedback.mode in ('desktop_sim', 'email_sim', 'mobile_wifi_sim', 'call_sim', 'qr_sim', 'hash_sim') %}
+        {% if feedback.mode in ('desktop_sim', 'email_sim', 'mobile_wifi_sim', 'call_sim', 'qr_sim', 'hash_sim', 'permission_sim', 'privacy_sim') %}
             <p><strong>Poin diperoleh:</strong> {{ feedback.poin }} / {{ feedback.max_poin }} PTS</p>
         {% endif %}
 
@@ -2251,7 +2556,7 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
         <a class="btn btn-secondary" href="{{ url_for('index') }}">Beranda</a>
     </div>
 
-{% elif quiz.mode in ('desktop_sim', 'email_sim', 'mobile_wifi_sim', 'call_sim', 'qr_sim', 'hash_sim') %}
+{% elif quiz.mode in ('desktop_sim', 'email_sim', 'mobile_wifi_sim', 'call_sim', 'qr_sim', 'hash_sim', 'permission_sim', 'privacy_sim') %}
 
     <div class="sim-layout">
         {% if quiz.mode == 'mobile_wifi_sim' %}
@@ -2260,7 +2565,7 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
                 <div class="phone-shell">
                     <div class="phone-statusbar">
                         <span>14:20</span>
-                        <span class="phone-net-badge" id="phone-net-badge">Belum terhubung</span>
+                        <span class="phone-net-badge ico-sm" id="phone-net-badge"><span id="net-ico-safe" style="display:none;">{{ icon('signal', 11) }}</span><span id="phone-net-text">Belum terhubung</span></span>
                         <span>78%</span>
                     </div>
 
@@ -2315,7 +2620,7 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
                             <p class="phone-app-title">{{ quiz.wifi_sim.banking.app_name }}</p>
                             <p class="phone-app-sub">{{ quiz.wifi_sim.banking.url }}</p>
                             <div class="cert-box" id="bank-cert-warn">
-                                <h3>{{ quiz.wifi_sim.banking.cert_title }}</h3>
+                                <h3 class="ico">{{ icon('alert', 15) }}<span>{{ quiz.wifi_sim.banking.cert_title }}</span></h3>
                                 <p style="margin: 0;">{{ quiz.wifi_sim.banking.cert_text }}</p>
                             </div>
 
@@ -2383,7 +2688,7 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
                     </div>
                     <div class="email-top-pills">
                         <span class="email-unread-pill" id="mail-unread-pill">{{ quiz.email_sim.emails | length }} belum dibaca</span>
-                        <span class="email-mfa-pill" id="mail-mfa-pill">MFA: Nonaktif</span>
+                        <span class="email-mfa-pill ico-sm" id="mail-mfa-pill"><span id="mfa-ico-off" style="display:inline-flex;">{{ icon('unlock', 12) }}</span><span id="mfa-ico-on" style="display:none;">{{ icon('lock', 12) }}</span><span id="mail-mfa-text">MFA: Nonaktif</span></span>
                     </div>
                 </div>
 
@@ -2519,7 +2824,7 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
                                         {% for b in quiz.call_sim.bubbles %}
                                             <button type="button" class="wa-bubble type-{{ b.type }} js-call-bubble" data-b-id="{{ b.id }}">
                                                 <div class="wa-top">
-                                                    <span>{{ b.speaker }}</span>
+                                                    <span class="ico-sm">{% if b.type == 'caller_info' %}{{ icon('phone', 12) }}{% elif b.type == 'timer' %}{{ icon('clock', 12) }}{% elif b.type == 'sms' %}{{ icon('message', 12) }}{% elif b.type == 'speech_warn' %}{{ icon('alert_circle', 12) }}{% else %}{{ icon('message', 12) }}{% endif %}<span>{{ b.speaker }}</span></span>
                                                     <span class="wa-badge">{{ b.badge }}</span>
                                                 </div>
                                                 <div class="wa-msg">{{ b.text }}</div>
@@ -2570,13 +2875,13 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
             <!-- KIRI: SIMULASI STIKER QR & PRATINJAU TAUTAN -->
             <div class="qr-stage">
                 <div class="qr-hud-bar">
-                    <span class="qr-loc-pill">{{ quiz.qr_sim.location_label }}</span>
+                    <span class="qr-loc-pill ico-sm">{{ icon('map_pin', 13) }}<span>{{ quiz.qr_sim.location_label }}</span></span>
                     <div class="qr-mode-tabs">
                         <button type="button" class="qr-tab-btn is-active" id="qr-tab-phys">
                             1. Cek fisik<span class="qr-tab-dot" id="qr-dot-phys"></span>
                         </button>
                         <button type="button" class="qr-tab-btn" id="qr-tab-xray">
-                            2. Pratinjau tautan<span class="qr-tab-dot" id="qr-dot-xray"></span>
+                            <span class="ico-sm">{{ icon('scan', 12) }}<span>2. Pratinjau tautan</span></span><span class="qr-tab-dot" id="qr-dot-xray"></span>
                         </button>
                     </div>
                 </div>
@@ -2650,7 +2955,7 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
                         <!-- A. URL Tujuan -->
                         <div class="xray-card" id="xray-card-domain">
                             <div class="xray-card-head">
-                                <span>A. Alamat tujuan</span>
+                                <span class="ico-sm">{{ icon('link', 13) }}<span>A. Alamat tujuan</span></span>
                                 <span class="qr-mini-badge" id="badge-xray-domain">Belum dicek</span>
                             </div>
                             <div class="xray-url-bar">
@@ -2663,7 +2968,7 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
                         <!-- B. Form Kartu + CVV -->
                         <div class="xray-card" id="xray-card-cvv">
                             <div class="xray-card-head">
-                                <span>B. Formulir pembayaran</span>
+                                <span class="ico-sm">{{ icon('card', 13) }}<span>B. Formulir pembayaran</span></span>
                                 <span class="qr-mini-badge" id="badge-xray-cvv">Belum diperiksa</span>
                             </div>
                             <div class="xray-mock-form">
@@ -2678,7 +2983,7 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
                         <!-- C. Paksa Install APK -->
                         <div class="xray-card" id="xray-card-apk">
                             <div class="xray-card-head">
-                                <span>C. File yang diminta dipasang</span>
+                                <span class="ico-sm">{{ icon('download', 13) }}<span>C. File yang diminta dipasang</span></span>
                                 <span class="qr-mini-badge" id="badge-xray-apk">Belum dicek</span>
                             </div>
                             <div class="xray-apk-box">
@@ -2746,23 +3051,23 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
                 <div class="hash-body" id="hash-main-view">
                     <div class="hash-file-banner">
                         <div>
-                            <div class="hash-file-name">{{ quiz.hash_sim.filename }}</div>
+                            <div class="hash-file-name ico">{{ icon('file', 14) }}<span>{{ quiz.hash_sim.filename }}</span></div>
                             <div style="font-size: 11px; color: #64748b; margin-top: 2px;">Di folder Unduhan (belum dijalankan)</div>
                         </div>
-                        <span class="hash-av-mirage">Antivirus: 0 ancaman</span>
+                        <span class="hash-av-mirage ico-sm">{{ icon('shield', 12) }}<span>Antivirus: 0 ancaman</span></span>
                     </div>
 
                     <div class="hash-station-tabs">
                         <button type="button" class="hash-tab is-active" data-h-tab="h-tab-origin">1. Info file</button>
                         <button type="button" class="hash-tab" data-h-tab="h-tab-compare">2. Referensi hash</button>
-                        <button type="button" class="hash-tab" data-h-tab="h-tab-term">3. Terminal</button>
+                        <button type="button" class="hash-tab" data-h-tab="h-tab-term"><span class="ico-sm">{{ icon('terminal', 12) }}<span>3. Terminal</span></span></button>
                     </div>
 
                     <!-- STASIUN 1: ASAL UNDUHAN & UKURAN FILE -->
                     <div class="hash-panel is-open" id="h-tab-origin">
                         <div class="lab-card" id="card-origin">
                             <div class="lab-card-head">
-                                <span>A. Riwayat sumber unduhan</span>
+                                <span class="ico-sm">{{ icon('link', 13) }}<span>A. Riwayat sumber unduhan</span></span>
                                 <span class="qr-mini-badge" id="badge-origin">Belum dicek</span>
                             </div>
                             <button type="button" class="lab-btn" id="btn-check-origin">Cek asal unduhan</button>
@@ -2776,7 +3081,7 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
 
                         <div class="lab-card" id="card-size">
                             <div class="lab-card-head">
-                                <span>B. Ukuran file</span>
+                                <span class="ico-sm">{{ icon('bar_chart', 13) }}<span>B. Ukuran file</span></span>
                                 <span class="qr-mini-badge" id="badge-size">Belum dibandingkan</span>
                             </div>
                             <div class="size-bars">
@@ -2799,7 +3104,7 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
                     <div class="hash-panel" id="h-tab-compare">
                         <div class="lab-card" id="card-off-hash">
                             <div class="lab-card-head">
-                                <span>A. Situs Resmi: {{ quiz.hash_sim.official_domain }}</span>
+                                <span class="ico-sm">{{ icon('hash', 13) }}<span>A. Situs Resmi: {{ quiz.hash_sim.official_domain }}</span></span>
                                 <span class="qr-mini-badge" id="badge-off-hash">Belum diambil</span>
                             </div>
                             <div class="digest-mini" id="val-off-hash">Klik tombol untuk mengambil SHA-256 resmi pengembang...</div>
@@ -2889,6 +3194,278 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
                     <p id="hash-fail-penalty" style="font-weight: 700; font-size: 12.5px; margin: 0 0 8px;"></p>
                     <p id="hash-fail-desc" style="font-size: 12.5px; margin: 0 0 12px;"></p>
                     <button type="button" class="btn" id="btn-retry-hash">Coba Lagi</button>
+                </div>
+            </div>
+
+        {% elif quiz.mode == 'permission_sim' %}
+            <!-- KIRI: DIALOG IZIN APLIKASI & ULASAN -->
+            <div class="phone-stage">
+                <div class="phone-shell">
+                    <div class="phone-statusbar">
+                        <span>16:05</span>
+                        <span class="phone-net-badge is-warn" id="perm-status-badge">Menunggu izin</span>
+                        <span>81%</span>
+                    </div>
+
+                    <div class="perm-body" id="perm-main-view">
+                        <div class="perm-app-head">
+                            <div>
+                                <div class="perm-app-name ico-sm">{{ icon('image', 14) }}<span>{{ quiz.permission_sim.app_name }}</span></div>
+                                <div class="perm-app-meta">{{ quiz.permission_sim.app_stats }}</div>
+                            </div>
+                            <span class="qr-mini-badge">Edit foto</span>
+                        </div>
+
+                        <div class="perm-tabs">
+                            <button type="button" class="perm-tab is-active" data-p-tab="p-tab-perms">1. Izin aplikasi</button>
+                            <button type="button" class="perm-tab" data-p-tab="p-tab-reviews"><span class="ico-sm">{{ icon('star', 12) }}<span>2. Ulasan terbaru</span></span></button>
+                        </div>
+
+                        <div class="perm-panel is-open" id="p-tab-perms">
+                            <!-- Penyimpanan / Foto -->
+                            <div class="perm-card" id="card-perm-storage">
+                                <div class="perm-card-head">
+                                    <span class="ico-sm">{{ icon('folder', 13) }}<span>Akses foto &amp; file</span></span>
+                                    <span class="qr-mini-badge" id="badge-perm-storage">Belum dicek</span>
+                                </div>
+                                <p>Aplikasi meminta akses penyimpanan. Cek kedua opsi yang tersedia:</p>
+                                <div class="perm-btn-row">
+                                    <button type="button" class="perm-btn" id="btn-perm-allfiles">Cek "Semua file"</button>
+                                    <button type="button" class="perm-btn" id="btn-perm-narrow">Cek "Foto tertentu saja"</button>
+                                </div>
+                                <div class="perm-note-inline" id="note-perm-allfiles" style="color:#991b1b; border-top-color:#fecaca;">
+                                    Akses semua file membuka PDF, dokumen, dan arsip lain di luar foto.
+                                </div>
+                                <div class="perm-note-inline" id="note-perm-narrow">
+                                    Opsi lebih sempit tersedia: aplikasi hanya mengakses foto yang dipilih manual.
+                                </div>
+                            </div>
+
+                            <!-- Kontak -->
+                            <div class="perm-card" id="card-perm-contacts">
+                                <div class="perm-card-head">
+                                    <span class="ico-sm">{{ icon('users', 13) }}<span>Akses kontak</span></span>
+                                    <span class="qr-mini-badge" id="badge-perm-contacts">Diminta</span>
+                                </div>
+                                <p>Ingin membaca seluruh daftar kontak telepon.</p>
+                                <div class="perm-btn-row">
+                                    <button type="button" class="perm-btn" id="btn-perm-contacts">Periksa relevansi</button>
+                                </div>
+                                <div class="perm-note-inline" id="note-perm-contacts">
+                                    Tidak relevan untuk aplikasi edit foto.
+                                </div>
+                            </div>
+
+                            <!-- Mikrofon -->
+                            <div class="perm-card" id="card-perm-mic">
+                                <div class="perm-card-head">
+                                    <span class="ico-sm">{{ icon('mic', 13) }}<span>Akses mikrofon</span></span>
+                                    <span class="qr-mini-badge" id="badge-perm-mic">Diminta</span>
+                                </div>
+                                <p>Ingin merekam audio melalui mikrofon perangkat.</p>
+                                <div class="perm-btn-row">
+                                    <button type="button" class="perm-btn" id="btn-perm-mic">Periksa relevansi</button>
+                                </div>
+                                <div class="perm-note-inline" id="note-perm-mic">
+                                    Tidak relevan untuk mengedit gambar statis.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="perm-panel" id="p-tab-reviews">
+                            {% for rev in quiz.permission_sim.reviews %}
+                                <div class="review-card-mini">
+                                    <div style="display:flex; justify-content:space-between; margin-bottom:3px;">
+                                        <strong>{{ rev.author }} &middot; {{ rev.rating }}</strong>
+                                        <span style="font-size:10.5px; color:#64748b;">{{ rev.date }}</span>
+                                    </div>
+                                    <div>{{ rev.text }}</div>
+                                </div>
+                            {% endfor %}
+                            <div class="perm-card" id="card-perm-reviews">
+                                <div class="perm-card-head">
+                                    <span>Evaluasi ulasan</span>
+                                    <span class="qr-mini-badge" id="badge-perm-reviews">Belum dicek</span>
+                                </div>
+                                <button type="button" class="perm-btn" id="btn-perm-reviews">Tandai temuan ulasan</button>
+                                <div class="perm-note-inline" id="note-perm-reviews">
+                                    Ulasan terbaru melaporkan permintaan izin berlebihan setelah pembaruan.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="edu-callout">
+                            <strong id="perm-edu-title">Catatan</strong>
+                            <span id="perm-edu-text">Jumlah unduhan tinggi tidak menggantikan pemeriksaan izin yang diminta tiap aplikasi.</span>
+                        </div>
+                    </div>
+
+                    <div class="lab-state-card" id="perm-progress" style="margin: 10px;">
+                        <strong id="perm-prog-title">{{ quiz.permission_sim.progress.step1_title }}</strong>
+                        <div class="progress-track"><div class="progress-fill" id="perm-prog-fill"></div></div>
+                        <p style="font-size: 12px; color: #475569; margin: 4px 0 0;" id="perm-prog-desc">{{ quiz.permission_sim.progress.step1_desc }}</p>
+                    </div>
+
+                    <div class="lab-state-card" id="perm-prevent" style="margin: 10px;">
+                        <p style="font-weight: 700; font-size: 12.5px; margin: 0 0 8px;">{{ quiz.pencegahan.judul }}</p>
+                        <div class="win-status-ok" style="font-size: 11.5px;">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>
+                            <span>{{ quiz.pencegahan.status_ok }}</span>
+                        </div>
+                        <p style="margin: 0 0 8px; font-size: 11.5px;">{{ quiz.pencegahan.prompt }}</p>
+                        <div class="toggle-row" style="padding: 8px;">
+                            <span style="font-weight: 600; font-size: 11.5px;">{{ quiz.pencegahan.label_toggle }}</span>
+                            <button type="button" class="toggle-btn" id="btn-auto-toggle" aria-pressed="false">
+                                <span class="toggle-pill"></span>
+                                <span id="toggle-text">Mati</span>
+                            </button>
+                        </div>
+                        <p class="win-note">{{ quiz.pencegahan.jam_aktif }}</p>
+                    </div>
+
+                    <div class="lab-state-card is-danger" id="perm-fail" style="margin: 10px;">
+                        <p style="font-size: 10.5px; font-weight: 700; text-transform: uppercase; margin: 0 0 4px;">Dampak izin berlebihan</p>
+                        <h3 id="perm-fail-title">Akses terlalu luas</h3>
+                        <p id="perm-fail-penalty" style="font-weight: 700; font-size: 12px; margin: 0 0 6px;"></p>
+                        <p id="perm-fail-desc" style="font-size: 12px; margin: 0 0 12px;"></p>
+                        <button type="button" class="btn" id="btn-retry-perm">Coba Lagi</button>
+                    </div>
+                </div>
+            </div>
+
+        {% elif quiz.mode == 'privacy_sim' %}
+            <!-- KIRI: JENDELA BROWSER INCOGNITO & INFO JARINGAN KANTOR -->
+            <div class="priv-stage">
+                <div class="priv-chrome-bar">
+                    <div class="priv-chrome-top">
+                        <span class="priv-incog-label ico-sm">{{ icon('eye_off', 13) }}<span>Jendela Incognito &middot; Laptop Kantor</span></span>
+                        <button type="button" class="priv-acct-btn" id="btn-priv-acct">
+                            <span class="ico-sm">{{ icon('user', 12) }}<span>Akun: {{ quiz.privacy_sim.account }}</span></span>
+                        </button>
+                    </div>
+                    <div class="priv-url-row">https://{{ quiz.privacy_sim.target_site }}</div>
+                </div>
+
+                <div id="priv-main-view" style="display:flex; flex-direction:column; flex:1;">
+                    <div class="priv-tabs">
+                        <button type="button" class="priv-tab is-active" data-v-tab="v-tab-incog">1. Incognito</button>
+                        <button type="button" class="priv-tab" data-v-tab="v-tab-device"><span class="ico-sm">{{ icon('monitor', 12) }}<span>2. Perangkat IT</span></span></button>
+                        <button type="button" class="priv-tab" data-v-tab="v-tab-net"><span class="ico-sm">{{ icon('globe', 12) }}<span>3. Jaringan &amp; VPN</span></span></button>
+                    </div>
+
+                    <div class="priv-body">
+                        <!-- Tab 1: Banner Incognito -->
+                        <div class="priv-panel is-open" id="v-tab-incog">
+                            <div class="lab-card" id="card-priv-banner">
+                                <div class="lab-card-head">
+                                    <span>Keterangan mode incognito</span>
+                                    <span class="qr-mini-badge" id="badge-priv-banner">Belum dicek</span>
+                                </div>
+                                <p style="margin:0; font-size:12px; color:#334155; line-height:1.45;">
+                                    Browser tidak menyimpan riwayat jelajah dan cookie di perangkat ini setelah tab ditutup.
+                                    <strong>Aktivitas Anda mungkin masih terlihat oleh pengelola perusahaan atau penyedia jaringan.</strong>
+                                </p>
+                                <button type="button" class="lab-btn" id="btn-priv-banner">Periksa batasan incognito</button>
+                            </div>
+
+                            <div class="lab-card" id="card-priv-acct-info">
+                                <div class="lab-card-head">
+                                    <span>Status akun browser</span>
+                                    <span class="qr-mini-badge" id="badge-priv-acct">Belum dicek</span>
+                                </div>
+                                <p style="margin:0; font-size:11.5px; color:#475569;">
+                                    Klik tombol <strong>Akun: {{ quiz.privacy_sim.account }}</strong> di bar atas untuk memeriksa keterkaitan identitas.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Tab 2: Agen IT Kantor -->
+                        <div class="priv-panel" id="v-tab-device">
+                            <div class="lab-card" id="card-priv-agent">
+                                <div class="lab-card-head">
+                                    <span>Dikelola oleh organisasi</span>
+                                    <span class="qr-mini-badge" id="badge-priv-agent">Aktif</span>
+                                </div>
+                                <div style="font-size:11.5px; color:#334155; line-height:1.45;">
+                                    <div>Perangkat: <strong>Laptop Kantor (Asset #IT-204)</strong></div>
+                                    <div>Agen pemantau: <strong>EndpointAgent (berjalan)</strong></div>
+                                </div>
+                                <button type="button" class="lab-btn" id="btn-priv-agent">Periksa cakupan monitoring</button>
+                            </div>
+                        </div>
+
+                        <!-- Tab 3: Log DNS & Klaim VPN Gratis -->
+                        <div class="priv-panel" id="v-tab-net">
+                            <div class="lab-card" id="card-priv-dns">
+                                <div class="lab-card-head">
+                                    <span>Log DNS jaringan (Kantor-LAN)</span>
+                                    <span class="qr-mini-badge" id="badge-priv-dns">Belum dicek</span>
+                                </div>
+                                <table class="dns-table">
+                                    <thead>
+                                        <tr><th>Waktu</th><th>Domain</th><th>Status</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for r in quiz.privacy_sim.dns_rows %}
+                                            <tr class="{{ 'is-target' if 'lowongan' in r.domain else '' }}">
+                                                <td>{{ r.time }}</td>
+                                                <td>{{ r.domain }}</td>
+                                                <td>{{ r.status }}</td>
+                                            </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                                <button type="button" class="lab-btn" id="btn-priv-dns">Periksa catatan jaringan</button>
+                            </div>
+
+                            <div class="lab-card" id="card-priv-vpn">
+                                <div class="lab-card-head">
+                                    <span>Iklan ekstensi: GratisVPN</span>
+                                    <span class="qr-mini-badge" id="badge-priv-vpn">Belum dicek</span>
+                                </div>
+                                <p style="margin:0; font-size:11.5px; color:#475569;">
+                                    "Pasang GratisVPN sekarang — 100% anonim tanpa batas!"
+                                </p>
+                                <button type="button" class="lab-btn" id="btn-priv-vpn">Periksa klaim VPN gratis</button>
+                            </div>
+                        </div>
+
+                        <div class="edu-callout">
+                            <strong id="priv-edu-title">Catatan</strong>
+                            <span id="priv-edu-text">Mode incognito hanya mengurangi jejak lokal di browser. Cek akun, perangkat, dan jaringan sebelum mengakses urusan pribadi.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lab-state-card" id="priv-progress">
+                    <strong id="priv-prog-title">{{ quiz.privacy_sim.progress.step1_title }}</strong>
+                    <div class="progress-track"><div class="progress-fill" id="priv-prog-fill"></div></div>
+                    <p style="font-size: 12.5px; color: #475569; margin: 4px 0 0;" id="priv-prog-desc">{{ quiz.privacy_sim.progress.step1_desc }}</p>
+                </div>
+
+                <div class="lab-state-card" id="priv-prevent">
+                    <p style="font-weight: 700; font-size: 13px; margin: 0 0 8px;">{{ quiz.pencegahan.judul }}</p>
+                    <div class="win-status-ok" style="font-size: 12px;">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>
+                        <span>{{ quiz.pencegahan.status_ok }}</span>
+                    </div>
+                    <p style="margin: 0 0 8px; font-size: 12px;">{{ quiz.pencegahan.prompt }}</p>
+                    <div class="toggle-row" style="padding: 8px;">
+                        <span style="font-weight: 600; font-size: 12px;">{{ quiz.pencegahan.label_toggle }}</span>
+                        <button type="button" class="toggle-btn" id="btn-auto-toggle" aria-pressed="false">
+                            <span class="toggle-pill"></span>
+                            <span id="toggle-text">Mati</span>
+                        </button>
+                    </div>
+                    <p class="win-note">{{ quiz.pencegahan.jam_aktif }}</p>
+                </div>
+
+                <div class="lab-state-card is-danger" id="priv-fail">
+                    <p style="font-size: 11px; font-weight: 700; text-transform: uppercase; margin: 0 0 4px;">Dampak salah langkah</p>
+                    <h3 id="priv-fail-title">Aktivitas tetap terlihat</h3>
+                    <p id="priv-fail-penalty" style="font-weight: 700; font-size: 12.5px; margin: 0 0 8px;"></p>
+                    <p id="priv-fail-desc" style="font-size: 12.5px; margin: 0 0 12px;"></p>
+                    <button type="button" class="btn" id="btn-retry-priv">Coba Lagi</button>
                 </div>
             </div>
 
@@ -3091,6 +3668,10 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
             {{ quiz.qr_sim.initial_hint }}
         {% elif quiz.mode == 'hash_sim' %}
             {{ quiz.hash_sim.initial_hint }}
+        {% elif quiz.mode == 'permission_sim' %}
+            {{ quiz.permission_sim.initial_hint }}
+        {% elif quiz.mode == 'privacy_sim' %}
+            {{ quiz.privacy_sim.initial_hint }}
         {% else %}
             {{ quiz.desktop.initial_hint }}
         {% endif %}
@@ -3259,7 +3840,8 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
                             detailCard.classList.add("is-open");
                             gotoPortalBtn.style.display = net.locked ? "none" : "inline-block";
 
-                            netBadge.textContent = net.ssid;
+                            document.getElementById("phone-net-text").textContent = net.ssid;
+                            document.getElementById("net-ico-safe").style.display = "none";
                             netBadge.className = "phone-net-badge is-warn";
                             document.getElementById("dot-wifi").classList.add("is-seen");
 
@@ -3322,7 +3904,8 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
                                 title.textContent = wifiCfg.progress.step2_title;
                                 desc.textContent = wifiCfg.progress.step2_desc;
                                 fill.style.width = "100%";
-                                netBadge.textContent = "4G Seluler";
+                                document.getElementById("phone-net-text").textContent = "4G Seluler";
+                                document.getElementById("net-ico-safe").style.display = "inline-flex";
                                 netBadge.className = "phone-net-badge is-safe";
                             }, 700);
                             setTimeout(function () {
@@ -3534,7 +4117,9 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
                             }, 1450);
                         },
                         onPreventToggle: function (isOn) {
-                            mfaPill.textContent = isOn ? "MFA: Aktif" : "MFA: Nonaktif";
+                            document.getElementById("mail-mfa-text").textContent = isOn ? "MFA: Aktif" : "MFA: Nonaktif";
+                            document.getElementById("mfa-ico-off").style.display = isOn ? "none" : "inline-flex";
+                            document.getElementById("mfa-ico-on").style.display = isOn ? "inline-flex" : "none";
                             mfaPill.classList.toggle("is-clean", isOn);
                             notifStack.innerHTML = "";
                             if (isOn) {
@@ -4055,6 +4640,284 @@ Kasus {{ step_num }}/{{ total }} - {{ quiz.judul }}
                     };
                 }
                 const simModule = initHashMode(core);
+
+            {% elif quiz.mode == 'permission_sim' %}
+                function initPermissionMode(core) {
+                    const permCfg = {{ quiz.permission_sim | tojson }};
+                    const mainView = document.getElementById("perm-main-view");
+                    const permProgress = document.getElementById("perm-progress");
+                    const permPrevent = document.getElementById("perm-prevent");
+                    const permFail = document.getElementById("perm-fail");
+                    const statusBadge = document.getElementById("perm-status-badge");
+                    const eduTitle = document.getElementById("perm-edu-title");
+                    const eduText = document.getElementById("perm-edu-text");
+
+                    const storageState = { all: false, narrow: false };
+
+                    function setEdu(title, text) {
+                        eduTitle.textContent = title;
+                        eduText.textContent = text;
+                    }
+
+                    function showStateCard(cardEl) {
+                        mainView.style.display = cardEl ? "none" : "flex";
+                        [permProgress, permPrevent, permFail].forEach(function (el) {
+                            el.classList.toggle("is-open", el === cardEl);
+                        });
+                    }
+
+                    function updateStorageCard() {
+                        if (storageState.all && storageState.narrow) {
+                            document.getElementById("card-perm-storage").classList.add("is-checked");
+                            const badge = document.getElementById("badge-perm-storage");
+                            badge.textContent = "Dicek";
+                            badge.classList.add("is-done");
+                        }
+                    }
+
+                    document.querySelectorAll(".perm-tab").forEach(function (btn) {
+                        btn.addEventListener("click", function () {
+                            if (core.getPhase() !== "investigate") return;
+                            const target = btn.getAttribute("data-p-tab");
+                            document.querySelectorAll(".perm-tab").forEach(function (b) {
+                                b.classList.toggle("is-active", b === btn);
+                            });
+                            document.querySelectorAll(".perm-panel").forEach(function (p) {
+                                p.classList.toggle("is-open", p.id === target);
+                            });
+                        });
+                    });
+
+                    document.getElementById("btn-perm-allfiles").addEventListener("click", function () {
+                        if (core.getPhase() !== "investigate") return;
+                        storageState.all = true;
+                        this.classList.add("is-warn-done");
+                        document.getElementById("note-perm-allfiles").classList.add("is-open");
+                        updateStorageCard();
+                        core.unlockEvidence(["all_files_excess"]);
+                        setEdu("Akses semua file", permCfg.notes.all_files);
+                    });
+
+                    document.getElementById("btn-perm-narrow").addEventListener("click", function () {
+                        if (core.getPhase() !== "investigate") return;
+                        storageState.narrow = true;
+                        this.classList.add("is-done");
+                        document.getElementById("note-perm-narrow").classList.add("is-open");
+                        updateStorageCard();
+                        core.unlockEvidence(["narrow_option"]);
+                        setEdu("Opsi izin lebih sempit", permCfg.notes.narrow);
+                    });
+
+                    document.getElementById("btn-perm-contacts").addEventListener("click", function () {
+                        if (core.getPhase() !== "investigate") return;
+                        document.getElementById("card-perm-contacts").classList.add("is-checked");
+                        const badge = document.getElementById("badge-perm-contacts");
+                        badge.textContent = "Tidak relevan";
+                        badge.classList.add("is-done");
+                        this.classList.add("is-done");
+                        this.textContent = "Dicek";
+                        document.getElementById("note-perm-contacts").classList.add("is-open");
+                        core.unlockEvidence(["contacts_irrelevant"]);
+                        setEdu("Permintaan kontak", permCfg.notes.contacts);
+                    });
+
+                    document.getElementById("btn-perm-mic").addEventListener("click", function () {
+                        if (core.getPhase() !== "investigate") return;
+                        document.getElementById("card-perm-mic").classList.add("is-checked");
+                        const badge = document.getElementById("badge-perm-mic");
+                        badge.textContent = "Tidak relevan";
+                        badge.classList.add("is-done");
+                        this.classList.add("is-done");
+                        this.textContent = "Dicek";
+                        document.getElementById("note-perm-mic").classList.add("is-open");
+                        core.unlockEvidence(["mic_irrelevant"]);
+                        setEdu("Permintaan mikrofon", permCfg.notes.mic);
+                    });
+
+                    document.getElementById("btn-perm-reviews").addEventListener("click", function () {
+                        if (core.getPhase() !== "investigate") return;
+                        document.getElementById("card-perm-reviews").classList.add("is-checked");
+                        const badge = document.getElementById("badge-perm-reviews");
+                        badge.textContent = "Dicek";
+                        badge.classList.add("is-done");
+                        this.classList.add("is-done");
+                        this.textContent = "Dicek";
+                        document.getElementById("note-perm-reviews").classList.add("is-open");
+                        core.unlockEvidence(["suspicious_reviews"]);
+                        setEdu("Ulasan terbaru", permCfg.notes.reviews);
+                    });
+
+                    document.getElementById("btn-retry-perm").addEventListener("click", function () {
+                        showStateCard(null);
+                        core.retry();
+                    });
+
+                    return {
+                        onWrongAction: function (act, penaltyPerWrong, totalPenalty) {
+                            document.getElementById("perm-fail-title").textContent = act.konsekuensi_judul;
+                            document.getElementById("perm-fail-penalty").textContent =
+                                "Poin -" + penaltyPerWrong + " PTS (total pengurangan: -" + totalPenalty + " PTS)";
+                            document.getElementById("perm-fail-desc").textContent = act.konsekuensi_teks;
+                            showStateCard(permFail);
+                        },
+                        onCorrectAction: function () {
+                            showStateCard(permProgress);
+                            const fill = document.getElementById("perm-prog-fill");
+                            const title = document.getElementById("perm-prog-title");
+                            const desc = document.getElementById("perm-prog-desc");
+                            fill.style.width = "0%";
+                            title.textContent = permCfg.progress.step1_title;
+                            desc.textContent = permCfg.progress.step1_desc;
+                            core.setGuide(permCfg.progress.step1_title);
+
+                            setTimeout(function () {
+                                fill.style.width = "55%";
+                            }, 50);
+                            setTimeout(function () {
+                                title.textContent = permCfg.progress.step2_title;
+                                desc.textContent = permCfg.progress.step2_desc;
+                                fill.style.width = "100%";
+                                statusBadge.textContent = "Izin minimum";
+                                statusBadge.className = "phone-net-badge is-safe";
+                            }, 720);
+                            setTimeout(function () {
+                                showStateCard(permPrevent);
+                                core.enterPrevent();
+                            }, 1450);
+                        },
+                    };
+                }
+                const simModule = initPermissionMode(core);
+
+            {% elif quiz.mode == 'privacy_sim' %}
+                function initPrivacyMode(core) {
+                    const privCfg = {{ quiz.privacy_sim | tojson }};
+                    const mainView = document.getElementById("priv-main-view");
+                    const privProgress = document.getElementById("priv-progress");
+                    const privPrevent = document.getElementById("priv-prevent");
+                    const privFail = document.getElementById("priv-fail");
+                    const eduTitle = document.getElementById("priv-edu-title");
+                    const eduText = document.getElementById("priv-edu-text");
+
+                    function setEdu(title, text) {
+                        eduTitle.textContent = title;
+                        eduText.textContent = text;
+                    }
+
+                    function showStateCard(cardEl) {
+                        mainView.style.display = cardEl ? "none" : "flex";
+                        [privProgress, privPrevent, privFail].forEach(function (el) {
+                            el.classList.toggle("is-open", el === cardEl);
+                        });
+                    }
+
+                    document.querySelectorAll(".priv-tab").forEach(function (btn) {
+                        btn.addEventListener("click", function () {
+                            if (core.getPhase() !== "investigate") return;
+                            const target = btn.getAttribute("data-v-tab");
+                            document.querySelectorAll(".priv-tab").forEach(function (b) {
+                                b.classList.toggle("is-active", b === btn);
+                            });
+                            document.querySelectorAll(".priv-panel").forEach(function (p) {
+                                p.classList.toggle("is-open", p.id === target);
+                            });
+                        });
+                    });
+
+                    document.getElementById("btn-priv-banner").addEventListener("click", function () {
+                        if (core.getPhase() !== "investigate") return;
+                        document.getElementById("card-priv-banner").classList.add("is-checked");
+                        const badge = document.getElementById("badge-priv-banner");
+                        badge.textContent = "Dicek";
+                        badge.classList.add("is-done");
+                        this.textContent = "Dicek";
+                        core.unlockEvidence(["incognito_banner"]);
+                        setEdu("Batasan mode incognito", privCfg.notes.banner);
+                    });
+
+                    document.getElementById("btn-priv-acct").addEventListener("click", function () {
+                        if (core.getPhase() !== "investigate") return;
+                        this.classList.add("is-checked");
+                        document.getElementById("card-priv-acct-info").classList.add("is-checked");
+                        const badge = document.getElementById("badge-priv-acct");
+                        badge.textContent = "Akun sama";
+                        badge.classList.add("is-done");
+                        core.unlockEvidence(["same_account"]);
+                        setEdu("Login memakai akun yang sama", privCfg.notes.account);
+                    });
+
+                    document.getElementById("btn-priv-agent").addEventListener("click", function () {
+                        if (core.getPhase() !== "investigate") return;
+                        document.getElementById("card-priv-agent").classList.add("is-checked");
+                        const badge = document.getElementById("badge-priv-agent");
+                        badge.textContent = "Terpantau IT";
+                        badge.classList.add("is-done");
+                        this.textContent = "Dicek";
+                        core.unlockEvidence(["it_agent"]);
+                        setEdu("Agen monitoring kantor", privCfg.notes.it_agent);
+                    });
+
+                    document.getElementById("btn-priv-dns").addEventListener("click", function () {
+                        if (core.getPhase() !== "investigate") return;
+                        document.getElementById("card-priv-dns").classList.add("is-checked");
+                        const badge = document.getElementById("badge-priv-dns");
+                        badge.textContent = "Tercatat";
+                        badge.classList.add("is-done");
+                        this.textContent = "Dicek";
+                        core.unlockEvidence(["dns_log"]);
+                        setEdu("Log DNS jaringan kantor", privCfg.notes.dns);
+                    });
+
+                    document.getElementById("btn-priv-vpn").addEventListener("click", function () {
+                        if (core.getPhase() !== "investigate") return;
+                        document.getElementById("card-priv-vpn").classList.add("is-checked");
+                        const badge = document.getElementById("badge-priv-vpn");
+                        badge.textContent = "Klaim diragukan";
+                        badge.classList.add("is-done");
+                        this.textContent = "Dicek";
+                        core.unlockEvidence(["free_vpn_claim"]);
+                        setEdu("Klaim VPN gratis", privCfg.notes.vpn);
+                    });
+
+                    document.getElementById("btn-retry-priv").addEventListener("click", function () {
+                        showStateCard(null);
+                        core.retry();
+                    });
+
+                    return {
+                        onWrongAction: function (act, penaltyPerWrong, totalPenalty) {
+                            document.getElementById("priv-fail-title").textContent = act.konsekuensi_judul;
+                            document.getElementById("priv-fail-penalty").textContent =
+                                "Poin -" + penaltyPerWrong + " PTS (total pengurangan: -" + totalPenalty + " PTS)";
+                            document.getElementById("priv-fail-desc").textContent = act.konsekuensi_teks;
+                            showStateCard(privFail);
+                        },
+                        onCorrectAction: function () {
+                            showStateCard(privProgress);
+                            const fill = document.getElementById("priv-prog-fill");
+                            const title = document.getElementById("priv-prog-title");
+                            const desc = document.getElementById("priv-prog-desc");
+                            fill.style.width = "0%";
+                            title.textContent = privCfg.progress.step1_title;
+                            desc.textContent = privCfg.progress.step1_desc;
+                            core.setGuide(privCfg.progress.step1_title);
+
+                            setTimeout(function () {
+                                fill.style.width = "55%";
+                            }, 50);
+                            setTimeout(function () {
+                                title.textContent = privCfg.progress.step2_title;
+                                desc.textContent = privCfg.progress.step2_desc;
+                                fill.style.width = "100%";
+                            }, 720);
+                            setTimeout(function () {
+                                showStateCard(privPrevent);
+                                core.enterPrevent();
+                            }, 1450);
+                        },
+                    };
+                }
+                const simModule = initPrivacyMode(core);
 
             {% else %}
                 function initDesktopMode(core) {
