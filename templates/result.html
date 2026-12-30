@@ -7,6 +7,10 @@
 .box {
     max-width: 680px;
 }
+.pretest-score {
+    font-size: 18px;
+    font-weight: 700;
+}
 .score-box {
     background: #0F172A;
     border: 1px solid #334155;
@@ -103,7 +107,7 @@
 {% endblock %}
 
 {% block content %}
-<p class="meta">Skor pretest: {{ session.get('pretest_score', '-') }} / 5</p>
+<p class="pretest-score">Skor pretest: {{ session.get('pretest_score', '-') }} / 5</p>
 <h1>Hasil Simulasi</h1>
 <p class="subtitle">Peserta: {{ username }} ({{ kelompok }}) &middot; ID: {{ pseudonim_id }}</p>
 
