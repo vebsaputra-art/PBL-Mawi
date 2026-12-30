@@ -2,6 +2,12 @@
 
 {% block title %}Beranda - Security Myth Buster{% endblock %}
 
+{% block extra_css %}
+.menu { display: grid; grid-template-columns: 1fr 1fr; }
+.menu .btn { text-align: center; }
+.btn-done, .btn-done:hover { background: #334155; border-color: #475569; color: #94a3b8; cursor: default; transform: none; }
+{% endblock %}
+
 {% block content %}
 <h1>Security Myth Buster</h1>
 <p>Selamat datang, <strong>{{ username }}</strong>.</p>
@@ -9,10 +15,22 @@
     Kelompok: {{ kelompok }}<br>
     ID: {{ pseudonim_id }}
 </p>
-<p class="meta">Login berhasil! Baca panduan singkat untuk memahami alur simulasi atau langsung jalankan simulasi kasus.</p>
-<div class="actions">
+<p class="meta">Selesaikan pretest terlebih dahulu untuk membuka simulasi.</p>
+<div class="actions menu">
+    {% if 'pretest_score' in session %}
     <a class="btn" href="{{ url_for('quiz') }}">Mulai Simulasi</a>
+    {% else %}
+    <span class="btn btn-done" aria-disabled="true">Mulai Simulasi</span>
+    {% endif %}
+    {% if 'pretest_score' in session %}
+    <span class="btn btn-done" aria-disabled="true">Pretest</span>
+    {% else %}
+    <a class="btn" href="{{ url_for('pretest') }}">Pretest</a>
+    {% endif %}
     <a class="btn btn-secondary" href="{{ url_for('tutorial') }}">Panduan Singkat</a>
     <a class="btn btn-secondary" href="{{ url_for('logout') }}">Keluar</a>
 </div>
+{% if 'pretest_score' in session %}
+<p class="meta">Pretest sudah selesai dikerjakan.</p>
+{% endif %}
 {% endblock %}

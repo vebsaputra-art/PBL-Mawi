@@ -215,6 +215,10 @@ def tutorial():
 @app.route("/quiz", methods=["GET", "POST"])
 @login_required
 def quiz():
+    # Simulasi terkunci sampai pretest selesai.
+    if "pretest_score" not in session:
+        return redirect(url_for("pretest"))
+
     total = len(QUIZZES)
     if total == 0:
         return redirect(url_for("index"))
@@ -375,6 +379,20 @@ def quiz():
     )
 
 
+@app.route("/pretest", methods=["GET", "POST"])
+@login_required
+def pretest():
+    # Pretest hanya dikerjakan sekali per login.
+    if "pretest_score" in session:
+        return redirect(url_for("index"))
+    if request.method == "POST":
+        skor = request.form.get("skor", "")
+        if skor in ("0", "1", "2", "3", "4", "5"):
+            session["pretest_score"] = int(skor)
+            return redirect(url_for("index"))
+    return render_template("pretest.html")
+
+
 @app.route("/quiz/reset", methods=["POST"])
 @login_required
 def reset_quiz():
@@ -453,6 +471,7 @@ def login():
             session["kelompok"] = kelompok
             session["pseudonim_id"] = f"USR-{secrets.token_hex(3).upper()}"
             session.pop("answers", None)
+            session.pop("pretest_score", None)
             return redirect(url_for("index"))
 
     return render_template(

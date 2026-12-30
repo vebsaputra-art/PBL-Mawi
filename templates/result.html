@@ -103,6 +103,7 @@
 {% endblock %}
 
 {% block content %}
+<p class="meta">Skor pretest: {{ session.get('pretest_score', '-') }} / 5</p>
 <h1>Hasil Simulasi</h1>
 <p class="subtitle">Peserta: {{ username }} ({{ kelompok }}) &middot; ID: {{ pseudonim_id }}</p>
 
