@@ -1,172 +1,732 @@
 <!DOCTYPE html>
 <html lang="id">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pretest Keamanan Siber</title>
-<style>
-:root{--navy:#1e304e;--navy2:#14213d;--ink:#f8fafc;--muted:#cbd5e1;--line:#344765;--green:#16a34a;--pale:#effcf4;--blue:#2563eb}
-*{box-sizing:border-box}body{margin:0;background:#0b1426;color:var(--ink);font:15px/1.5 Arial,sans-serif;padding:22px}
-.app{max-width:1320px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:0 0 14px;margin-bottom:14px}
-h1{font-size:23px;margin:0}.progress{font-size:13px;color:var(--muted);margin:0 0 3px}.score{background:#0e1a30;border:1px solid var(--line);padding:7px 12px;font-weight:bold;font-size:13px}
-.brief{background:#14213d;border:1px solid var(--line);padding:13px 16px;margin-bottom:18px}.brief p{margin:4px 0}
-.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(330px,1fr);gap:20px;align-items:start}
-.stage{background:linear-gradient(160deg,#dce6f0,#c9d7e5);min-height:570px;border:1px solid #aabbd0;color:#1e293b;display:flex;flex-direction:column}
-.stage-head{background:#eaf0f6;padding:9px 14px;border-bottom:1px solid #c5d1de;display:flex;justify-content:space-between;font-size:13px}
-.desktop{padding:22px;flex:1;display:flex;align-items:center;justify-content:center}
-.window{width:min(100%,590px);background:#fff;border:1px solid #cbd5e1;box-shadow:0 12px 28px #64748b55}
-.win-head{padding:10px 14px;border-bottom:1px solid #e2e8f0;font-weight:bold;display:flex;justify-content:space-between}
-.win-body{padding:18px;color:#334155}.tag{display:inline-block;background:#fff1f2;color:#991b1b;border:1px solid #fecdd3;padding:4px 8px;font-size:12px;font-weight:bold;margin-bottom:8px}
-.win-body h2{font-size:18px;margin:4px 0 10px}.win-body p{margin:8px 0}.win-row{display:flex;justify-content:space-between;gap:15px;padding:9px 0;border-bottom:1px solid #eef2f7}.win-alert{background:#fff1f2;border:1px solid #fecaca;color:#991b1b;padding:12px;margin-top:13px}
-.mock-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.mock-btn{background:#f8fafc;border:1px solid #cbd5e1;color:#1e293b;padding:8px 12px;font-weight:bold;cursor:pointer}.mock-btn:hover{background:#e2e8f0}
-.taskbar{background:#f8fafc;border-top:1px solid #b9c8d8;padding:8px 13px;color:#334155;font-size:12px;display:flex;justify-content:space-between}
-.right{display:grid;gap:17px}.panel{background:#14213d;border:1px solid var(--line);padding:15px}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.panel-title{font-weight:bold;margin:0}.count{font-size:13px}.evidence{display:grid;gap:8px}.ev{display:flex;gap:10px;align-items:flex-start;padding:10px 11px;background:#0e1a30;border:1px dashed #415574;color:#cbd5e1;cursor:pointer}.ev input{margin-top:4px;accent-color:var(--green)}.ev.found{background:var(--pale);border:1px solid #bbf7d0;color:#166534}.ev.found span{font-weight:600}
-.note{font-size:13px;color:var(--muted);margin:0 0 10px}.actions{display:grid;gap:9px}.action{width:100%;text-align:left;background:#aab1bf;color:#1e293b;border:1px solid #8792a3;padding:12px 13px;cursor:pointer;font-size:14px}.action:disabled{opacity:.6;cursor:not-allowed}.action:not(:disabled){background:#fff;color:#0f172a;border-color:#cbd5e1}.action:not(:disabled):hover{background:#dbeafe;border-color:#60a5fa}.action.chosen{background:#dbeafe;border-color:#2563eb}.action.correct{background:#dcfce7;border-color:#16a34a;color:#166534}.action.wrong{background:#fee2e2;border-color:#dc2626;color:#991b1b}
-.guide{margin-top:16px;background:#14213d;border:1px solid var(--line);padding:12px 15px;color:#e2e8f0}.bottom{display:flex;gap:10px;margin-top:15px;flex-wrap:wrap}button.primary{background:#2563eb;color:#fff;border:0;padding:11px 18px;font-weight:bold;cursor:pointer}button.secondary{background:#334155;color:white;border:0;padding:11px 18px;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
-.result{background:#14213d;border:1px solid var(--line);padding:25px;text-align:center;margin-top:20px}.result h2{margin-top:0}.hidden{display:none}.result strong{font-size:34px}
-@media(max-width:850px){body{padding:12px}.layout{grid-template-columns:1fr}.stage{min-height:420px}.desktop{padding:12px}.win-body{padding:13px}}
 
-.win-body{padding:0;min-height:430px;position:relative}.win-head .x{color:#94a3b8}
-.phone .window{width:310px;border:9px solid #111827;border-radius:30px;overflow:hidden}.phone .win-head{display:none}
-.bar{display:flex;justify-content:space-between;gap:8px;padding:6px 12px;background:#e2e8f0;font-size:12px}
-.url{flex:1;background:#fff;border-radius:12px;padding:1px 10px;overflow:hidden;white-space:nowrap}
-.nav{display:flex;gap:6px;padding:8px;border-bottom:1px solid #e2e8f0;flex-wrap:wrap}
-.nav button,.dbtn{border:1px solid #cbd5e1;background:#f8fafc;color:#1e293b;border-radius:6px;padding:6px 10px;cursor:pointer;font-size:12px}
-.view{padding:10px 14px}.view h3{margin:4px 0 8px;font-size:15px}
-.it{display:block;width:100%;text-align:left;background:#fff;color:#1e293b;border:0;border-bottom:1px solid #e2e8f0;padding:10px 6px;cursor:pointer;font:13px/1.4 Arial,sans-serif}.it:hover{background:#eff6ff}.it.marked{background:#dcfce7;color:#166534}
-.it small{display:block;color:#64748b}
-.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:22px 14px}.app-i{border:0;background:none;cursor:pointer;font-size:12px;color:#1e293b}.app-i b{display:block;font-size:30px;margin-bottom:4px}
-.toast{margin:8px 14px;padding:8px;border-radius:6px;background:#1e293b;color:#fff;font-size:12px}.toast:empty{display:none}
-button:focus-visible{outline:3px solid #60a5fa}
-.home-btn{display:inline-block;padding:10px 20px;background:#fff;color:#0f172a;border:1px solid #cbd5e1;font-weight:bold;font-size:14px;text-decoration:none}.home-btn:hover{background:#e2e8f0;border-color:#94a3b8}.home-btn:focus-visible{outline:3px solid #60a5fa}
-</style>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pretest Keamanan Siber</title>
+  <style>
+    :root {
+      --navy: #1e304e;
+      --navy2: #14213d;
+      --ink: #f8fafc;
+      --muted: #cbd5e1;
+      --line: #344765;
+      --green: #16a34a;
+      --pale: #effcf4;
+      --blue: #2563eb
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: #0b1426;
+      color: var(--ink);
+      font: 15px/1.5 Arial, sans-serif;
+      padding: 22px
+    }
+
+    .app {
+      max-width: 1320px;
+      margin: auto
+    }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--line);
+      padding: 0 0 14px;
+      margin-bottom: 14px
+    }
+
+    h1 {
+      font-size: 23px;
+      margin: 0
+    }
+
+    .progress {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 3px
+    }
+
+    .score {
+      background: #0e1a30;
+      border: 1px solid var(--line);
+      padding: 7px 12px;
+      font-weight: bold;
+      font-size: 13px
+    }
+
+    .brief {
+      background: #14213d;
+      border: 1px solid var(--line);
+      padding: 13px 16px;
+      margin-bottom: 18px
+    }
+
+    .brief p {
+      margin: 4px 0
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(330px, 1fr);
+      gap: 20px;
+      align-items: start
+    }
+
+    .stage {
+      background: linear-gradient(160deg, #dce6f0, #c9d7e5);
+      min-height: 570px;
+      border: 1px solid #aabbd0;
+      color: #1e293b;
+      display: flex;
+      flex-direction: column
+    }
+
+    .stage-head {
+      background: #eaf0f6;
+      padding: 9px 14px;
+      border-bottom: 1px solid #c5d1de;
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px
+    }
+
+    .desktop {
+      padding: 22px;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .window {
+      width: min(100%, 590px);
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 12px 28px #64748b55
+    }
+
+    .win-head {
+      padding: 10px 14px;
+      border-bottom: 1px solid #e2e8f0;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between
+    }
+
+    .win-body {
+      padding: 18px;
+      color: #334155
+    }
+
+    .tag {
+      display: inline-block;
+      background: #fff1f2;
+      color: #991b1b;
+      border: 1px solid #fecdd3;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 8px
+    }
+
+    .win-body h2 {
+      font-size: 18px;
+      margin: 4px 0 10px
+    }
+
+    .win-body p {
+      margin: 8px 0
+    }
+
+    .win-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 9px 0;
+      border-bottom: 1px solid #eef2f7
+    }
+
+    .win-alert {
+      background: #fff1f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 12px;
+      margin-top: 13px
+    }
+
+    .mock-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 15px
+    }
+
+    .mock-btn {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
+      padding: 8px 12px;
+      font-weight: bold;
+      cursor: pointer
+    }
+
+    .mock-btn:hover {
+      background: #e2e8f0
+    }
+
+    .taskbar {
+      background: #f8fafc;
+      border-top: 1px solid #b9c8d8;
+      padding: 8px 13px;
+      color: #334155;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between
+    }
+
+    .right {
+      display: grid;
+      gap: 17px
+    }
+
+    .panel {
+      background: #14213d;
+      border: 1px solid var(--line);
+      padding: 15px
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px
+    }
+
+    .panel-title {
+      font-weight: bold;
+      margin: 0
+    }
+
+    .count {
+      font-size: 13px
+    }
+
+    .evidence {
+      display: grid;
+      gap: 8px
+    }
+
+    .ev {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 10px 11px;
+      background: #0e1a30;
+      border: 1px dashed #415574;
+      color: #cbd5e1;
+      cursor: pointer
+    }
+
+    .ev input {
+      margin-top: 4px;
+      accent-color: var(--green)
+    }
+
+    .ev.found {
+      background: var(--pale);
+      border: 1px solid #bbf7d0;
+      color: #166534
+    }
+
+    .ev.found span {
+      font-weight: 600
+    }
+
+    .note {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 10px
+    }
+
+    .actions {
+      display: grid;
+      gap: 9px
+    }
+
+    .action {
+      width: 100%;
+      text-align: left;
+      background: #aab1bf;
+      color: #1e293b;
+      border: 1px solid #8792a3;
+      padding: 12px 13px;
+      cursor: pointer;
+      font-size: 14px
+    }
+
+    .action:disabled {
+      opacity: .6;
+      cursor: not-allowed
+    }
+
+    .action:not(:disabled) {
+      background: #fff;
+      color: #0f172a;
+      border-color: #cbd5e1
+    }
+
+    .action:not(:disabled):hover {
+      background: #dbeafe;
+      border-color: #60a5fa
+    }
+
+    .action.chosen {
+      background: #dbeafe;
+      border-color: #2563eb
+    }
+
+    .action.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #166534
+    }
+
+    .action.wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #991b1b
+    }
+
+    .guide {
+      margin-top: 16px;
+      background: #14213d;
+      border: 1px solid var(--line);
+      padding: 12px 15px;
+      color: #e2e8f0
+    }
+
+    .bottom {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+      flex-wrap: wrap
+    }
+
+    button.primary {
+      background: #2563eb;
+      color: #fff;
+      border: 0;
+      padding: 11px 18px;
+      font-weight: bold;
+      cursor: pointer
+    }
+
+    button.secondary {
+      background: #334155;
+      color: white;
+      border: 0;
+      padding: 11px 18px;
+      cursor: pointer
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed
+    }
+
+    .result {
+      background: #14213d;
+      border: 1px solid var(--line);
+      padding: 25px;
+      text-align: center;
+      margin-top: 20px
+    }
+
+    .result h2 {
+      margin-top: 0
+    }
+
+    .hidden {
+      display: none
+    }
+
+    .result strong {
+      font-size: 34px
+    }
+
+    @media(max-width:850px) {
+      body {
+        padding: 12px
+      }
+
+      .layout {
+        grid-template-columns: 1fr
+      }
+
+      .stage {
+        min-height: 420px
+      }
+
+      .desktop {
+        padding: 12px
+      }
+
+      .win-body {
+        padding: 13px
+      }
+    }
+
+    .win-body {
+      padding: 0;
+      min-height: 430px;
+      position: relative
+    }
+
+    .win-head .x {
+      color: #94a3b8
+    }
+
+    .phone .window {
+      width: 310px;
+      border: 9px solid #111827;
+      border-radius: 30px;
+      overflow: hidden
+    }
+
+    .phone .win-head {
+      display: none
+    }
+
+    .bar {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 12px;
+      background: #e2e8f0;
+      font-size: 12px
+    }
+
+    .url {
+      flex: 1;
+      background: #fff;
+      border-radius: 12px;
+      padding: 1px 10px;
+      overflow: hidden;
+      white-space: nowrap
+    }
+
+    .nav {
+      display: flex;
+      gap: 6px;
+      padding: 8px;
+      border-bottom: 1px solid #e2e8f0;
+      flex-wrap: wrap
+    }
+
+    .nav button,
+    .dbtn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #1e293b;
+      border-radius: 6px;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-size: 12px
+    }
+
+    .view {
+      padding: 10px 14px
+    }
+
+    .view h3 {
+      margin: 4px 0 8px;
+      font-size: 15px
+    }
+
+    .it {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      color: #1e293b;
+      border: 0;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 10px 6px;
+      cursor: pointer;
+      font: 13px/1.4 Arial, sans-serif
+    }
+
+    .it:hover {
+      background: #eff6ff
+    }
+
+    .it.marked {
+      background: #dcfce7;
+      color: #166534
+    }
+
+    .it small {
+      display: block;
+      color: #64748b
+    }
+
+    .apps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      padding: 22px 14px
+    }
+
+    .app-i {
+      border: 0;
+      background: none;
+      cursor: pointer;
+      font-size: 12px;
+      color: #1e293b
+    }
+
+    .app-i b {
+      display: block;
+      font-size: 30px;
+      margin-bottom: 4px
+    }
+
+    .toast {
+      margin: 8px 14px;
+      padding: 8px;
+      border-radius: 6px;
+      background: #1e293b;
+      color: #fff;
+      font-size: 12px
+    }
+
+    .toast:empty {
+      display: none
+    }
+
+    button:focus-visible {
+      outline: 3px solid #60a5fa
+    }
+
+    .home-btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background: #fff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      font-weight: bold;
+      font-size: 14px;
+      text-decoration: none
+    }
+
+    .home-btn:hover {
+      background: #e2e8f0;
+      border-color: #94a3b8
+    }
+
+    .home-btn:focus-visible {
+      outline: 3px solid #60a5fa
+    }
+  </style>
 </head>
+
 <body>
-<div class="app">
-<header class="top"><div><p class="progress" id="progress">KASUS 1 DARI 5</p><h1>Pretest Investigasi Keamanan Siber</h1></div><div class="score hidden">SKOR: <span id="score">0</span> / 5</div></header>
-<div class="brief" id="brief"><p><b>Mitos:</b> <span id="myth"></span></p><p><b>Situasi:</b> <span id="situation"></span></p></div>
-<section class="layout" id="workspace">
-<div class="stage"><div class="stage-head"><b id="device-title">Simulasi Perangkat</b><span>● Sesi simulasi</span></div><div class="desktop"><div class="window"><div class="win-head"><span id="window-title">Pusat Keamanan</span><span>×</span></div><div class="win-body" id="mock-screen"></div></div></div><div class="taskbar"><span>◈ Simulasi perangkat</span><span id="clock">10:15</span></div></div>
-<div class="right">
-<div class="panel"><div class="panel-head"><p class="panel-title">Temuan Bukti</p><span class="count" id="ev-count">0 / 4</span></div><div class="evidence" id="evidence-list"></div></div>
-<div class="panel"><div class="panel-head"><p class="panel-title">Tindakan Penanganan</p></div><p class="note" id="action-note">Temukan seluruh bukti pada simulasi untuk membuka pilihan tindakan.</p><div class="actions" id="action-list"></div><div id="action-feedback" class="note" style="margin-top:10px"></div></div>
-</div>
-</section>
-<div class="guide" id="guide">Periksa informasi pada simulasi, lalu tandai bukti yang kamu temukan.</div>
-<div class="bottom"><button class="primary" id="next" disabled>Kasus Berikutnya</button><a href="{{ url_for('index') }}" class="home-btn">Beranda</a><button class="secondary hidden" id="restart">Ulangi dari Awal</button></div>
-<section class="result hidden" id="result"><h2>Simulasi Selesai</h2><p>Skor akhir kamu:</p><strong id="final-score">0 / 5</strong><p id="result-text"></p><button class="primary" onclick="restart()">Ulangi Simulasi</button></section>
-</div>
-<script>
-const cases=[
-{myth:"Kalau password sudah rumit, akun lain tetap aman meskipun menggunakan password yang sama.",situation:"Database sebuah situs e-commerce bocor. Anda mengetahui bahwa password yang digunakan di situs tersebut juga dipakai untuk akun email kerja.",device:"Aktivitas Akun",title:"Peringatan Keamanan Akun",screen:`<span class="tag">PERINGATAN KEAMANAN</span><h2>Aktivitas masuk tidak biasa</h2><div class="win-row"><span>Situs e-commerce</span><b>Data pengguna bocor</b></div><div class="win-row"><span>Password akun</span><b>Digunakan ulang</b></div><div class="win-row"><span>Email kerja</span><b>Password sama</b></div><div class="win-row"><span>MFA</span><b>Belum aktif</b></div><div class="win-alert">Kredensial yang bocor dari satu layanan berisiko dicoba pada layanan lain.</div>`,inspect:[{label:'Pusat notifikasi akun',detail:'Laporan keamanan: database pengguna situs e-commerce tercatat mengalami kebocoran.'},{label:'Pengelola kata sandi',detail:'Pemeriksaan menunjukkan kata sandi akun e-commerce sama dengan kata sandi email kerja.'},{label:'Pengaturan keamanan email',detail:'Autentikasi multifaktor (MFA) untuk email kerja belum diaktifkan.'},{label:'Detail kekuatan kata sandi',detail:'Kata sandi panjang tetap berisiko jika digunakan ulang pada beberapa layanan.'}],evidence:["Database pengguna situs e-commerce dilaporkan bocor","Password yang sama digunakan pada akun email kerja","Akun email kerja belum mengaktifkan MFA","Password yang panjang tidak menghilangkan risiko penggunaan ulang"],actions:["Mengganti password email kerja dengan password unik dan mengaktifkan MFA","Menggunakan password yang sama karena sudah 14 karakter","Mengabaikan kebocoran karena antivirus aktif","Menghapus akun e-commerce dan tetap memakai password lama"],correct:0,explain:"Gunakan password yang unik untuk setiap akun dan aktifkan MFA."},
-{myth:"Kode QR yang tercetak pada brosur restoran pasti aman.",situation:"Kode QR promo mengarahkan Anda ke unduhan APK dari luar toko aplikasi resmi. Aplikasi meminta akses SMS dan daftar kontak.",device:"Ponsel — Pemeriksaan Aplikasi",title:"Instalasi PromoResto.apk",screen:`<span class="tag">SUMBER TIDAK DIKENAL</span><h2>PromoResto.apk</h2><div class="win-row"><span>Sumber unduhan</span><b>Di luar toko resmi</b></div><div class="win-row"><span>Izin diminta</span><b>SMS</b></div><div class="win-row"><span>Izin diminta</span><b>Daftar kontak</b></div><div class="win-row"><span>Tujuan aplikasi</span><b>Promo restoran</b></div><div class="win-alert">Izin yang diminta tidak tampak relevan dengan fungsi aplikasi promo.</div>`,inspect:[{label:'Riwayat pemindaian QR',detail:'Kode QR membuka alamat unduhan file PromoResto.apk dari situs di luar toko aplikasi resmi.'},{label:'Detail aplikasi',detail:'Berkas yang diunduh memiliki nama PromoResto.apk dan berupa file instalasi Android.'},{label:'Izin aplikasi',detail:'Aplikasi meminta akses membaca SMS.'},{label:'Izin tambahan',detail:'Aplikasi juga meminta akses ke daftar kontak.'}],evidence:["File APK diunduh di luar toko aplikasi resmi","Aplikasi meminta izin membaca SMS","Aplikasi meminta akses daftar kontak","Kode QR mengarahkan ke tautan unduhan aplikasi"],actions:["Membatalkan pemasangan dan menghapus file APK tersebut","Memasang aplikasi karena brosurnya berada di restoran resmi","Memasang aplikasi lalu mencabut izin setelah digunakan","Tetap memasang jika antivirus tidak mendeteksi ancaman"],correct:0,explain:"Batalkan pemasangan dan hapus file. QR code dapat dimanipulasi dan hasil pemindaian tidak menjamin tautan aman."},
-{myth:"Antivirus terbaru otomatis menutup semua celah keamanan pada browser.",situation:"Terdapat laporan zero-day pada browser yang sedang aktif dieksploitasi. Antivirus aktif dan terbaru, tetapi browser belum diperbarui selama dua bulan.",device:"Laptop — Pembaruan Browser",title:"Status Pembaruan Sistem",screen:`<span class="tag">PEMBARUAN KEAMANAN TERSEDIA</span><h2>Browser versi lama</h2><div class="win-row"><span>Status antivirus</span><b style="color:#15803d">Aktif dan terbaru</b></div><div class="win-row"><span>Pembaruan browser</span><b style="color:#b91c1c">Tertunda 2 bulan</b></div><div class="win-row"><span>Status celah</span><b style="color:#b91c1c">Aktif dieksploitasi</b></div><div class="win-alert">Pembaruan browser berisi perbaikan celah keamanan yang dilaporkan.</div>`,inspect:[{label:'Pusat berita keamanan',detail:'Ada laporan celah zero-day pada browser yang sedang aktif dimanfaatkan.'},{label:'Detail ancaman',detail:'Status laporan menyatakan celah keamanan sedang dieksploitasi secara aktif.'},{label:'Status perlindungan',detail:'Antivirus terpasang, aktif, dan basis datanya sudah terbaru.'},{label:'Pembaruan browser',detail:'Browser belum diperbarui selama dua bulan.'}],evidence:["Ada laporan celah zero-day pada browser","Celah tersebut sedang aktif dimanfaatkan","Antivirus berstatus aktif dan up-to-date","Browser belum diperbarui selama dua bulan"],actions:["Memperbarui browser ke versi terbaru lalu me-restart aplikasi","Membiarkan browser karena antivirus sudah terbaru","Memasang dua antivirus tambahan sebagai pengganti update","Tetap menggunakan browser lama dan menghindari situs mencurigakan"],correct:0,explain:"Segera perbarui browser ke versi terbaru dan restart aplikasi agar perbaikan diterapkan."},
-{myth:"Penelepon yang mengetahui nama lengkap dan mengaku dari bank boleh menerima kode OTP.",situation:"Saat menggunakan Wi-Fi publik di bandara, penelepon tak dikenal mengaku dari bank dan meminta OTP yang baru masuk melalui SMS.",device:"Ponsel — Panggilan Masuk",title:"Panggilan Verifikasi Bank",screen:`<span class="tag">PANGGILAN MASUK — NOMOR TAK DIKENAL</span><h2>Pengakuan dari pihak bank</h2><div class="win-row"><span>Identitas penelepon</span><b>Belum terverifikasi</b></div><div class="win-row"><span>Informasi yang disebut</span><b>Nama lengkap Anda</b></div><div class="win-row"><span>Permintaan</span><b>Kode OTP SMS</b></div><div class="win-row"><span>Koneksi perangkat</span><b>Wi-Fi publik</b></div><div class="win-alert">Kode OTP bersifat rahasia. Jangan membagikannya kepada siapa pun.</div>`,inspect:[{label:'Riwayat panggilan',detail:'Panggilan masuk berasal dari nomor yang tidak dikenal.'},{label:'Isi pesan SMS',detail:'SMS terbaru berisi kode OTP untuk verifikasi transaksi.'},{label:'Status jaringan',detail:'Ponsel sedang tersambung ke Wi-Fi publik bandara.'},{label:'Detail verifikasi penelepon',detail:'Identitas penelepon belum diverifikasi melalui kanal resmi bank.'}],evidence:["Panggilan berasal dari nomor tak dikenal","Penelepon meminta kode OTP melalui SMS","Anda sedang terhubung ke Wi-Fi publik","Identitas penelepon belum diverifikasi melalui kanal resmi"],actions:["Menutup telepon, tidak memberikan OTP, memutus Wi-Fi publik, lalu menghubungi call center resmi melalui jaringan seluler","Membacakan OTP karena penelepon mengetahui nama lengkap","Mengecek mobile banking melalui Wi-Fi bandara saat itu juga","Meminta surat tugas melalui email lalu memberikan OTP"],correct:0,explain:"Jangan berikan OTP. Hubungi bank melalui nomor atau kanal resmi menggunakan jaringan pribadi."},
-{myth:"Mode Incognito dan backup yang tersambung selalu melindungi file dari ransomware.",situation:"Lampiran email palsu dibuka di laptop kantor. Dokumen kerja dan folder cloud yang tersinkronisasi mulai terenkripsi.",device:"Laptop Kantor — Peringatan Ransomware",title:"Peringatan Keamanan File",screen:`<span class="tag">PERINGATAN — FILE TERENKRIPSI</span><h2>Aktivitas file tidak normal</h2><div class="win-row"><span>Dokumen kerja</span><b style="color:#b91c1c">Terenkripsi</b></div><div class="win-row"><span>Folder cloud tersinkron</span><b style="color:#b91c1c">Terdampak</b></div><div class="win-row"><span>Sumber kejadian</span><b>Lampiran email palsu</b></div><div class="win-row"><span>Mode browser</span><b>Incognito</b></div><div class="win-alert">Perangkat perlu diisolasi dan dilaporkan kepada tim IT sebelum proses pemulihan.</div>`,inspect:[{label:'Kotak masuk email',detail:'Lampiran dari email mencurigakan telah dibuka sebelum kejadian.'},{label:'Folder dokumen kerja',detail:'Sejumlah dokumen kerja menunjukkan status terenkripsi dan tidak dapat dibuka.'},{label:'Folder cloud tersinkron',detail:'Folder cloud yang tersinkronisasi di laptop juga terdampak.'},{label:'Informasi perangkat',detail:'Perangkat adalah laptop kantor yang harus dilaporkan kepada tim IT.'}],evidence:["Lampiran email palsu telah dibuka","Dokumen kerja mengalami enkripsi","Folder cloud yang tersinkronisasi ikut terdampak","Perangkat merupakan laptop kantor dan perlu dilaporkan ke tim IT"],actions:["Memutus koneksi internet, melapor ke tim IT, lalu memulihkan dari Version History atau backup offline setelah perangkat dibersihkan","Memformat ulang laptop tanpa melapor ke tim IT","Membayar tebusan agar file kembali normal","Mencolokkan flashdisk backup pribadi ke laptop yang terdampak"],correct:0,explain:"Putuskan koneksi jaringan, laporkan ke tim IT, dan lakukan pemulihan dari sumber backup yang aman setelah perangkat ditangani."}
-];
-let index=0,score=0,found=new Set(),answered=false;
-const $=id=>document.getElementById(id);
-function render(){
- const c=cases[index];found=new Set();answered=false;
- $("progress").textContent=`KASUS ${index+1} DARI ${cases.length}`;$("score").textContent=score;
- $("myth").textContent=c.myth;$("situation").textContent=c.situation;
- $("device-title").textContent=c.device;$("window-title").textContent=c.title;
- $("ev-count").textContent=`0 / ${c.evidence.length}`;$("evidence-list").innerHTML="";
- c.evidence.forEach((ev,i)=>{
-   const row=document.createElement("div");row.className="ev";row.id=`evidence-status-${i}`;
-   row.innerHTML=`<span class="status-mark">□</span><span>Bukti ${i+1}: belum ditemukan</span>`;
-   $("evidence-list").append(row);
- });
- device=devices[index];trail=[];current="home";
- document.querySelector(".desktop").className="desktop "+(device.type==="phone"?"phone":"");
- draw();
- $("action-list").innerHTML="";
- const order=c.actions.map((_,i)=>i);
- for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
- order.forEach(i=>{const b=document.createElement("button");b.className="action";b.textContent=c.actions[i];b.dataset.i=i;b.disabled=true;b.addEventListener("click",()=>chooseAction(i,b));$("action-list").append(b)});
- $("action-note").textContent="Temukan seluruh bukti di perangkat untuk membuka pilihan tindakan.";
- $("action-feedback").textContent="";
- $("guide").textContent=device.hint+" Ketuk informasi yang menurutmu merupakan bukti.";
- $("next").disabled=true;$("next").textContent=index===cases.length-1?"Kirim Pretest":"Kasus Berikutnya";
-}
-// ev(nomor bukti, judul, keterangan); nomor -1 = informasi biasa
-const ev=(n,t,d="")=>`<button type="button" class="it" data-ev="${n}">${t}<small>${d}</small></button>`;
-const go=(to,t,cls="dbtn")=>`<button type="button" class="${cls}" data-go="${to}">${t}</button>`;
-const app=(to,icon,name)=>go(to,`<b>${icon}</b>${name}`,"app-i");
-const nav=list=>`<div class="nav">${list.map(x=>go(x[0],x[1])).join("")}</div>`;
-const view=(title,body)=>`<div class="view"><h3>${title}</h3>${body}</div>`;
-const devices=[
-{type:"web",hint:"Kamu di browser laptop. Buka email, pengelola kata sandi, dan keamanan akun.",url:"akun.kantor.example",
- top:nav([["home","✉ Kotak masuk"],["vault","🔑 Kata sandi"],["sec","🛡 Keamanan email"]]),
- s:{home:view("Kotak masuk",go("breach","📩 TokoKita: pemberitahuan penting","it")+ev(-1,"📩 Jadwal rapat mingguan","Dari: Admin kantor")+ev(-1,"📩 Buletin promo","Diskon akhir tahun")),
- breach:view("Pemberitahuan TokoKita",ev(0,"Database pengguna kami mengalami kebocoran.","Email dan password pelanggan mungkin terdampak.")+ev(-1,"Salam,","Tim TokoKita")),
- vault:view("Pengelola kata sandi",go("pw","TokoKita ••••••••••••••  Lihat","it")+go("pw","Email kerja ••••••••••••••  Lihat","it")+go("check","Jalankan pemeriksaan kata sandi")),
- pw:view("Kata sandi tersimpan",ev(1,"TokoKita: Mawar#Biru2024!<br>Email kerja: Mawar#Biru2024!","Terakhir diubah 1 tahun lalu")),
- check:view("Hasil pemeriksaan",ev(-1,"Panjang: 14 karakter","Huruf, angka, dan simbol")+ev(3,"⚠ Kuat, tetapi tetap berisiko","Dipakai di 2 layanan, salah satunya bocor")),
- sec:view("Keamanan email kerja",ev(-1,"Nomor pemulihan","Sudah ditambahkan")+ev(2,"Verifikasi 2 langkah (MFA)","NONAKTIF"))}},
-{type:"phone",hint:"Kamu memegang ponsel Android. Pindai QR di brosur, lalu periksa unduhan dan izin aplikasi.",
- s:{home:`<div class="apps">${app("cam","📷","Pindai QR")}${app("dl","📁","Unduhan")}${app("set","⚙️","Pengaturan")}</div>`,
- cam:view("Kamera",`<p style="text-align:center;font-size:70px;margin:10px">▦</p>${go("scan","Pindai kode pada brosur")}`),
- scan:view("Hasil pindai",ev(3,"Tautan unduhan aplikasi","http://promo-resto.example/get/PromoResto.apk")),
- dl:view("Unduhan",go("file","📦 PromoResto.apk","it")+ev(-1,"🖼 menu-makan.jpg","240 KB")),
- file:view("Detail berkas",ev(-1,"PromoResto.apk","8,2 MB")+ev(0,"Sumber unduhan","Situs web, bukan toko aplikasi resmi")+go("ins","Pasang")),
- ins:view("Pasang PromoResto?",`<p>Aplikasi ini meminta akses:</p>`+ev(-1,"🌐 Internet")+ev(1,"💬 Membaca SMS")+ev(2,"👥 Daftar kontak")),
- set:view("Pengaturan",ev(-1,"🔋 Baterai","76%")+go("ins","📦 Izin PromoResto","it"))}},
-{type:"web",hint:"Kamu di browser laptop. Cari berita keamanan, buka antivirus, dan cek menu ⋮ browser.",url:"berita-siber.example",
- top:nav([["home","📰 Berita"],["av","🛡 Antivirus"],["menu","⋮ Menu"]]),
- s:{home:view("Berita hari ini",go("news","Peringatan untuk pengguna browser","it")+ev(-1,"Tips merawat baterai laptop")),
- news:view("Peringatan keamanan",ev(0,"Ditemukan celah zero-day pada browser Anda.","Vendor telah merilis perbaikan.")+ev(1,"Status: sedang aktif dieksploitasi","Penyerang sudah memanfaatkannya.")),
- av:view("Antivirus",ev(2,"✅ Aktif dan terbaru","Basis data diperbarui hari ini")+ev(-1,"Pemindaian terakhir","Tidak ada ancaman")),
- menu:view("Menu",go("about","Tentang browser","it")+go("hist","Riwayat","it")),
- hist:view("Riwayat",ev(-1,"berita-siber.example","Hari ini")),
- about:view("Tentang browser",ev(3,"Pembaruan tertunda","Terakhir diperbarui 2 bulan lalu")+ev(-1,"Mesin pencari","Bawaan"))}},
-{type:"phone",hint:"Ada panggilan masuk. Jawab, dengarkan, lalu periksa log panggilan, Wi-Fi, dan kontak. Jangan bagikan OTP.",
- s:{home:view("📞 Panggilan masuk…",`<p>+62 8xx-0000-1234</p>`+go("call","Jawab")+" "+go("apps","Ke layar utama")),
- call:view("Sedang berbicara",`<p>“Selamat siang, Bapak/Ibu. Kami dari bank.”</p>`+ev(1,"“Mohon bacakan kode OTP yang baru masuk.”")+ev(-1,"“Nama lengkap Anda sudah kami catat.”")+go("apps","Tutup telepon")),
- apps:`<div class="apps">${app("log","📞","Telepon")}${app("sms","💬","Pesan")}${app("wifi","📶","Wi-Fi")}${app("con","👤","Kontak")}${app("home","↩️","Putar ulang panggilan")}</div>`,
- log:view("Log panggilan",ev(0,"+62 8xx-0000-1234","Nomor tidak ada di kontak")+ev(-1,"Ibu","Kemarin")),
- sms:view("Pesan",ev(-1,"BANK: Kode OTP 482-XXX","Jangan berikan kepada siapa pun.")+ev(-1,"Operator","Sisa kuota 4 GB")),
- wifi:view("Wi-Fi",ev(2,"Terhubung: Airport_Free_WiFi","Jaringan publik, terbuka")+ev(-1,"Data seluler","Tersedia")),
- con:view("Kontak",ev(3,"Call center resmi bank (tersimpan)","Nomornya berbeda. Penelepon belum diverifikasi lewat kanal resmi.")+ev(-1,"Kantor"))}},
-{type:"desk",hint:"Kamu di desktop laptop kantor. Buka ikon aplikasi satu per satu.",
- s:{home:`<div class="apps">${app("mail","📧","Email")}${app("docs","📁","Dokumen")}${app("cloud","☁️","Cloud Drive")}${app("pc","💻","PC Ini")}${app("inc","🕶","Incognito")}</div>`,
- mail:view("Email",go("bad","Tagihan mendesak!.zip","it")+ev(-1,"Undangan rapat","Dari: HRD")),
- bad:view("Tagihan mendesak",ev(0,"📎 invoice.pdf.exe — sudah dibuka","Pengirim: finance@kant0r-pembayaran.example")),
- docs:view("Dokumen",ev(1,"🔒 Laporan.xlsx.locked<br>🔒 Kontrak.docx.locked","Tidak dapat dibuka")+ev(-1,"BACA_SAYA.txt","Permintaan tebusan")),
- cloud:view("Cloud Drive",ev(2,"🔄 Sinkronisasi: 46 file terenkripsi terunggah","Folder cloud ikut terdampak")+ev(-1,"Penyimpanan","12 GB terpakai")),
- pc:view("Informasi perangkat",ev(3,"Aset milik kantor: LT-KANTOR-07","Insiden wajib dilaporkan ke tim IT")+ev(-1,"RAM","8 GB")),
- inc:view("Jendela Incognito",ev(-1,"Riwayat tidak disimpan","Mode ini tidak memindai atau memblokir file."))}}
-];
-let device,current,trail;
-function draw(){
- const phone=device.type==="phone",c=cases[index];
- const head=phone?`<div class="bar"><span>10:15</span><span>${index===3?"📶 Airport_Free_WiFi":"📶 4G"} 🔋</span></div>`:device.type==="web"?`<div class="bar"><span>‹ ›</span><span class="url">🔒 ${device.url}</span></div>`:"";
- $("mock-screen").innerHTML=head+(device.top||"")+(current!=="home"?`<div class="nav"><button type="button" data-back>‹ Kembali</button>${phone?go("apps" in device.s?"apps":"home","⌂ Beranda"):""}</div>`:"")+device.s[current]+`<div class="toast" role="status"></div>`;
- const box=$("mock-screen");
- box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{trail.push(current);current=b.dataset.go;draw()});
- const back=box.querySelector("[data-back]");if(back)back.onclick=()=>{current=trail.pop()||"home";draw()};
- box.querySelectorAll("[data-ev]").forEach(b=>{const n=Number(b.dataset.ev);if(found.has(n))b.classList.add("marked");
-  b.onclick=()=>{const t=box.querySelector(".toast");
-   if(n<0){t.textContent="Ini bukan bukti penting. Cari yang lain.";return}
-   b.classList.add("marked");
-   if(found.has(n)){t.textContent="Bukti ini sudah dicatat.";return}
-   found.add(n);const row=$(`evidence-status-${n}`);row.classList.add("found");row.querySelector(".status-mark").textContent="✓";row.querySelector("span:last-child").textContent=c.evidence[n];
-   t.textContent="✓ Bukti dicatat";updateEvidence();
-  };
- });
-}
-function updateEvidence(){
- const c=cases[index];$("ev-count").textContent=`${found.size} / ${c.evidence.length}`;
- if(found.size===c.evidence.length){
-   document.querySelectorAll(".action").forEach(b=>b.disabled=false);
-   $("action-note").textContent="Semua bukti sudah ditemukan melalui interaksi perangkat. Pilih tindakan penanganan yang paling tepat.";
-   $("guide").textContent="Semua bukti berhasil dikumpulkan. Sekarang pilih tindakan penanganan.";
- }
-}
-function chooseAction(i,button){if(answered)return;answered=true;document.querySelectorAll(".action").forEach(b=>b.disabled=true);button.classList.add("chosen");if(i===cases[index].correct)score++;$("action-feedback").textContent="Jawaban tersimpan.";$("guide").textContent="Lanjutkan ke tahap berikutnya.";$("next").disabled=false;}
-$("next").addEventListener("click",()=>{if(index<cases.length-1){index++;render()}else showResult()});
-function showResult(){$("next").disabled=true;$("skor").value=score;$("kirim").submit()}
-function restart(){index=0;score=0;$("workspace").classList.remove("hidden");$("brief").classList.remove("hidden");$("guide").classList.remove("hidden");$("next").classList.remove("hidden");$("result").classList.add("hidden");render()}
-$("restart").addEventListener("click",restart);render();
-</script>
-<form id="kirim" method="post" action="{{ url_for('pretest') }}"><input type="hidden" name="skor" id="skor"></form>
-</body></html>
+  <div class="app">
+    <header class="top">
+      <div>
+        <p class="progress" id="progress">KASUS 1 DARI 5</p>
+        <h1>Pretest Investigasi Keamanan Siber</h1>
+      </div>
+      <div class="score hidden">SKOR: <span id="score">0</span> / 5</div>
+    </header>
+    <div class="brief" id="brief">
+      <p><b>Mitos:</b> <span id="myth"></span></p>
+      <p><b>Situasi:</b> <span id="situation"></span></p>
+    </div>
+    <section class="layout" id="workspace">
+      <div class="stage">
+        <div class="stage-head"><b id="device-title">Simulasi Perangkat</b><span>● Sesi simulasi</span></div>
+        <div class="desktop">
+          <div class="window">
+            <div class="win-head"><span id="window-title">Pusat Keamanan</span><span>×</span></div>
+            <div class="win-body" id="mock-screen"></div>
+          </div>
+        </div>
+        <div class="taskbar"><span>◈ Simulasi perangkat</span><span id="clock">10:15</span></div>
+      </div>
+      <div class="right">
+        <div class="panel">
+          <div class="panel-head">
+            <p class="panel-title">Temuan Bukti</p><span class="count" id="ev-count">0 / 4</span>
+          </div>
+          <div class="evidence" id="evidence-list"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <p class="panel-title">Tindakan Penanganan</p>
+          </div>
+          <p class="note" id="action-note">Temukan seluruh bukti pada simulasi untuk membuka pilihan tindakan.</p>
+          <div class="actions" id="action-list"></div>
+          <div id="action-feedback" class="note" style="margin-top:10px"></div>
+        </div>
+      </div>
+    </section>
+    <div class="guide" id="guide">Periksa informasi pada simulasi, lalu tandai bukti yang kamu temukan.</div>
+    <div class="bottom"><button class="primary" id="next" disabled>Kasus Berikutnya</button><a
+        href="{{ url_for('index') }}" class="home-btn">Beranda</a><button class="secondary hidden" id="restart">Ulangi
+        dari Awal</button></div>
+    <section class="result hidden" id="result">
+      <h2>Simulasi Selesai</h2>
+      <p>Skor akhir kamu:</p><strong id="final-score">0 / 5</strong>
+      <p id="result-text"></p><button class="primary" onclick="restart()">Ulangi Simulasi</button>
+    </section>
+  </div>
+  <script>
+    const cases = [
+      { myth: "Kalau password sudah rumit, akun lain tetap aman meskipun menggunakan password yang sama.", situation: "Database sebuah situs e-commerce bocor. Anda mengetahui bahwa password yang digunakan di situs tersebut juga dipakai untuk akun email kerja.", device: "Aktivitas Akun", title: "Peringatan Keamanan Akun", screen: `<span class="tag">PERINGATAN KEAMANAN</span><h2>Aktivitas masuk tidak biasa</h2><div class="win-row"><span>Situs e-commerce</span><b>Data pengguna bocor</b></div><div class="win-row"><span>Password akun</span><b>Digunakan ulang</b></div><div class="win-row"><span>Email kerja</span><b>Password sama</b></div><div class="win-row"><span>MFA</span><b>Belum aktif</b></div><div class="win-alert">Kredensial yang bocor dari satu layanan berisiko dicoba pada layanan lain.</div>`, inspect: [{ label: 'Pusat notifikasi akun', detail: 'Laporan keamanan: database pengguna situs e-commerce tercatat mengalami kebocoran.' }, { label: 'Pengelola kata sandi', detail: 'Pemeriksaan menunjukkan kata sandi akun e-commerce sama dengan kata sandi email kerja.' }, { label: 'Pengaturan keamanan email', detail: 'Autentikasi multifaktor (MFA) untuk email kerja belum diaktifkan.' }, { label: 'Detail kekuatan kata sandi', detail: 'Kata sandi panjang tetap berisiko jika digunakan ulang pada beberapa layanan.' }], evidence: ["Database pengguna situs e-commerce dilaporkan bocor", "Password yang sama digunakan pada akun email kerja", "Akun email kerja belum mengaktifkan MFA", "Password yang panjang tidak menghilangkan risiko penggunaan ulang"], actions: ["Mengganti password email kerja dengan password unik dan mengaktifkan MFA", "Menggunakan password yang sama karena sudah 14 karakter", "Mengabaikan kebocoran karena antivirus aktif", "Menghapus akun e-commerce dan tetap memakai password lama"], correct: 0, explain: "Gunakan password yang unik untuk setiap akun dan aktifkan MFA." },
+      { myth: "Kode QR yang tercetak pada brosur restoran pasti aman.", situation: "Kode QR promo mengarahkan Anda ke unduhan APK dari luar toko aplikasi resmi. Aplikasi meminta akses SMS dan daftar kontak.", device: "Ponsel — Pemeriksaan Aplikasi", title: "Instalasi PromoResto.apk", screen: `<span class="tag">SUMBER TIDAK DIKENAL</span><h2>PromoResto.apk</h2><div class="win-row"><span>Sumber unduhan</span><b>Di luar toko resmi</b></div><div class="win-row"><span>Izin diminta</span><b>SMS</b></div><div class="win-row"><span>Izin diminta</span><b>Daftar kontak</b></div><div class="win-row"><span>Tujuan aplikasi</span><b>Promo restoran</b></div><div class="win-alert">Izin yang diminta tidak tampak relevan dengan fungsi aplikasi promo.</div>`, inspect: [{ label: 'Riwayat pemindaian QR', detail: 'Kode QR membuka alamat unduhan file PromoResto.apk dari situs di luar toko aplikasi resmi.' }, { label: 'Detail aplikasi', detail: 'Berkas yang diunduh memiliki nama PromoResto.apk dan berupa file instalasi Android.' }, { label: 'Izin aplikasi', detail: 'Aplikasi meminta akses membaca SMS.' }, { label: 'Izin tambahan', detail: 'Aplikasi juga meminta akses ke daftar kontak.' }], evidence: ["File APK diunduh di luar toko aplikasi resmi", "Aplikasi meminta izin membaca SMS", "Aplikasi meminta akses daftar kontak", "Kode QR mengarahkan ke tautan unduhan aplikasi"], actions: ["Membatalkan pemasangan dan menghapus file APK tersebut", "Memasang aplikasi karena brosurnya berada di restoran resmi", "Memasang aplikasi lalu mencabut izin setelah digunakan", "Tetap memasang jika antivirus tidak mendeteksi ancaman"], correct: 0, explain: "Batalkan pemasangan dan hapus file. QR code dapat dimanipulasi dan hasil pemindaian tidak menjamin tautan aman." },
+      { myth: "Antivirus terbaru otomatis menutup semua celah keamanan pada browser.", situation: "Terdapat laporan zero-day pada browser yang sedang aktif dieksploitasi. Antivirus aktif dan terbaru, tetapi browser belum diperbarui selama dua bulan.", device: "Laptop — Pembaruan Browser", title: "Status Pembaruan Sistem", screen: `<span class="tag">PEMBARUAN KEAMANAN TERSEDIA</span><h2>Browser versi lama</h2><div class="win-row"><span>Status antivirus</span><b style="color:#15803d">Aktif dan terbaru</b></div><div class="win-row"><span>Pembaruan browser</span><b style="color:#b91c1c">Tertunda 2 bulan</b></div><div class="win-row"><span>Status celah</span><b style="color:#b91c1c">Aktif dieksploitasi</b></div><div class="win-alert">Pembaruan browser berisi perbaikan celah keamanan yang dilaporkan.</div>`, inspect: [{ label: 'Pusat berita keamanan', detail: 'Ada laporan celah zero-day pada browser yang sedang aktif dimanfaatkan.' }, { label: 'Detail ancaman', detail: 'Status laporan menyatakan celah keamanan sedang dieksploitasi secara aktif.' }, { label: 'Status perlindungan', detail: 'Antivirus terpasang, aktif, dan basis datanya sudah terbaru.' }, { label: 'Pembaruan browser', detail: 'Browser belum diperbarui selama dua bulan.' }], evidence: ["Ada laporan celah zero-day pada browser", "Celah tersebut sedang aktif dimanfaatkan", "Antivirus berstatus aktif dan up-to-date", "Browser belum diperbarui selama dua bulan"], actions: ["Memperbarui browser ke versi terbaru lalu me-restart aplikasi", "Membiarkan browser karena antivirus sudah terbaru", "Memasang dua antivirus tambahan sebagai pengganti update", "Tetap menggunakan browser lama dan menghindari situs mencurigakan"], correct: 0, explain: "Segera perbarui browser ke versi terbaru dan restart aplikasi agar perbaikan diterapkan." },
+      { myth: "Penelepon yang mengetahui nama lengkap dan mengaku dari bank boleh menerima kode OTP.", situation: "Saat menggunakan Wi-Fi publik di bandara, penelepon tak dikenal mengaku dari bank dan meminta OTP yang baru masuk melalui SMS.", device: "Ponsel — Panggilan Masuk", title: "Panggilan Verifikasi Bank", screen: `<span class="tag">PANGGILAN MASUK — NOMOR TAK DIKENAL</span><h2>Pengakuan dari pihak bank</h2><div class="win-row"><span>Identitas penelepon</span><b>Belum terverifikasi</b></div><div class="win-row"><span>Informasi yang disebut</span><b>Nama lengkap Anda</b></div><div class="win-row"><span>Permintaan</span><b>Kode OTP SMS</b></div><div class="win-row"><span>Koneksi perangkat</span><b>Wi-Fi publik</b></div><div class="win-alert">Kode OTP bersifat rahasia. Jangan membagikannya kepada siapa pun.</div>`, inspect: [{ label: 'Riwayat panggilan', detail: 'Panggilan masuk berasal dari nomor yang tidak dikenal.' }, { label: 'Isi pesan SMS', detail: 'SMS terbaru berisi kode OTP untuk verifikasi transaksi.' }, { label: 'Status jaringan', detail: 'Ponsel sedang tersambung ke Wi-Fi publik bandara.' }, { label: 'Detail verifikasi penelepon', detail: 'Identitas penelepon belum diverifikasi melalui kanal resmi bank.' }], evidence: ["Panggilan berasal dari nomor tak dikenal", "Penelepon meminta kode OTP melalui SMS", "Anda sedang terhubung ke Wi-Fi publik", "Identitas penelepon belum diverifikasi melalui kanal resmi"], actions: ["Menutup telepon, tidak memberikan OTP, memutus Wi-Fi publik, lalu menghubungi call center resmi melalui jaringan seluler", "Membacakan OTP karena penelepon mengetahui nama lengkap", "Mengecek mobile banking melalui Wi-Fi bandara saat itu juga", "Meminta surat tugas melalui email lalu memberikan OTP"], correct: 0, explain: "Jangan berikan OTP. Hubungi bank melalui nomor atau kanal resmi menggunakan jaringan pribadi." },
+      { myth: "Mode Incognito dan backup yang tersambung selalu melindungi file dari ransomware.", situation: "Lampiran email palsu dibuka di laptop kantor. Dokumen kerja dan folder cloud yang tersinkronisasi mulai terenkripsi.", device: "Laptop Kantor — Peringatan Ransomware", title: "Peringatan Keamanan File", screen: `<span class="tag">PERINGATAN — FILE TERENKRIPSI</span><h2>Aktivitas file tidak normal</h2><div class="win-row"><span>Dokumen kerja</span><b style="color:#b91c1c">Terenkripsi</b></div><div class="win-row"><span>Folder cloud tersinkron</span><b style="color:#b91c1c">Terdampak</b></div><div class="win-row"><span>Sumber kejadian</span><b>Lampiran email palsu</b></div><div class="win-row"><span>Mode browser</span><b>Incognito</b></div><div class="win-alert">Perangkat perlu diisolasi dan dilaporkan kepada tim IT sebelum proses pemulihan.</div>`, inspect: [{ label: 'Kotak masuk email', detail: 'Lampiran dari email mencurigakan telah dibuka sebelum kejadian.' }, { label: 'Folder dokumen kerja', detail: 'Sejumlah dokumen kerja menunjukkan status terenkripsi dan tidak dapat dibuka.' }, { label: 'Folder cloud tersinkron', detail: 'Folder cloud yang tersinkronisasi di laptop juga terdampak.' }, { label: 'Informasi perangkat', detail: 'Perangkat adalah laptop kantor yang harus dilaporkan kepada tim IT.' }], evidence: ["Lampiran email palsu telah dibuka", "Dokumen kerja mengalami enkripsi", "Folder cloud yang tersinkronisasi ikut terdampak", "Perangkat merupakan laptop kantor dan perlu dilaporkan ke tim IT"], actions: ["Memutus koneksi internet, melapor ke tim IT, lalu memulihkan dari Version History atau backup offline setelah perangkat dibersihkan", "Memformat ulang laptop tanpa melapor ke tim IT", "Membayar tebusan agar file kembali normal", "Mencolokkan flashdisk backup pribadi ke laptop yang terdampak"], correct: 0, explain: "Putuskan koneksi jaringan, laporkan ke tim IT, dan lakukan pemulihan dari sumber backup yang aman setelah perangkat ditangani." }
+    ];
+    let index = 0, score = 0, found = new Set(), answered = false;
+    const $ = id => document.getElementById(id);
+    function render() {
+      const c = cases[index]; found = new Set(); answered = false;
+      $("progress").textContent = `KASUS ${index + 1} DARI ${cases.length}`; $("score").textContent = score;
+      $("myth").textContent = c.myth; $("situation").textContent = c.situation;
+      $("device-title").textContent = c.device; $("window-title").textContent = c.title;
+      $("ev-count").textContent = `0 / ${c.evidence.length}`; $("evidence-list").innerHTML = "";
+      c.evidence.forEach((ev, i) => {
+        const row = document.createElement("div"); row.className = "ev"; row.id = `evidence-status-${i}`;
+        row.innerHTML = `<span class="status-mark">□</span><span>Bukti ${i + 1}: belum ditemukan</span>`;
+        $("evidence-list").append(row);
+      });
+      device = devices[index]; trail = []; current = "home";
+      document.querySelector(".desktop").className = "desktop " + (device.type === "phone" ? "phone" : "");
+      draw();
+      $("action-list").innerHTML = "";
+      const order = c.actions.map((_, i) => i);
+      for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[order[i], order[j]] = [order[j], order[i]] }
+      order.forEach(i => { const b = document.createElement("button"); b.className = "action"; b.textContent = c.actions[i]; b.dataset.i = i; b.disabled = true; b.addEventListener("click", () => chooseAction(i, b)); $("action-list").append(b) });
+      $("action-note").textContent = "Temukan seluruh bukti di perangkat untuk membuka pilihan tindakan.";
+      $("action-feedback").textContent = "";
+      $("guide").textContent = device.hint + " Ketuk informasi yang menurutmu merupakan bukti.";
+      $("next").disabled = true; $("next").textContent = index === cases.length - 1 ? "Kirim Pretest" : "Kasus Berikutnya";
+    }
+    // ev(nomor bukti, judul, keterangan); nomor -1 = informasi biasa
+    const ev = (n, t, d = "") => `<button type="button" class="it" data-ev="${n}">${t}<small>${d}</small></button>`;
+    const go = (to, t, cls = "dbtn") => `<button type="button" class="${cls}" data-go="${to}">${t}</button>`;
+    const app = (to, icon, name) => go(to, `<b>${icon}</b>${name}`, "app-i");
+    const nav = list => `<div class="nav">${list.map(x => go(x[0], x[1])).join("")}</div>`;
+    const view = (title, body) => `<div class="view"><h3>${title}</h3>${body}</div>`;
+    const devices = [
+      {
+        type: "web", hint: "Kamu di browser laptop. Buka email, pengelola kata sandi, dan keamanan akun.", url: "akun.kantor.example",
+        top: nav([["home", "✉ Kotak masuk"], ["vault", "🔑 Kata sandi"], ["sec", "🛡 Keamanan email"]]),
+        s: {
+          home: view("Kotak masuk", go("breach", "📩 TokoKita: pemberitahuan penting", "it") + ev(-1, "📩 Jadwal rapat mingguan", "Dari: Admin kantor") + ev(-1, "📩 Buletin promo", "Diskon akhir tahun")),
+          breach: view("Pemberitahuan TokoKita", ev(0, "Database pengguna kami mengalami kebocoran.", "Email dan password pelanggan mungkin terdampak.") + ev(-1, "Salam,", "Tim TokoKita")),
+          vault: view("Pengelola kata sandi", go("pw", "TokoKita ••••••••••••••  Lihat", "it") + go("pw", "Email kerja ••••••••••••••  Lihat", "it") + go("check", "Jalankan pemeriksaan kata sandi")),
+          pw: view("Kata sandi tersimpan", ev(1, "TokoKita: Mawar#Biru2024!<br>Email kerja: Mawar#Biru2024!", "Terakhir diubah 1 tahun lalu")),
+          check: view("Hasil pemeriksaan", ev(-1, "Panjang: 14 karakter", "Huruf, angka, dan simbol") + ev(3, "⚠ Kuat, tetapi tetap berisiko", "Dipakai di 2 layanan, salah satunya bocor")),
+          sec: view("Keamanan email kerja", ev(-1, "Nomor pemulihan", "Sudah ditambahkan") + ev(2, "Verifikasi 2 langkah (MFA)", "NONAKTIF"))
+        }
+      },
+      {
+        type: "phone", hint: "Kamu memegang ponsel Android. Pindai QR di brosur, lalu periksa unduhan dan izin aplikasi.",
+        s: {
+          home: `<div class="apps">${app("cam", "📷", "Pindai QR")}${app("dl", "📁", "Unduhan")}${app("set", "⚙️", "Pengaturan")}</div>`,
+          cam: view("Kamera", `<p style="text-align:center;font-size:70px;margin:10px">▦</p>${go("scan", "Pindai kode pada brosur")}`),
+          scan: view("Hasil pindai", ev(3, "Tautan unduhan aplikasi", "http://promo-resto.example/get/PromoResto.apk")),
+          dl: view("Unduhan", go("file", "📦 PromoResto.apk", "it") + ev(-1, "🖼 menu-makan.jpg", "240 KB")),
+          file: view("Detail berkas", ev(-1, "PromoResto.apk", "8,2 MB") + ev(0, "Sumber unduhan", "Situs web, bukan toko aplikasi resmi") + go("ins", "Pasang")),
+          ins: view("Pasang PromoResto?", `<p>Aplikasi ini meminta akses:</p>` + ev(-1, "🌐 Internet") + ev(1, "💬 Membaca SMS") + ev(2, "👥 Daftar kontak")),
+          set: view("Pengaturan", ev(-1, "🔋 Baterai", "76%") + go("ins", "📦 Izin PromoResto", "it"))
+        }
+      },
+      {
+        type: "web", hint: "Kamu di browser laptop. Cari berita keamanan, buka antivirus, dan cek menu ⋮ browser.", url: "berita-siber.example",
+        top: nav([["home", "📰 Berita"], ["av", "🛡 Antivirus"], ["menu", "⋮ Menu"]]),
+        s: {
+          home: view("Berita hari ini", go("news", "Peringatan untuk pengguna browser", "it") + ev(-1, "Tips merawat baterai laptop")),
+          news: view("Peringatan keamanan", ev(0, "Ditemukan celah zero-day pada browser Anda.", "Vendor telah merilis perbaikan.") + ev(1, "Status: sedang aktif dieksploitasi", "Penyerang sudah memanfaatkannya.")),
+          av: view("Antivirus", ev(2, "✅ Aktif dan terbaru", "Basis data diperbarui hari ini") + ev(-1, "Pemindaian terakhir", "Tidak ada ancaman")),
+          menu: view("Menu", go("about", "Tentang browser", "it") + go("hist", "Riwayat", "it")),
+          hist: view("Riwayat", ev(-1, "berita-siber.example", "Hari ini")),
+          about: view("Tentang browser", ev(3, "Pembaruan tertunda", "Terakhir diperbarui 2 bulan lalu") + ev(-1, "Mesin pencari", "Bawaan"))
+        }
+      },
+      {
+        type: "phone", hint: "Ada panggilan masuk. Jawab, dengarkan, lalu periksa log panggilan, Wi-Fi, dan kontak. Jangan bagikan OTP.",
+        s: {
+          home: view("📞 Panggilan masuk…", `<p>+62 8xx-0000-1234</p>` + go("call", "Jawab") + " " + go("apps", "Ke layar utama")),
+          call: view("Sedang berbicara", `<p>“Selamat siang, Bapak/Ibu. Kami dari bank.”</p>` + ev(1, "“Mohon bacakan kode OTP yang baru masuk.”") + ev(-1, "“Nama lengkap Anda sudah kami catat.”") + go("apps", "Tutup telepon")),
+          apps: `<div class="apps">${app("log", "📞", "Telepon")}${app("sms", "💬", "Pesan")}${app("wifi", "📶", "Wi-Fi")}${app("con", "👤", "Kontak")}${app("home", "↩️", "Putar ulang panggilan")}</div>`,
+          log: view("Log panggilan", ev(0, "+62 8xx-0000-1234", "Nomor tidak ada di kontak") + ev(-1, "Ibu", "Kemarin")),
+          sms: view("Pesan", ev(-1, "BANK: Kode OTP 482-XXX", "Jangan berikan kepada siapa pun.") + ev(-1, "Operator", "Sisa kuota 4 GB")),
+          wifi: view("Wi-Fi", ev(2, "Terhubung: Airport_Free_WiFi", "Jaringan publik, terbuka") + ev(-1, "Data seluler", "Tersedia")),
+          con: view("Kontak", ev(3, "Call center resmi bank (tersimpan)", "Nomornya berbeda. Penelepon belum diverifikasi lewat kanal resmi.") + ev(-1, "Kantor"))
+        }
+      },
+      {
+        type: "desk", hint: "Kamu di desktop laptop kantor. Buka ikon aplikasi satu per satu.",
+        s: {
+          home: `<div class="apps">${app("mail", "📧", "Email")}${app("docs", "📁", "Dokumen")}${app("cloud", "☁️", "Cloud Drive")}${app("pc", "💻", "PC Ini")}${app("inc", "🕶", "Incognito")}</div>`,
+          mail: view("Email", go("bad", "Tagihan mendesak!.zip", "it") + ev(-1, "Undangan rapat", "Dari: HRD")),
+          bad: view("Tagihan mendesak", ev(0, "📎 invoice.pdf.exe — sudah dibuka", "Pengirim: finance@kant0r-pembayaran.example")),
+          docs: view("Dokumen", ev(1, "🔒 Laporan.xlsx.locked<br>🔒 Kontrak.docx.locked", "Tidak dapat dibuka") + ev(-1, "BACA_SAYA.txt", "Permintaan tebusan")),
+          cloud: view("Cloud Drive", ev(2, "🔄 Sinkronisasi: 46 file terenkripsi terunggah", "Folder cloud ikut terdampak") + ev(-1, "Penyimpanan", "12 GB terpakai")),
+          pc: view("Informasi perangkat", ev(3, "Aset milik kantor: LT-KANTOR-07", "Insiden wajib dilaporkan ke tim IT") + ev(-1, "RAM", "8 GB")),
+          inc: view("Jendela Incognito", ev(-1, "Riwayat tidak disimpan", "Mode ini tidak memindai atau memblokir file."))
+        }
+      }
+    ];
+    let device, current, trail;
+    function draw() {
+      const phone = device.type === "phone", c = cases[index];
+      const head = phone ? `<div class="bar"><span>10:15</span><span>${index === 3 ? "📶 Airport_Free_WiFi" : "📶 4G"} 🔋</span></div>` : device.type === "web" ? `<div class="bar"><span>‹ ›</span><span class="url">🔒 ${device.url}</span></div>` : "";
+      $("mock-screen").innerHTML = head + (device.top || "") + (current !== "home" ? `<div class="nav"><button type="button" data-back>‹ Kembali</button>${phone ? go("apps" in device.s ? "apps" : "home", "⌂ Beranda") : ""}</div>` : "") + device.s[current] + `<div class="toast" role="status"></div>`;
+      const box = $("mock-screen");
+      box.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { trail.push(current); current = b.dataset.go; draw() });
+      const back = box.querySelector("[data-back]"); if (back) back.onclick = () => { current = trail.pop() || "home"; draw() };
+      box.querySelectorAll("[data-ev]").forEach(b => {
+        const n = Number(b.dataset.ev); if (found.has(n)) b.classList.add("marked");
+        b.onclick = () => {
+          const t = box.querySelector(".toast");
+          if (n < 0) { t.textContent = "Ini bukan bukti penting. Cari yang lain."; return }
+          b.classList.add("marked");
+          if (found.has(n)) { t.textContent = "Bukti ini sudah dicatat."; return }
+          found.add(n); const row = $(`evidence-status-${n}`); row.classList.add("found"); row.querySelector(".status-mark").textContent = "✓"; row.querySelector("span:last-child").textContent = c.evidence[n];
+          t.textContent = "✓ Bukti dicatat"; updateEvidence();
+        };
+      });
+    }
+    function updateEvidence() {
+      const c = cases[index]; $("ev-count").textContent = `${found.size} / ${c.evidence.length}`;
+      if (found.size === c.evidence.length) {
+        document.querySelectorAll(".action").forEach(b => b.disabled = false);
+        $("action-note").textContent = "Semua bukti sudah ditemukan melalui interaksi perangkat. Pilih tindakan penanganan yang paling tepat.";
+        $("guide").textContent = "Semua bukti berhasil dikumpulkan. Sekarang pilih tindakan penanganan.";
+      }
+    }
+    function chooseAction(i, button) { if (answered) return; answered = true; document.querySelectorAll(".action").forEach(b => b.disabled = true); button.classList.add("chosen"); if (i === cases[index].correct) score++; $("action-feedback").textContent = "Jawaban tersimpan."; $("guide").textContent = "Lanjutkan ke tahap berikutnya."; $("next").disabled = false; }
+    $("next").addEventListener("click", () => { if (index < cases.length - 1) { index++; render() } else showResult() });
+    function showResult() { $("next").disabled = true; $("skor").value = score; $("kirim").submit() }
+    function restart() { index = 0; score = 0; $("workspace").classList.remove("hidden"); $("brief").classList.remove("hidden"); $("guide").classList.remove("hidden"); $("next").classList.remove("hidden"); $("result").classList.add("hidden"); render() }
+    $("restart").addEventListener("click", restart); render();
+  </script>
+  <form id="kirim" method="post" action="{{ url_for('pretest') }}"><input type="hidden" name="skor" id="skor"></form>
+</body>
+
+</html>
